@@ -33,7 +33,7 @@ export function middleware(request: NextRequest) {
   // Generate one fresh nonce and make the matching CSP visible to Next.js
   // before rendering. Next.js reads the nonce from the forwarded CSP header
   // and applies it to its framework and streaming bootstrap scripts.
-  const nonce = crypto.randomUUID();
+  const nonce = btoa(crypto.randomUUID());
   requestHeaders.set('x-nonce', nonce);
 
   // Language detection based strictly on URL prefix (/fr = French, / = Arabic)
