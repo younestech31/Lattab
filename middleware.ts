@@ -30,8 +30,10 @@ export function middleware(request: NextRequest) {
 
   const requestHeaders = new Headers(request.headers);
 
-  // Generate per-request nonce for strict CSP
-  const nonce = crypto.randomUUID();
+  // Generate one fresh nonce and make the matching CSP visible to Next.js
+  // before rendering. Next.js reads the nonce from the forwarded CSP header
+  // and applies it to its framework and streaming bootstrap scripts.
+  const nonce = btoa(crypto.randomUUID());
   requestHeaders.set('x-nonce', nonce);
 
   // Language detection based strictly on URL prefix (/fr = French, / = Arabic)
@@ -45,14 +47,6 @@ export function middleware(request: NextRequest) {
   requestHeaders.set('x-lang', lang);
   requestHeaders.set('x-pathname', url.pathname);
 
-  const response = NextResponse.next({
-    request: {
-      headers: requestHeaders,
-    },
-  });
-
-  response.headers.set('x-lang', lang);
-
   const isProd = process.env.NODE_ENV === 'production';
   const cspHeader = [
     "default-src 'self'",
@@ -64,20 +58,28 @@ export function middleware(request: NextRequest) {
     "font-src 'self' data:",
     "img-src 'self' data: blob: https://www.google.com https://maps.googleapis.com https://maps.gstatic.com",
     "style-src 'self' 'unsafe-inline'",
-    `script-src ${isProd ? `'self' 'nonce-${nonce}'` : `'self' 'unsafe-eval' 'unsafe-inline' 'nonce-${nonce}'`}`,
+    `script-src ${isProd ? `'self' 'nonce-${nonce}'` : `'self' 'unsafe-eval' 'nonce-${nonce}'`}`,
     `connect-src ${isProd ? "'self' https://va.vercel-insights.com" : "'self' ws: wss: http: https:"}`,
     "frame-src 'self' https://www.google.com https://maps.google.com https://maps.googleapis.com",
   ]
     .filter(Boolean)
     .join('; ');
 
+  // Critical: Next.js must receive the CSP on the request to nonce its own
+  // inline scripts. Setting it only on the outgoing response is insufficient.
+  requestHeaders.set('Content-Security-Policy', cspHeader);
+
+  const response = NextResponse.next({
+    request: {
+      headers: requestHeaders,
+    },
+  });
+
+  response.headers.set('x-lang', lang);
   response.headers.set('Content-Security-Policy', cspHeader);
 
-  // Query-string variants (search, prefilled inquiry links, campaign parameters) are not
-  // separate indexable documents. Non-GET requests must never be advertised for indexing.
+  // Query-string variants and non-GET requests must never be indexed.
   const hasSearchParams = url.searchParams.size > 0;
-  const isDynamic = request.method.toUpperCase() !== 'GET' || hasSearchParams;
-
   const robotsHeader = getRobotsHeader({
     method: request.method,
     pathname: url.pathname,
@@ -87,24 +89,10 @@ export function middleware(request: NextRequest) {
     response.headers.set('X-Robots-Tag', robotsHeader);
   }
 
-  const isRSC =
-    request.headers.get('RSC') === '1' ||
-    request.headers.has('Next-Router-State-Tree') ||
-    request.headers.has('Next-Router-Prefetch') ||
-    request.headers.has('Next-Url') ||
-    (request.headers.get('Accept')?.includes('text/x-component') ?? false) ||
-    url.searchParams.has('_rsc');
-
-  const isDev = process.env.NODE_ENV !== 'production';
-
-  // Cache-Control rules (mandatory order)
-  if (isDev || isRSC) {
-    response.headers.set('Cache-Control', 'no-store, must-revalidate');
-  } else if (isDynamic) {
-    response.headers.set('Cache-Control', 'private, no-store');
-  } else {
-    response.headers.set('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
-  }
+  // Nonce-based CSP requires per-request dynamic HTML. Do not let a shared
+  // CDN cache reuse a response body/nonce pair across visitors. Versioned
+  // Next.js assets and public files bypass this middleware and remain cacheable.
+  response.headers.set('Cache-Control', 'private, no-store, max-age=0, must-revalidate');
 
   return response;
 }
