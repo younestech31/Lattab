@@ -48,6 +48,8 @@ The published UpGrowth dataset metadata lists 2,136 records and sector/status to
 
 UpGrowth's monitoring page reports that its latest observation, dated 2026-12-18, found 2,132 codes present at CNRC while 2,136 pages remained published by UpGrowth; four withdrawn-code pages remained online as archives. It also reports that `301205` and `501308` were restored on 2026-12-18 after a 2026-12-14 withdrawal. Both remain in this repository's dated snapshot with source status `red`.
 
+The active listing's aggregate breakdown is 452, 81, 185, 274, 365, 754 and 21 by sector, with 1,641 free, 350 regulated and 141 blocked. Comparing these published active counts with the dated snapshot accounts for the four archived pages: four records in sector 4 and four blocked records. The four code identities are not inferred.
+
 The older 2026-11-02 count of 2,134 entries is historical and superseded. These are UpGrowth observations, not an independently performed direct CNRC/Sidjilcom query or download.
 
 See [reconciliation report](../../docs/NAE-RECONCILIATION-REPORT.md) and [quality report](./quality-report.md).

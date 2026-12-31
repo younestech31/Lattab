@@ -39,6 +39,10 @@ test("dated snapshot and archive-aware monitoring remain separate",()=>{
  assert.equal(rec.latest_portal_observation.reported_cnrc_active_code_count,2132);
  assert.equal(rec.latest_portal_observation.upgrowth_published_pages_count,2136);
  assert.equal(rec.latest_portal_observation.archived_withdrawn_pages_count,4);
+ assert.deepEqual(rec.latest_portal_observation.active_sector_counts,{"1":452,"2":81,"3":185,"4":274,"5":365,"6":754,"7":21});
+ assert.deepEqual(rec.latest_portal_observation.active_status_counts,{normal:1641,green:350,red:141});
+ assert.deepEqual(rec.latest_portal_observation.archived_sector_counts,{"4":4});
+ assert.deepEqual(rec.latest_portal_observation.archived_status_counts,{red:4});
  for(const code of ["301205","501308"]){const row=activities.find(a=>a.code===code);assert.equal(row?.status,"red");assert.ok(rec.latest_portal_observation.restored_codes.some(x=>x.code===code&&x.status==="red"));}
  assert.equal(rec.historical_observations["2026-11-02"].status,"superseded");
  assert.match(rec.verification_scope,/not an independently performed direct CNRC\/Sidjilcom query/);

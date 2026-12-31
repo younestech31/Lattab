@@ -110,4 +110,6 @@ The audit command is `bun run nae:audit-translations`. It fails if a reviewed tr
 
 The 2026-11-02 observation of 2,134 entries is historical and superseded. On 2026-12-14, UpGrowth reported 2,130 active codes and six archived pages; on 2026-12-18 it reported two restorations and four other archived pages.
 
+The active listing breakdown is 452, 81, 185, 274, 365, 754 and 21 by sector, with 1,641 free, 350 regulated and 141 blocked. Compared with the dated snapshot, the four archived pages account for four fewer sector-4 rows and four fewer blocked rows; no archived code identities are inferred.
+
 The repository preserves the 2,136-row CSV snapshot published with revision date 2026-10-01. Portal counts are UpGrowth observations, not an independently performed direct CNRC/Sidjilcom query or download.

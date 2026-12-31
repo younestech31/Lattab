@@ -138,7 +138,27 @@
           "status": "red"
         }
       ],
-      "note": "UpGrowth reports 301205 and 501308 restored on 2026-12-18 after the 2026-12-14 withdrawal; four other withdrawn-code pages remain online as archives."
+      "note": "UpGrowth reports 301205 and 501308 restored on 2026-12-18 after the 2026-12-14 withdrawal; four other withdrawn-code pages remain online as archives.",
+      "active_sector_counts": {
+        "1": 452,
+        "2": 81,
+        "3": 185,
+        "4": 274,
+        "5": 365,
+        "6": 754,
+        "7": 21
+      },
+      "active_status_counts": {
+        "normal": 1641,
+        "green": 350,
+        "red": 141
+      },
+      "archived_sector_counts": {
+        "4": 4
+      },
+      "archived_status_counts": {
+        "red": 4
+      }
     },
     "historical_observations": {
       "2026-11-02": {

@@ -32,6 +32,18 @@ const rec=manifest.source_reconciliation,pub=rec?.publisher_snapshot,obs=rec?.la
 if(rec?.comparison_status!=="published_metadata_counts_match_with_archive_adjustment"||!rec.checked_at||!rec.verification_scope)errors.push("Archive-aware source reconciliation is missing or outdated.");
 if(pub?.record_count!==activities.length||pub.record_count_delta!==0||!same(sectors,pub.sector_counts)||!same(statuses,pub.status_counts))errors.push("Published aggregate metadata differs from repository snapshot.");
 if(obs?.observed_at!=="2026-12-18"||obs.reported_cnrc_active_code_count!==2132||obs.upgrowth_published_pages_count!==2136||obs.archived_withdrawn_pages_count!==4||obs.reported_cnrc_active_code_count+obs.archived_withdrawn_pages_count!==obs.upgrowth_published_pages_count)errors.push("Latest portal/archive counts are inconsistent.");
+const activeSectors:Counts={"1":452,"2":81,"3":185,"4":274,"5":365,"6":754,"7":21};
+const activeStatuses:Counts={normal:1641,green:350,red:141};
+const archivedSectors:Counts={"4":4};
+const archivedStatuses:Counts={red:4};
+if(!same(obs?.active_sector_counts,activeSectors)||!same(obs?.active_status_counts,activeStatuses))errors.push("Latest portal sector/status counts differ from the published active-code reading.");
+if(!same(obs?.archived_sector_counts,archivedSectors)||!same(obs?.archived_status_counts,archivedStatuses))errors.push("Archived-page count does not reconcile to the four sector-4 blocked rows excluded from the active reading.");
+for(const sector of Object.keys(sectors)){
+  if((obs?.active_sector_counts?.[sector]??0)+(obs?.archived_sector_counts?.[sector]??0)!==sectors[sector])errors.push("Active plus archived sector rows do not reconcile for sector "+sector+".");
+}
+for(const status of Object.keys(statuses)){
+  if((obs?.active_status_counts?.[status]??0)+(obs?.archived_status_counts?.[status]??0)!==statuses[status])errors.push("Active plus archived statuses do not reconcile for status "+status+".");
+}
 for(const code of ["301205","501308"])if(byCode.get(code)?.status!=="red"||!obs?.restored_codes?.some((x: { code: string; status: string })=>x.code===code&&x.status==="red"))errors.push("Restored blocked code missing: "+code);
 if(rec?.historical_observations?.["2026-11-02"]?.status!=="superseded")errors.push("Historical Nov 2 observation is not marked superseded.");
 const drafts=JSON.parse(fs.readFileSync(path.join(dir,"gap-translations/contenue-unverified-drafts.json"),"utf8")) as Record<string,string>,unknown=Object.keys(drafts).filter(k=>!byCode.has(k));

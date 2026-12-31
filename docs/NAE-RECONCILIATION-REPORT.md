@@ -59,6 +59,8 @@ The page also reports that `301205` and `501308` were restored on 2026-12-18 aft
 
 صفحة المتابعة لدى UpGrowth تذكر أن آخر رصد بتاريخ 18 ديسمبر 2026 سجّل 2,132 رمزًا حاضرًا لدى CNRC، مع بقاء 2,136 صفحة منشورة لدى UpGrowth، منها أربع صفحات أخرى لرموز مسحوبة محفوظة في الأرشيف. كما تذكر إعادة إدراج الرمزين `301205` و`501308` في رصد 18 ديسمبر بعد سحبهما في رصد 14 ديسمبر.
 
+The active listing's published breakdown is 452, 81, 185, 274, 365, 754 and 21 by sector, and 1,641 free, 350 regulated and 141 blocked. Compared with the dated 2,136-row snapshot, the four-page archive delta is confined to sector 4 and the blocked status total. This is a reconciliation of published aggregate counts; the four archived code identities are not inferred here.
+
 These are UpGrowth's secondary monitoring statements, not a direct CNRC/Sidjilcom response independently retrieved by LATTAB.
 
 ## 5. Historical observations / الملاحظات السابقة
