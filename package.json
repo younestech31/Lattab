@@ -6,16 +6,17 @@
     "dev": "next dev -p 3000",
     "build": "tsx --test tests/seo-indexability.test.ts && next build",
     "start": "next start -p 3000",
+    "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "clean": "next clean",
-    "indexnow": "curl http://localhost:3000/api/index-now -H \"Authorization: Bearer $CRON_SECRET\"",
+    "test": "tsx --test tests/*.test.ts",
     "test:pdf": "tsx tests/pdf_coordinates.test.ts",
-    "audit:pdf": "tsx tools/audit-pdf-coordinates.ts",
-    "test:indexing:get": "curl -H \"Authorization: Bearer $CRON_SECRET\" $NEXT_PUBLIC_SITE_URL/api/google-indexing",
-    "test:indexing:put": "curl -X PUT -H \"Authorization: Bearer $CRON_SECRET\" $NEXT_PUBLIC_SITE_URL/api/google-indexing",
-    "nae:import": "tsx tools/nae/import-csv.ts",
     "test:nae": "tsx --test tests/nae-*.test.ts",
     "test:seo": "tsx --test tests/seo-indexability.test.ts",
+    "check:useful-links": "node tools/check-useful-links.mjs",
+    "clean": "next clean",
+    "indexnow": "curl http://localhost:3000/api/index-now -H \"Authorization: Bearer $CRON_SECRET\"",
+    "audit:pdf": "tsx tools/audit-pdf-coordinates.ts",
+    "nae:import": "tsx tools/nae/import-csv.ts",
     "nae:audit-translations": "tsx tools/nae/audit-translations.ts"
   },
   "dependencies": {
@@ -23,10 +24,8 @@
     "@vercel/analytics": "^2.0.1",
     "arabic-persian-reshaper": "^1.0.1",
     "autoprefixer": "^10.4.21",
-    "bidi-js": "^1.1.0",
     "clsx": "^2.1.1",
     "gray-matter": "^4.0.3",
-    "jspdf": "^4.2.1",
     "lucide-react": "^0.553.0",
     "motion": "^12.39.0",
     "next": "15.5.28",
@@ -56,7 +55,6 @@
     "eslint": "9.39.1",
     "eslint-config-next": "15.5.28",
     "pdfjs-dist": "^6.4.299",
-    "sharp": "^0.35.5",
     "tailwindcss": "^4.0.0",
     "tsx": "^4.21.0",
     "tw-animate-css": "^1.4.0",
@@ -66,7 +64,11 @@
     "@tailwindcss/oxide": true,
     "core-js": true,
     "esbuild": true,
-    "sharp": true,
     "unrs-resolver": true
+  },
+  "packageManager": "bun@1.4.4",
+  "engines": {
+    "node": ">=20.0.0",
+    "bun": ">=1.1.0"
   }
 }

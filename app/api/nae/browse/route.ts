@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { readJsonBody } from "@/lib/utils/requestBody";
 import { getNAEActivities, getNAEActivityByCode } from "@/lib/nae/data";
 import { getNAEStatusInfo } from "@/lib/nae/status";
 import { BrowsePayloadSchema } from "@/lib/nae/api-schema";
@@ -8,18 +9,48 @@ import { resolveActivityBilingual } from "@/lib/nae/gap-resolver";
 
 export const dynamic = "force-dynamic";
 
-export async function POST(request: NextRequest) {
-  const contentLength = request.headers.get("content-length");
-  if (contentLength && parseInt(contentLength, 10) > 16384) {
-    return NextResponse.json({ error: "Request body too large" }, { status: 413 });
-  }
+/**
+ * Pre-normalized searchable fields per activity, computed once per server
+ * instance. Previously every `q` request re-normalized 12 fields x 2,136
+ * activities (the search route already uses a cached index; browse now
+ * caches its normalization work the same way).
+ */
+let normalizedFieldsCache: Map<string, string[]> | null = null;
 
-  let rawBody: unknown;
-  try {
-    rawBody = await request.json();
-  } catch {
-    return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
+function getNormalizedFieldsCache(): Map<string, string[]> {
+  if (normalizedFieldsCache) return normalizedFieldsCache;
+  const cache = new Map<string, string[]>();
+  for (const act of getNAEActivities()) {
+    const resolved = resolveActivityBilingual(act);
+    const fields = [
+      act.label_ar,
+      act.label_fr,
+      resolved.tutelle_ar,
+      resolved.tutelle_fr,
+      resolved.type_autorisation_ar,
+      resolved.type_autorisation_fr,
+      resolved.contenue_ar,
+      resolved.contenue_fr,
+      resolved.accessoires_ar,
+      resolved.accessoires_fr,
+      resolved.references_texte_ar,
+      resolved.references_texte_fr,
+    ];
+    cache.set(
+      act.code,
+      fields.filter((value): value is string => Boolean(value)).map((v) => normalizeNAESearchText(v)),
+    );
   }
+  normalizedFieldsCache = cache;
+  return cache;
+}
+
+export async function POST(request: NextRequest) {
+  const body = await readJsonBody(request);
+  if (!body.ok) {
+    return NextResponse.json({ error: body.error }, { status: body.status });
+  }
+  const rawBody = body.data;
 
   const parsed = BrowsePayloadSchema.safeParse(rawBody);
   if (!parsed.success) {
@@ -86,26 +117,11 @@ export async function POST(request: NextRequest) {
 
   if (q && q.trim().length > 0) {
     const norm = normalizeNAESearchText(q);
+    const normalizedCache = getNormalizedFieldsCache();
     filtered = filtered.filter((act) => {
-      const resolved = resolveActivityBilingual(act);
       if (act.code.includes(norm)) return true;
-      const searchableFields = [
-        act.label_ar,
-        act.label_fr,
-        resolved.tutelle_ar,
-        resolved.tutelle_fr,
-        resolved.type_autorisation_ar,
-        resolved.type_autorisation_fr,
-        resolved.contenue_ar,
-        resolved.contenue_fr,
-        resolved.accessoires_ar,
-        resolved.accessoires_fr,
-        resolved.references_texte_ar,
-        resolved.references_texte_fr,
-      ];
-      return searchableFields.some(
-        (value) => Boolean(value) && normalizeNAESearchText(value!).includes(norm),
-      );
+      const fields = normalizedCache.get(act.code) ?? [];
+      return fields.some((value) => value.includes(norm));
     });
   }
 

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { SITE_URL } from '@/lib/config';
+import { buildLocaleMetadata } from '@/lib/seo/localeMetadata';
 import { Scale, Building2, Book, Landmark, ExternalLink, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import WebPageSchema from '@/components/WebPageSchema';
@@ -10,46 +11,18 @@ export const revalidate = 86400;
 
 export async function generateMetadata(): Promise<Metadata> {
   const desc = 'دليل عملي للمصادر الرسمية الجزائرية في العدالة والتشريع والسجل التجاري والاستثمار والضرائب والعقار والخدمات الإدارية، مع روابط مباشرة للبوابات المؤسساتية.';
-  
-  return {
-    title: { absolute: 'الروابط الرسمية والقانونية المفيدة في الجزائر | موثق وهران' },
+
+  return buildLocaleMetadata({
+    lang: 'ar',
+    arPath: '/useful-links',
+    frPath: '/fr/useful-links',
+    title: 'الروابط الرسمية والقانونية المفيدة في الجزائر | موثق وهران',
     description: desc,
-    alternates: {
-      canonical: `${SITE_URL}/useful-links`,
-      languages: {
-        'ar-DZ': `${SITE_URL}/useful-links`,
-        'fr-DZ': `${SITE_URL}/fr/useful-links`,
-        'x-default': `${SITE_URL}/useful-links`,
-      },
-    },
-    openGraph: {
-      title: 'دليل الروابط الرسمية والقانونية والإدارية في الجزائر | ديوان التوثيق - وهران',
-      description: desc,
-      url: `${SITE_URL}/useful-links`,
-      siteName: 'الديوان العمومي للتوثيق - وهران',
-      locale: 'ar_DZ',
-      alternateLocale: ['fr_DZ'],
-      type: 'website',
-      images: [
-        {
-          url: `${SITE_URL}/og-image.jpg`,
-          width: 1200,
-          height: 630,
-          alt: 'دليل الروابط الرسمية والقانونية والإدارية في الجزائر',
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: 'الروابط الرسمية والقانونية المفيدة في الجزائر | موثق وهران',
-      description: desc,
-      images: [`${SITE_URL}/og-image.jpg`],
-    },
-    robots: {
-      index: true,
-      follow: true,
-    },
-  };
+    ogTitle: 'دليل الروابط الرسمية والقانونية والإدارية في الجزائر | ديوان التوثيق - وهران',
+    siteName: 'الديوان العمومي للتوثيق - وهران',
+    alternateLocale: 'fr_DZ',
+    imageAlt: 'دليل الروابط الرسمية والقانونية والإدارية في الجزائر',
+  });
 }
 
 const IconMap = {

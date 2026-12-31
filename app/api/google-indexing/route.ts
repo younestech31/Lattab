@@ -7,10 +7,11 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 /**
- * Google Indexing API is restricted to JobPosting and BroadcastEvent content.
- * This site has no such content type. General pages and blog posts must use
- * IndexNow instead; this route therefore refuses Google URL notifications.
- * PUT remains the authenticated IndexNow deployment hook.
+ * Legacy route name kept for compatibility. Google's Indexing API only
+ * accepts JobPosting/BroadcastEvent content, which this site does not have,
+ * so no Google notification is sent. PUT is an authenticated IndexNow hook
+ * that submits explicitly supplied URLs (see /api/index-now for the
+ * registry-wide variant). GET/POST were removed: they only ever returned 410.
  */
 const PutBodySchema = z.object({
   urls: z.array(z.string().url()).max(100).optional(),
@@ -24,25 +25,6 @@ function checkAuth(req: NextRequest): NextResponse | null {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
   return null;
-}
-
-function googleIndexingDisabled() {
-  return NextResponse.json(
-    { error: 'Google Indexing API is not used for ordinary pages or blog posts. Use /api/index-now.' },
-    { status: 410 },
-  );
-}
-
-export async function GET(req: NextRequest) {
-  const authError = checkAuth(req);
-  if (authError) return authError;
-  return googleIndexingDisabled();
-}
-
-export async function POST(req: NextRequest) {
-  const authError = checkAuth(req);
-  if (authError) return authError;
-  return googleIndexingDisabled();
 }
 
 export async function PUT(req: NextRequest) {
@@ -61,7 +43,13 @@ export async function PUT(req: NextRequest) {
     return NextResponse.json({ message: 'No blog post URLs supplied' }, { status: 200 });
   }
 
-  await notifyIndexNow(blogUrls);
+  const ping = await notifyIndexNow(blogUrls);
+  if (!ping.success) {
+    return NextResponse.json(
+      { error: 'IndexNow submission failed', status: ping.status },
+      { status: 502 },
+    );
+  }
 
   return NextResponse.json(
     { message: 'IndexNow submitted', count: blogUrls.length },

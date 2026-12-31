@@ -149,6 +149,11 @@ export default function GN17FormFiller() {
         : `Formulaire_G17_Plus_Value_${dateStr}.pdf`;
 
       downloadPdfBytes(pdfBytes, fileName);
+      // Privacy: the official PDF has been downloaded — do not leave the
+      // citizen's tax identifiers sitting in localStorage afterwards.
+      clearDraft('gn17');
+      skipNextSaveRef.current = true;
+      setSavedAt(null);
     } catch (err: unknown) {
       console.error('PDF generation error:', err);
       const msg = err instanceof Error ? err.message : String(err);

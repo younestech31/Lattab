@@ -1,92 +1,31 @@
 import { Suspense } from 'react';
 import { Metadata } from 'next';
-import { SITE_URL, GOOGLE_MAPS_URL } from '@/lib/config';
+import { buildLocaleMetadata } from '@/lib/seo/localeMetadata';
+import { buildOfficialFormSchema } from '@/lib/seo/officialFormSchema';
 import UnifiedPageHeader from '@/components/ui/UnifiedPageHeader';
 import GN17FormFiller from '@/components/forms/gn17/GN17FormFiller';
 import { JsonLdScript } from '@/components/schema';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildLocaleMetadata({
+  lang: 'ar',
+  arPath: '/formulaires/gn17',
+  frPath: '/fr/formulaires/gn17',
   title: 'استمارة ج رقم 17 — التصريح بفائض القيمة العقارية (PDF رسمي)',
   description: 'تعبئة وطباعة استمارة سلسلة ج رقم 17 الرسمية للتصريح بفائض القيمة الناتج عن التنازل عن العقارات (الضريبة 15% وتخفيض المدة وسكن رئيسي) وفق المادة 80 مكرر من قانون الضرائب المباشرة الجزائري.',
-  alternates: {
-    canonical: `${SITE_URL}/formulaires/gn17`,
-    languages: {
-      'ar-DZ': `${SITE_URL}/formulaires/gn17`,
-      'fr-DZ': `${SITE_URL}/fr/formulaires/gn17`,
-      'x-default': `${SITE_URL}/formulaires/gn17`,
-    },
-  },
-  openGraph: {
-    title: 'استمارة ج رقم 17 — التصريح بفائض القيمة العقارية | ديوان التوثيق وهران',
-    description: 'تعبئة إلكترونية فورية للنموذج الرسمي الصادر عن المديرية العامة للضرائب وتحميله بصيغة PDF معداً للإيداع لدى القباضة.',
-    url: `${SITE_URL}/formulaires/gn17`,
-    locale: 'ar_DZ',
-    type: 'website',
-    images: [
-      {
-        url: `${SITE_URL}/og-image.jpg`,
-        width: 1200,
-        height: 630,
-        alt: 'استمارة ج رقم 17 — التصريح بفائض القيمة العقارية',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'استمارة ج رقم 17 — التصريح بفائض القيمة العقارية | ديوان التوثيق وهران',
-    description: 'تعبئة إلكترونية فورية للنموذج الرسمي الصادر عن المديرية العامة للضرائب وتحميله بصيغة PDF معداً للإيداع لدى القباضة.',
-    images: [`${SITE_URL}/og-image.jpg`],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+  ogTitle: 'استمارة ج رقم 17 — التصريح بفائض القيمة العقارية | ديوان التوثيق وهران',
+  ogDescription: 'تعبئة إلكترونية فورية للنموذج الرسمي الصادر عن المديرية العامة للضرائب وتحميله بصيغة PDF معداً للإيداع لدى القباضة.',
+  twitterDescription: 'تعبئة إلكترونية فورية للنموذج الرسمي الصادر عن المديرية العامة للضرائب وتحميله بصيغة PDF معداً للإيداع لدى القباضة.',
+  siteName: 'الأستاذ لعطب محمد — موثق بوهران',
+  imageAlt: 'استمارة ج رقم 17 — التصريح بفائض القيمة العقارية',
+});
 
 export default function GN17Page() {
-  const serviceSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'GovernmentService',
-    '@id': `${SITE_URL}/#notary-office`,
-    'name': 'استمارة ج رقم 17 — التصريح بفائض القيمة العقارية',
-    'url': `${SITE_URL}/formulaires/gn17`,
-    'description': 'أداة تعبئة استمارة سلسلة ج رقم 17 الرسمية لحساب وتصفية الضريبة على الدخل الإجمالي (IRG) بفائض القيمة العقارية وتوليد ملف PDF مطابق للنموذج الإداري.',
-    'provider': {
-      '@type': 'GovernmentService',
-      '@id': `${SITE_URL}/#notary-office`,
-      'name': 'ديوان التوثيق ببلدية وهران',
-      'legalName': 'ديوان التوثيق ببلدية وهران',
-      'address': {
-        '@type': 'PostalAddress',
-        'streetAddress': 'حي 557 مسكن، العمارة D24، الطابق الأول، رقم 768، العقيد لطفي',
-        'addressLocality': 'وهران',
-        'addressRegion': 'وهران',
-        'postalCode': '31000',
-        'addressCountry': 'DZ'
-      },
-      'geo': {
-        '@type': 'GeoCoordinates',
-        'latitude': 35.7277124,
-        'longitude': -0.5931358
-      },
-      'hasMap': GOOGLE_MAPS_URL,
-      'areaServed': { '@type': 'AdministrativeArea', 'name': 'Oran' },
-      'openingHoursSpecification': [
-        {
-          '@type': 'OpeningHoursSpecification',
-          'dayOfWeek': ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
-          'opens': '08:30',
-          'closes': '12:00'
-        },
-        {
-          '@type': 'OpeningHoursSpecification',
-          'dayOfWeek': ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
-          'opens': '13:30',
-          'closes': '16:00'
-        }
-      ]
-    }
-  };
+  const serviceSchema = buildOfficialFormSchema({
+    lang: 'ar',
+    slug: 'gn17',
+    name: 'استمارة ج رقم 17 — التصريح بفائض القيمة العقارية',
+    description: 'أداة تعبئة استمارة سلسلة ج رقم 17 الرسمية لحساب وتصفية الضريبة على الدخل الإجمالي (IRG) بفائض القيمة العقارية وتوليد ملف PDF مطابق للنموذج الإداري.',
+  });
 
   return (
     <div>

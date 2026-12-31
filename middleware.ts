@@ -18,14 +18,14 @@ export function middleware(request: NextRequest) {
   // 1. Remove trailing slashes (except root)
   if (url.pathname !== '/' && url.pathname.endsWith('/')) {
     url.pathname = url.pathname.slice(0, -1);
-    return NextResponse.redirect(url, { status: 301 });
+    return NextResponse.redirect(new URL(url.pathname + url.search, url.origin), { status: 301 });
   }
 
   // 2. Enforce lowercase URLs (prevents duplicate content)
   const lowercasePath = url.pathname.toLowerCase();
   if (url.pathname !== lowercasePath) {
     url.pathname = lowercasePath;
-    return NextResponse.redirect(url, { status: 301 });
+    return NextResponse.redirect(new URL(url.pathname + url.search, url.origin), { status: 301 });
   }
 
   const requestHeaders = new Headers(request.headers);
@@ -57,6 +57,10 @@ export function middleware(request: NextRequest) {
     isProd ? "upgrade-insecure-requests" : "",
     "font-src 'self' data:",
     "img-src 'self' data: blob: https://www.google.com https://maps.googleapis.com https://maps.gstatic.com",
+    // 'unsafe-inline' is still required here: several components use React
+    // style attributes (progress widths, honeypot positioning, table widths)
+    // and motion/framer-motion injects a runtime <style> element. Removing it
+    // is only safe once those usages are migrated to classes/nonce'd styles.
     "style-src 'self' 'unsafe-inline'",
     `script-src ${isProd ? `'self' 'nonce-${nonce}'` : `'self' 'unsafe-eval' 'nonce-${nonce}'`}`,
     `connect-src ${isProd ? "'self' https://va.vercel-insights.com" : "'self' ws: wss: http: https:"}`,

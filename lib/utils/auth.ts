@@ -1,6 +1,10 @@
+import { timingSafeEqual } from 'node:crypto';
+
 /**
  * Validates Bearer token authentication against a required secret.
  * Fails closed (returns false) if the secret is not configured to prevent silent auth bypass.
+ * Uses a constant-time comparison so the secret cannot be recovered
+ * byte-by-byte via response timing.
  * @returns boolean - true if valid, false otherwise. Does not throw.
  */
 export function validateBearerAuth(
@@ -15,7 +19,9 @@ export function validateBearerAuth(
   }
   const auth = request.headers.get('Authorization');
   if (!auth) return false;
-  // Constant-time comparison is ideal; for a cron secret of this threat model,
-  // exact string comparison is acceptable as the secret is not user-derived.
-  return auth === `Bearer ${secret}`;
+
+  const expected = Buffer.from(`Bearer ${secret}`, 'utf8');
+  const actual = Buffer.from(auth, 'utf8');
+  if (actual.length !== expected.length) return false;
+  return timingSafeEqual(actual, expected);
 }

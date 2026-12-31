@@ -124,6 +124,11 @@ export default function GN31FormFiller() {
         : `Formulaire_G31_Taxe_Fonciere_${dateStr}.pdf`;
 
       downloadPdfBytes(pdfBytes, fileName);
+      // Privacy: the official PDF has been downloaded — do not leave the
+      // citizen's tax identifiers sitting in localStorage afterwards.
+      clearDraft('gn31');
+      skipNextSaveRef.current = true;
+      setSavedAt(null);
     } catch (err: unknown) {
       console.error('GN31 PDF generation error:', err);
       const msg = err instanceof Error ? err.message : String(err);

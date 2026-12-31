@@ -10,7 +10,7 @@ import { resolveActivityBilingual } from "@/lib/nae/gap-resolver";
 import { NAE_SECTORS, type NAESectorCode } from "@/lib/nae/sectors";
 import type { NAEActivity } from "@/lib/nae/schema";
 import type { ActivityItem } from "@/components/nae/types";
-import { getNAEActivityTitle, type NAEPageLanguage } from "./seo";
+import type { NAEPageLanguage } from "./seo";
 import { getNAELocalizedField } from "./display";
 
 export type { NAEPageLanguage } from "./seo";

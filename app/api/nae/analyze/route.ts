@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { readJsonBody } from "@/lib/utils/requestBody";
 import { getNAEActivities, getNAEActivityByCode } from "@/lib/nae/data";
 import { analyzeNAEProject } from "@/lib/nae/project-analysis";
 import { NAE_SECTORS } from "@/lib/nae/sectors";
@@ -9,17 +10,11 @@ import { resolveActivityBilingual } from "@/lib/nae/gap-resolver";
 export const dynamic = "force-dynamic";
 
 export async function POST(request: NextRequest) {
-  const contentLength = request.headers.get("content-length");
-  if (contentLength && parseInt(contentLength, 10) > 16384) {
-    return NextResponse.json({ error: "Request body too large" }, { status: 413 });
+  const body = await readJsonBody(request);
+  if (!body.ok) {
+    return NextResponse.json({ error: body.error }, { status: body.status });
   }
-
-  let rawBody: unknown;
-  try {
-    rawBody = await request.json();
-  } catch {
-    return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
-  }
+  const rawBody = body.data;
 
   const parsed = AnalyzePayloadSchema.safeParse(rawBody);
   if (!parsed.success) {

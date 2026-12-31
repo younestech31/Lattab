@@ -135,6 +135,11 @@ export default function GN51FormFiller() {
         : `Formulaire_G51_Location_Immobiliere_${dateStr}.pdf`;
 
       downloadPdfBytes(pdfBytes, fileName);
+      // Privacy: the official PDF has been downloaded — do not leave the
+      // citizen's tax identifiers sitting in localStorage afterwards.
+      clearDraft('gn51');
+      skipNextSaveRef.current = true;
+      setSavedAt(null);
     } catch (err: unknown) {
       console.error('GN51 PDF generation error:', err);
       const msg = err instanceof Error ? err.message : String(err);

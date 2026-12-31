@@ -70,7 +70,14 @@ jobs:
           const sharpSpec = manifest.dependencies?.sharp ?? manifest.devDependencies?.sharp;
 
           assertMinimum("package.json next", parseVersion(nextSpec, "next"), [15, 5, 28]);
-          assertMinimum("package.json sharp", parseVersion(sharpSpec, "sharp"), [0, 35, 5]);
+          // sharp is intentionally no longer a direct dependency; Next.js
+          // declares it as optional. If it is direct, validate that spec too.
+          // The resolved lockfile version is always checked below.
+          if (sharpSpec !== undefined) {
+            assertMinimum("package.json sharp", parseVersion(sharpSpec, "sharp"), [0, 35, 5]);
+          } else {
+            console.log("OK: sharp is not a direct dependency; checking its resolved lockfile version");
+          }
           assertMinimum("bun.lock next", lockedVersion("next"), [15, 5, 28]);
           assertMinimum("bun.lock sharp", lockedVersion("sharp"), [0, 35, 5]);
           NODE

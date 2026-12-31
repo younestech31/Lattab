@@ -131,37 +131,17 @@ export default function HeaderClient() {
   const linkTextClass = headerActive ? 'text-gray-700' : 'text-white';
 
   return (
-    <>
-      {headerActive && (
-        <style
-          dangerouslySetInnerHTML={{
-            __html: `
-          #main-header {
-            background-color: white !important;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
-            padding-top: 0.5rem !important;
-            padding-bottom: 0.5rem !important;
-          }
-          #main-header .link-text {
-            color: #374151 !important;
-          }
-          #main-header .link-text:hover {
-            color: #10b981 !important;
-          }
-          #main-header .brand-text {
-            color: #1f2937 !important;
-          }
-          #main-header .notary-subtext {
-            color: #059669 !important;
-          }
-          #main-header .menu-btn {
-            color: #374151 !important;
-          }
-        `,
-          }}
-        />
-      )}
-
+    <header
+      id="main-header"
+      role="banner"
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+        headerActive
+          ? 'bg-white shadow-[0_10px_15px_-3px_rgba(0,0,0,0.1),0_4px_6px_-2px_rgba(0,0,0,0.05)] py-2'
+          : 'bg-transparent py-4'
+      }`}
+    >
+      <div className="container mx-auto px-4">
+        <div className="flex items-center justify-between">
       {/* Brand — language-aware, updates on client navigation */}
       <Link href={getHref('/#home')} className="flex items-center gap-3">
         <div className="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 bg-white flex items-center justify-center">
@@ -230,6 +210,9 @@ export default function HeaderClient() {
         </button>
       </div>
 
+        </div>
+      </div>
+
       {isMenuOpen && (
         <nav
           id="mobile-nav"
@@ -260,6 +243,6 @@ export default function HeaderClient() {
           </div>
         </nav>
       )}
-    </>
+    </header>
   );
 }

@@ -38,7 +38,9 @@ export const AdministrativeInquirySchema = z.object({
   service: z.enum(INSTITUTIONAL_ACT_TYPES, {
     message: 'يرجى اختيار نوع المعاملة',
   }),
-  message: z.string().trim().max(500, 'الرسالة لا يجب أن تتجاوز 500 حرف').optional(),
+  // Keep ceiling in sync with the form UI (maxLength=1000 in AppointmentForm).
+  message: z.string().trim().max(1000, 'الرسالة طويلة جداً').optional(),
+  company: z.string().trim().max(100, 'اسم المؤسسة طويل جداً').optional(),
   companyWebsite: z.string().max(0, 'حقل غير مسموح'),
 });
 

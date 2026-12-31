@@ -37,8 +37,10 @@ export default function AppointmentForm({ services }: { services: readonly strin
 
 
   useEffect(() => {
+    // useSearchParams already URL-decodes — decodeURIComponent again would
+    // double-decode (and throw on stray '%').
     const serviceParam = searchParams.get('service');
-    if (serviceParam && services.includes(decodeURIComponent(serviceParam))) {
+    if (serviceParam && services.includes(serviceParam)) {
       setInquiryData((prev) => ({ ...prev, service: serviceParam }));
     }
   }, [searchParams, services]);
@@ -255,6 +257,7 @@ export default function AppointmentForm({ services }: { services: readonly strin
         <div className={`flex ${isAr ? 'justify-end' : 'justify-start'} mt-1`}>
           <span className="text-xs text-gray-400">{(inquiryData.notes || '').length} / 1000</span>
         </div>
+        {state.errors?.message && <p className="text-red-500 text-xs mt-1 text-start">{state.errors.message[0]}</p>}
       </div>
 
       <div className="flex items-start gap-4 bg-gray-50 p-4 rounded-xl border border-gray-100">

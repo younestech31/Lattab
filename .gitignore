@@ -14,3 +14,7 @@ tsconfig.tsbuildinfo
 
 # NAE source export is kept local and must not be committed
 /data-source/cnrc-2026.csv
+
+# Generated local artifacts (PDF test outputs, calibration crops/overlays)
+/artifacts/
+/calibration/

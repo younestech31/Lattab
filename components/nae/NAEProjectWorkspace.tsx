@@ -13,7 +13,6 @@ import {
   AlertTriangle,
   Scale,
   Lightbulb,
-  FileText,
   RotateCcw,
   Ban,
 } from "lucide-react";

@@ -1,9 +1,21 @@
-import { AppointmentFormData as ZodAppointmentFormData } from '@/app/actions/appointment';
 import { buildInquiryWaUrl } from '@/lib/contact/channels';
 
-export type AdministrativeInquiryData = ZodAppointmentFormData;
-/** @deprecated Use AdministrativeInquiryData */
-export type AppointmentFormData = AdministrativeInquiryData;
+/**
+ * Client-side state shape for the appointment form.
+ * (`notes`/`company`/`honeypot` are UI field names; the server maps them
+ * to the schema's `message`/`company`/`companyWebsite` — see
+ * lib/contact/inquiryServer.ts.)
+ */
+export interface AppointmentFormData {
+  name: string;
+  phone: string;
+  service: string;
+  notes?: string;
+  company?: string;
+  honeypot?: string;
+}
+
+export type AdministrativeInquiryData = AppointmentFormData;
 
 export interface InquiryFormData {
   name: string;

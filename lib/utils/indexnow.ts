@@ -1,19 +1,40 @@
-
 import { SITE_URL } from '../config';
 
-const INDEXNOW_KEY = 'fa0c5260a1b1458b87b8ff3e7df53cf2';
+/**
+ * Single IndexNow submission path for every caller (cron route,
+ * deploy hook, google-indexing alias route).
+ *
+ * The key is public by design — IndexNow requires serving it at
+ * `/<key>.txt` (see `public/fa0c5260a1b1458b87b8ff3e7df53cf2.txt`) — so the
+ * fallback below is not a leaked secret. To rotate: set `INDEXNOW_KEY`,
+ * replace the public `.txt` file with one named after the new key, and
+ * update the fallback (or remove it). Previously the cron route and this
+ * helper used different keys/endpoints and could silently diverge.
+ */
+const FALLBACK_INDEXNOW_KEY = 'fa0c5260a1b1458b87b8ff3e7df53cf2';
 
-export async function pingIndexNow(urls: string[]) {
+export function getIndexNowKey(): string {
+  return process.env.INDEXNOW_KEY?.trim() || FALLBACK_INDEXNOW_KEY;
+}
+
+export interface IndexNowResult {
+  success: boolean;
+  status?: number;
+  error?: string;
+}
+
+export async function pingIndexNow(urls: string[]): Promise<IndexNowResult> {
+  const key = getIndexNowKey();
   const host = new URL(SITE_URL).hostname;
   const payload = {
     host,
-    key: INDEXNOW_KEY,
-    keyLocation: `${SITE_URL}/${INDEXNOW_KEY}.txt`,
+    key,
+    keyLocation: `${SITE_URL}/${key}.txt`,
     urlList: urls,
   };
 
   try {
-    const response = await fetch('https://www.bing.com/indexnow', {
+    const response = await fetch('https://api.indexnow.org/indexnow', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json; charset=utf-8',
