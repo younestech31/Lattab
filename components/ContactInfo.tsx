@@ -3,6 +3,7 @@ import { Language, translations } from '@/lib/i18n/translations';
 import { GOOGLE_MAPS_URL, OFFICE_INFO } from '@/lib/config';
 import PhoneLink from './ui/PhoneLink';
 import ObfuscatedContact from './ui/ObfuscatedContact';
+import AfterHoursPhone from './ui/AfterHoursPhone';
 
 export default function ContactInfo({ lang }: { lang: Language }) {
   const isAr = lang === 'ar';
@@ -57,10 +58,13 @@ export default function ContactInfo({ lang }: { lang: Language }) {
           </div>
           <div className="text-start">
             <h3 className="font-bold text-gray-800 mb-1">{t_info.phone}</h3>
-            <div className="text-gray-600 text-sm">
-              <div className="flex items-center gap-2">
+            <div className="text-gray-600 text-sm space-y-2.5">
+              <div className="flex flex-wrap items-center gap-2">
                 <PhoneLink type="office" lang={lang} className="hover:text-emerald-600 transition-colors font-medium" />
-                <span className="text-gray-600 text-xs ms-2">{t_info.phone_office}</span>
+                <span className="text-gray-600 text-xs">{t_info.phone_office}</span>
+              </div>
+              <div className="pt-2 border-t border-gray-100">
+                <AfterHoursPhone lang={lang} variant="light" />
               </div>
             </div>
           </div>

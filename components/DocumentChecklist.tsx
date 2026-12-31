@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useLang } from '@/lib/i18n';
-import { officeTelDigits } from '@/lib/contact/channels';
+import { officeTelDigits, supportTelDigits, supportPhoneTag } from '@/lib/contact/channels';
 
 interface DocumentChecklistProps {
   documents: string[];
@@ -135,9 +135,12 @@ export const DocumentChecklist = ({ documents, contractType }: DocumentChecklist
        */
       const drawFooter = () => {
         const tel = `+${officeTelDigits()}`;
+        const supportTel = `+${supportTelDigits()}`;
+        const supportTag = supportPhoneTag(lang);
         const site = 'https://lattab.vercel.app';
         const footerSize = 8;
-        const footerY = margin / 2;
+        const primaryY = 29;
+        const supportY = 17;
         const sep = '  |  ';
 
         if (isAr) {
@@ -146,30 +149,44 @@ export const DocumentChecklist = ({ documents, contractType }: DocumentChecklist
 
           let cursorX = A4_WIDTH - margin;
 
-          const drawRtlSegment = (text: string) => {
+          const drawRtlSegment = (text: string, lineY: number) => {
             const w = customFont.widthOfTextAtSize(text, footerSize);
             cursorX -= w;
             page.drawText(text, {
               x: cursorX,
-              y: footerY,
+              y: lineY,
               size: footerSize,
               font: customFont,
               color: rgb(0.40, 0.45, 0.52),
             });
           };
 
-          // Draw from right to left: address → phone → site
-          drawRtlSegment(addressShaped);
-          drawRtlSegment(sep);
-          drawRtlSegment(shapeArabicForPdf('هاتف: ') + tel);
-          drawRtlSegment(sep);
-          drawRtlSegment(site);
+          // Line 1 (RTL): address → phone → site
+          drawRtlSegment(addressShaped, primaryY);
+          drawRtlSegment(sep, primaryY);
+          drawRtlSegment(shapeArabicForPdf('هاتف: ') + tel, primaryY);
+          drawRtlSegment(sep, primaryY);
+          drawRtlSegment(site, primaryY);
+
+          // Line 2 (RTL): after-hours support tag → phone
+          cursorX = A4_WIDTH - margin;
+          drawRtlSegment(shapeArabicForPdf(`${supportTag}: `) + supportTel, supportY);
         } else {
-          // LTR: address → phone → website
+          // Line 1 (LTR): address → phone → website
           const footerText = `Cité 557 Logements, Akid Lotfi, Oran | Tél : ${tel} | ${site}`;
           page.drawText(footerText, {
             x: (A4_WIDTH - customFont.widthOfTextAtSize(footerText, footerSize)) / 2,
-            y: footerY,
+            y: primaryY,
+            size: footerSize,
+            font: customFont,
+            color: rgb(0.40, 0.45, 0.52),
+          });
+
+          // Line 2 (LTR): after-hours support
+          const supportText = `${supportTag} : ${supportTel}`;
+          page.drawText(supportText, {
+            x: (A4_WIDTH - customFont.widthOfTextAtSize(supportText, footerSize)) / 2,
+            y: supportY,
             size: footerSize,
             font: customFont,
             color: rgb(0.40, 0.45, 0.52),

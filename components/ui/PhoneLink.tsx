@@ -15,6 +15,7 @@ export interface PhoneLinkProps {
 }
 
 export default function PhoneLink({
+  type = 'office',
   lang = 'ar',
   className = '',
   ariaLabel,
@@ -24,6 +25,7 @@ export default function PhoneLink({
   return (
     <ObfuscatedContact
       type="phone"
+      phoneKind={type}
       lang={lang}
       className={className}
       ariaLabel={ariaLabel}

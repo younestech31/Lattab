@@ -1,11 +1,12 @@
 import { Language } from '@/lib/i18n/translations';
 import { SITE_URL, GOOGLE_MAPS_URL, OFFICE_INFO } from '@/lib/config';
-import { officeEmail, officeTelDigits } from '@/lib/contact/channels';
+import { officeEmail, officeTelDigits, buildNotaryContactPoints } from '@/lib/contact/channels';
 import { JsonLdScript } from '@/components/schema';
 import MapComponent from '@/components/MapComponent';
 import PhoneLink from '@/components/ui/PhoneLink';
 import UnifiedPageHeader from '@/components/ui/UnifiedPageHeader';
 import ObfuscatedContact from '@/components/ui/ObfuscatedContact';
+import AfterHoursPhone from '@/components/ui/AfterHoursPhone';
 
 interface ContactPageViewProps {
   lang: Language;
@@ -54,6 +55,7 @@ export default function ContactPageView({ lang }: ContactPageViewProps) {
       alternateName: brandSubtitle,
       legalName: OFFICE_INFO.officeNameLong[lang],
       telephone: `+${officeTelDigits()}`,
+      contactPoint: buildNotaryContactPoints(lang),
       email: officeEmail(),
       address: {
         '@type': 'PostalAddress',
@@ -146,10 +148,13 @@ export default function ContactPageView({ lang }: ContactPageViewProps) {
                 </div>
                 <div>
                   <p className="font-bold text-gray-900 mb-1">{isAr ? 'أرقام الهاتف' : 'Lignes téléphoniques'}</p>
-                  <div className="space-y-1" dir="ltr">
-                    <div>
-                      <PhoneLink type="office" className="text-emerald-700 font-bold hover:underline" />
-                      <span className="text-gray-600 text-xs ms-2">({isAr ? 'الخط الرئيسي' : 'Ligne directe'})</span>
+                  <div className="space-y-2.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <PhoneLink type="office" lang={lang} className="text-emerald-700 font-bold hover:underline" />
+                      <span className="text-gray-600 text-xs">({isAr ? 'الخط الرئيسي' : 'Ligne directe'})</span>
+                    </div>
+                    <div className="pt-2 border-t border-gray-100">
+                      <AfterHoursPhone lang={lang} variant="light" />
                     </div>
                   </div>
                 </div>
@@ -197,6 +202,7 @@ export default function ContactPageView({ lang }: ContactPageViewProps) {
               </ObfuscatedContact>
               <PhoneLink
                 type="office"
+                lang={lang}
                 className="w-full border border-gray-300 hover:bg-gray-50 text-gray-800 font-bold min-h-11 py-3 px-4 rounded-xl text-center text-sm transition flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
               >
                 <svg className="w-5 h-5 text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -204,6 +210,9 @@ export default function ContactPageView({ lang }: ContactPageViewProps) {
                 </svg>
                 <span>{isAr ? 'اتصال هاتفي مباشر' : 'Appel téléphonique'}</span>
               </PhoneLink>
+              <div className="rounded-xl border border-gray-200 bg-gray-50/70 px-4 py-2.5 flex items-center justify-center">
+                <AfterHoursPhone lang={lang} variant="light" />
+              </div>
             </div>
           </div>
 

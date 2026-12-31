@@ -5,6 +5,7 @@ import { OFFICE_INFO, LAST_CONTENT_UPDATED, SITE_CONFIG, SITE_URL, GOOGLE_MAPS_U
 import PhoneLink from '@/components/ui/PhoneLink';
 import UnifiedPageHeader from '@/components/ui/UnifiedPageHeader';
 import ObfuscatedContact from '@/components/ui/ObfuscatedContact';
+import AfterHoursPhone from '@/components/ui/AfterHoursPhone';
 
 export const metadata: Metadata = {
   title: { absolute: "Conditions & Confidentialité — Office Notarial" },
@@ -352,13 +353,14 @@ const TermsPrivacyPageFR = () => {
                       </div>
                       <div className="flex items-start gap-4 text-gray-700">
                         <Phone className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-1" />
-                        <div>
-                          <PhoneLink type="office" className="hover:text-emerald-600 transition-colors" />
-                          <span className="text-xs font-normal text-gray-500 ml-2">(Office)</span>
-                        </div>
-                        <div>
-                          <PhoneLink type="support" className="hover:text-emerald-600 transition-colors text-sm text-gray-500" />
-                          <span className="text-xs font-normal ml-2">(Assistance hors horaires uniquement)</span>
+                        <div className="flex flex-col space-y-2.5">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <PhoneLink type="office" lang="fr" className="hover:text-emerald-600 transition-colors" />
+                            <span className="text-xs font-normal text-gray-500">(Office)</span>
+                          </div>
+                          <div className="pt-2 border-t border-gray-200/70">
+                            <AfterHoursPhone lang="fr" variant="light" />
+                          </div>
                         </div>
                       </div>
                       <div className="flex items-center gap-4 text-gray-700">

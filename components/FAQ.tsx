@@ -2,6 +2,7 @@ import { t, Language } from '@/lib/i18n/translations';
 import FAQAccordion from './FAQAccordion';
 import PhoneLink from './ui/PhoneLink';
 import ObfuscatedContact from './ui/ObfuscatedContact';
+import AfterHoursPhone from './ui/AfterHoursPhone';
 
 interface FAQProps {
   lang: Language;
@@ -41,6 +42,9 @@ export default function FAQ({ lang }: FAQProps) {
                     </svg>
                   }
                 />
+                <div className="bg-white/10 rounded-lg px-4 py-3">
+                  <AfterHoursPhone lang={lang} variant="dark" />
+                </div>
                 <ObfuscatedContact
                   type="email"
                   lang={lang}

@@ -8,6 +8,7 @@ import AppointmentForm from './AppointmentForm';
 import InquiryForm from './InquiryForm';
 import { Language, translations } from '@/lib/i18n/translations';
 import PhoneLink from '@/components/ui/PhoneLink';
+import AfterHoursPhone from '@/components/ui/AfterHoursPhone';
 
 export default function ContactTabs({ lang }: { lang: Language }) {
   const [activeTab, setActiveTab] = useState<'appointment' | 'inquiry'>('appointment');
@@ -51,10 +52,15 @@ export default function ContactTabs({ lang }: { lang: Language }) {
       </div>
 
       <noscript>
-        <p className="p-4 bg-gray-50 rounded-xl text-center text-gray-700">
-          {lang === 'ar' ? 'يرجى التواصل على' : 'Veuillez nous contacter au'}{' '}
-          <PhoneLink type="office" className="text-emerald-600 font-bold hover:underline" />
-        </p>
+        <div className="p-4 bg-gray-50 rounded-xl text-center text-gray-700 space-y-2">
+          <p>
+            {lang === 'ar' ? 'يرجى التواصل على' : 'Veuillez nous contacter au'}{' '}
+            <PhoneLink type="office" lang={lang} className="text-emerald-600 font-bold hover:underline" />
+          </p>
+          <div className="flex justify-center">
+            <AfterHoursPhone lang={lang} variant="light" compact />
+          </div>
+        </div>
       </noscript>
       
       {activeTab === 'appointment' ? (

@@ -8,6 +8,7 @@ import WebPageSchema from '@/components/WebPageSchema';
 import { SchemaScriptLoader } from '@/components/SchemaScriptLoader';
 import PhoneLink from '@/components/ui/PhoneLink';
 import UnifiedPageHeader from '@/components/ui/UnifiedPageHeader';
+import AfterHoursPhone from '@/components/ui/AfterHoursPhone';
 import { assertDescriptionLength } from '@/lib/utils/metaValidation';
 
 export const revalidate = 86400;
@@ -185,22 +186,26 @@ export default function FrenchServicesPage() {
                   {OFFICE_INFO.officialDesignation.fr} — {OFFICE_INFO.notaryName.fr}, notaire près le {OFFICE_INFO.tribunal.fr}. Siège : Quartier Akid Lotfi, Oran. Réception du public : {OFFICE_INFO.hours.fr}.
                 </p>
               </div>
-              <div className="flex flex-wrap justify-center gap-3 shrink-0">
-                <Link
-                  href="/fr/contact"
-                  className="bg-amber-500 hover:bg-amber-600 text-white px-5 py-2.5 rounded-xl font-bold transition text-sm flex items-center gap-2 shadow-sm"
-                >
-                  Coordonnées et renseignements administratifs
-                </Link>
-                <PhoneLink
-                  type="office"
-                  className="bg-white hover:bg-gray-50 text-gray-800 border border-gray-300 px-5 py-2.5 rounded-xl font-medium transition text-sm flex items-center gap-2"
-                  icon={
-                    <svg className="w-4 h-4 flex-shrink-0 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                    </svg>
-                  }
-                />
+              <div className="flex flex-col items-center md:items-end gap-2.5 shrink-0">
+                <div className="flex flex-wrap justify-center gap-3">
+                  <Link
+                    href="/fr/contact"
+                    className="bg-amber-500 hover:bg-amber-600 text-white px-5 py-2.5 rounded-xl font-bold transition text-sm flex items-center gap-2 shadow-sm"
+                  >
+                    Coordonnées et renseignements administratifs
+                  </Link>
+                  <PhoneLink
+                    type="office"
+                    lang="fr"
+                    className="bg-white hover:bg-gray-50 text-gray-800 border border-gray-300 px-5 py-2.5 rounded-xl font-medium transition text-sm flex items-center gap-2"
+                    icon={
+                      <svg className="w-4 h-4 flex-shrink-0 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                      </svg>
+                    }
+                  />
+                </div>
+                <AfterHoursPhone lang="fr" variant="light" compact />
               </div>
             </div>
           </section>

@@ -6,6 +6,7 @@ import { JsonLdScript } from '@/components/schema';
 import { blogPosts, frBlogPosts } from '@/lib/data/blog';
 import PhoneLink from '@/components/ui/PhoneLink';
 import UnifiedPageHeader from '@/components/ui/UnifiedPageHeader';
+import AfterHoursPhone from '@/components/ui/AfterHoursPhone';
 import { Scale, FileText, ArrowRight } from 'lucide-react';
 
 interface ServiceDetailViewProps {
@@ -85,23 +86,27 @@ export default function ServiceDetailView({ service, lang }: ServiceDetailViewPr
           { name: content.title },
         ]}
       >
-        <div className="flex flex-wrap gap-4 items-center justify-center pt-2">
-          <Link
-            href={contactUrl}
-            className="bg-emerald-800 hover:bg-emerald-700 active:bg-emerald-900 text-white px-6 py-3 rounded-xl font-bold transition-all shadow-md text-sm md:text-base flex items-center gap-2 min-h-11 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
-          >
-            <FileText className="w-5 h-5" aria-hidden="true" />
-            {isAr ? 'معلومات الاتصال والاستفسار الإداري' : 'Coordonnées et renseignements administratifs'}
-          </Link>
-          <PhoneLink
-            type="office"
-            className="bg-white hover:bg-gray-50 text-emerald-800 border border-emerald-800 px-6 py-3 rounded-xl font-semibold transition-all text-sm md:text-base flex items-center gap-2 min-h-11 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
-            icon={
-              <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-              </svg>
-            }
-          />
+        <div className="flex flex-col items-center gap-3 pt-2">
+          <div className="flex flex-wrap gap-4 items-center justify-center">
+            <Link
+              href={contactUrl}
+              className="bg-emerald-800 hover:bg-emerald-700 active:bg-emerald-900 text-white px-6 py-3 rounded-xl font-bold transition-all shadow-md text-sm md:text-base flex items-center gap-2 min-h-11 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
+            >
+              <FileText className="w-5 h-5" aria-hidden="true" />
+              {isAr ? 'معلومات الاتصال والاستفسار الإداري' : 'Coordonnées et renseignements administratifs'}
+            </Link>
+            <PhoneLink
+              type="office"
+              lang={lang}
+              className="bg-white hover:bg-gray-50 text-emerald-800 border border-emerald-800 px-6 py-3 rounded-xl font-semibold transition-all text-sm md:text-base flex items-center gap-2 min-h-11 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
+              icon={
+                <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+              }
+            />
+          </div>
+          <AfterHoursPhone lang={lang} variant="light" compact className="justify-center" />
         </div>
       </UnifiedPageHeader>
 
@@ -312,22 +317,26 @@ export default function ServiceDetailView({ service, lang }: ServiceDetailViewPr
                   : 'Office Notarial — Quartier Akid Lotfi, Oran. Réception du public : du dimanche au jeudi, de 08h30 à 12h00 et de 13h30 à 16h00.'}
               </p>
             </div>
-            <div className="flex flex-wrap justify-center gap-3 shrink-0">
-              <Link
-                href={contactUrl}
-                className="bg-emerald-800 hover:bg-emerald-700 active:bg-emerald-900 text-white px-5 py-2.5 rounded-xl font-bold transition text-sm flex items-center gap-2 shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
-              >
-                {isAr ? 'معلومات الاتصال بالديوان' : 'Coordonnées de l\'office'}
-              </Link>
-              <PhoneLink
-                type="office"
-                className="bg-white hover:bg-gray-50 text-gray-800 border border-gray-300 px-5 py-2.5 rounded-xl font-medium transition text-sm flex items-center gap-2"
-                icon={
-                  <svg className="w-4 h-4 flex-shrink-0 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                  </svg>
-                }
-              />
+            <div className="flex flex-col items-center md:items-end gap-2.5 shrink-0">
+              <div className="flex flex-wrap justify-center gap-3">
+                <Link
+                  href={contactUrl}
+                  className="bg-emerald-800 hover:bg-emerald-700 active:bg-emerald-900 text-white px-5 py-2.5 rounded-xl font-bold transition text-sm flex items-center gap-2 shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
+                >
+                  {isAr ? 'معلومات الاتصال بالديوان' : 'Coordonnées de l\'office'}
+                </Link>
+                <PhoneLink
+                  type="office"
+                  lang={lang}
+                  className="bg-white hover:bg-gray-50 text-gray-800 border border-gray-300 px-5 py-2.5 rounded-xl font-medium transition text-sm flex items-center gap-2"
+                  icon={
+                    <svg className="w-4 h-4 flex-shrink-0 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    </svg>
+                  }
+                />
+              </div>
+              <AfterHoursPhone lang={lang} variant="light" compact />
             </div>
           </div>
         </section>

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Metadata } from 'next';
 import { Home, Briefcase, Calculator, BookOpen } from 'lucide-react';
 import PhoneLink from '@/components/ui/PhoneLink';
+import AfterHoursPhone from '@/components/ui/AfterHoursPhone';
 
 export const metadata: Metadata = {
   title: 'الصفحة غير موجودة (404) — ديوان التوثيق بوهران',
@@ -96,9 +97,12 @@ export default function NotFound() {
             >
               استفسار إداري / Renseignement administratif
             </Link>
-            <div className="flex items-center gap-2">
-              <span>المساعدة عبر الهاتف:</span>
-              <PhoneLink type="office" className="text-emerald-700 font-bold hover:underline" />
+            <div className="flex flex-col items-center sm:items-end gap-2">
+              <div className="flex items-center gap-2">
+                <span>المساعدة عبر الهاتف:</span>
+                <PhoneLink type="office" lang="ar" className="text-emerald-700 font-bold hover:underline" />
+              </div>
+              <AfterHoursPhone lang="ar" variant="light" compact />
             </div>
           </div>
         </div>

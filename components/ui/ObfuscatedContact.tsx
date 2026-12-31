@@ -1,10 +1,22 @@
 'use client';
 
 import React, { useState } from 'react';
-import { officeTelDigits, officeEmail, buildInquiryWaUrl } from '@/lib/contact/channels';
+import {
+  ContactPhoneKind,
+  telDigitsByKind,
+  telDisplayByKind,
+  telMaskedByKind,
+  supportPhoneTag,
+  officeEmail,
+  buildInquiryWaUrl,
+  buildDirectWaUrl,
+} from '@/lib/contact/channels';
 
 export interface ObfuscatedContactProps {
   type: 'phone' | 'email' | 'whatsapp';
+  phoneKind?: ContactPhoneKind;
+  waDirect?: boolean;
+  showPhoneText?: boolean;
   lang?: 'ar' | 'fr';
   service?: string;
   className?: string;
@@ -15,6 +27,9 @@ export interface ObfuscatedContactProps {
 
 export default function ObfuscatedContact({
   type,
+  phoneKind = 'office',
+  waDirect = false,
+  showPhoneText = false,
   lang = 'ar',
   service = '',
   className = '',
@@ -30,19 +45,38 @@ export default function ObfuscatedContact({
     }
   };
 
+  const displayPhone = telDisplayByKind(phoneKind);
+  const maskedPhone = telMaskedByKind(phoneKind);
+  const isSupport = phoneKind === 'support';
+
   const defaultLabel = type === 'phone'
-    ? `${ariaLabel || (lang === 'fr' ? "Appeler l'office notarial" : 'الاتصال بأمانة ديوان التوثيق')} : 0562 29 69 81`
+    ? `${
+        ariaLabel ||
+        (isSupport
+          ? lang === 'fr'
+            ? `Appeler : ${supportPhoneTag('fr')}`
+            : `الاتصال برقم ${supportPhoneTag('ar')}`
+          : lang === 'fr'
+            ? "Appeler l'office notarial"
+            : 'الاتصال بأمانة ديوان التوثيق')
+      } : ${displayPhone}`
     : ariaLabel || (
         type === 'email'
           ? (lang === 'fr' ? "Envoyer un courriel à l'office notarial" : 'إرسال بريد إلكتروني للديوان')
-          : (lang === 'fr' ? 'Demande de renseignement administratif via WhatsApp' : 'استفسار إداري عبر واتساب')
+          : isSupport
+            ? lang === 'fr'
+              ? `Contacter via WhatsApp — ${supportPhoneTag('fr')} : ${displayPhone}`
+              : `التواصل عبر واتساب — ${supportPhoneTag('ar')} : ${displayPhone}`
+            : (lang === 'fr' ? 'Demande de renseignement administratif via WhatsApp' : 'استفسار إداري عبر واتساب')
       );
 
   const href = type === 'phone'
-    ? `tel:+${officeTelDigits()}`
+    ? `tel:+${telDigitsByKind(phoneKind)}`
     : type === 'email'
     ? `mailto:${officeEmail()}`
-    : buildInquiryWaUrl(lang, service);
+    : waDirect
+    ? buildDirectWaUrl(phoneKind)
+    : buildInquiryWaUrl(lang, service, {}, phoneKind);
 
   return (
     <a
@@ -58,13 +92,13 @@ export default function ObfuscatedContact({
       {icon}
       {children != null && children !== false ? (
         children
-      ) : type === 'phone' ? (
+      ) : type === 'phone' || (type === 'whatsapp' && showPhoneText) ? (
         <span
           dir="ltr"
           style={{ unicodeBidi: 'isolate' }}
           className="whitespace-nowrap"
         >
-          {revealed ? '0562 29 69 81' : '0562 •• •• ••'}
+          {revealed ? displayPhone : maskedPhone}
         </span>
       ) : type === 'email' ? (
         <span

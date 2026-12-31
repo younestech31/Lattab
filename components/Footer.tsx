@@ -5,6 +5,7 @@ import { translations } from '@/lib/i18n/translations';
 import { OFFICE_INFO, GOOGLE_MAPS_URL } from '@/lib/config';
 import PhoneLink from './ui/PhoneLink';
 import ObfuscatedContact from './ui/ObfuscatedContact';
+import AfterHoursPhone from './ui/AfterHoursPhone';
 
 interface FooterProps {
   lang?: Language;
@@ -258,10 +259,13 @@ export default function Footer({ lang: propLang }: FooterProps = {}) {
                 <svg className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                 </svg>
-                <div className="text-emerald-100 text-sm space-y-1" dir="ltr">
-                  <div>
-                    <PhoneLink type="office" className="hover:text-white transition-colors" />
-                    <span className="text-emerald-200 text-xs ms-2">{translations[lang].contact.info.phone_office}</span>
+                <div className="text-emerald-100 text-sm space-y-2.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <PhoneLink type="office" lang={lang} className="hover:text-white transition-colors" />
+                    <span className="text-emerald-200 text-xs">{translations[lang].contact.info.phone_office}</span>
+                  </div>
+                  <div className="pt-2 border-t border-emerald-800/80">
+                    <AfterHoursPhone lang={lang} variant="dark" />
                   </div>
                 </div>
               </div>
