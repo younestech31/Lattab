@@ -1,7 +1,6 @@
 import NextTopLoader from 'nextjs-toploader';
 import { LanguageProvider } from '@/lib/i18n';
 import type { Metadata } from 'next';
-import localFont from 'next/font/local';
 import '@/app/globals.css';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import Header from '@/components/Header';
@@ -11,14 +10,6 @@ import CookieBanner from '@/components/CookieBanner';
 import { SITE_URL, OFFICE_INFO } from '@/lib/config';
 import type { Viewport } from 'next';
 import { SPECULATION_RULES } from '@/lib/seo/speculationRules';
-
-// Self-hosted from public/fonts (avoids build-time Google Fonts dependency)
-const cairo = localFont({
-  src: '../public/fonts/Cairo-Regular.ttf',
-  variable: '--font-cairo',
-  display: 'swap',
-  preload: true,
-});
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -108,7 +99,7 @@ export default function RootLayout({
   const isArabic = lang === 'ar';
 
   return (
-    <html lang={isArabic ? 'ar-DZ' : 'fr-DZ'} dir={isArabic ? 'rtl' : 'ltr'} className={cairo.variable}>
+    <html lang={isArabic ? 'ar-DZ' : 'fr-DZ'} dir={isArabic ? 'rtl' : 'ltr'}>
       {/* eslint-disable-next-line @next/next/no-head-element -- App Router root layout needs <head> for preload/speculation rules */}
       <head>
         {/* Favicon + PWA icons */}
@@ -116,15 +107,17 @@ export default function RootLayout({
         <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/manifest.json" />
+        {/* Self-hosted variable Cairo (200–1000) — no runtime Google Fonts connection */}
+        <link rel="preload" as="font" type="font/woff2" href="/fonts/cairo-variable/cairo-arabic-wght-normal.woff2" crossOrigin="anonymous" />
+        <link rel="preload" as="font" type="font/woff2" href="/fonts/cairo-variable/cairo-latin-wght-normal.woff2" crossOrigin="anonymous" />
         {/* Preload the header/hero brand image (LCP candidate) */}
         <link rel="preload" as="image" href="/logo-small.webp" fetchPriority="high" />
         {/* Speculation rules for top internal paths (hash-allowlisted in CSP) */}
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: SPECULATION_RULES }} />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-        {/* next/font/google self-hosts Cairo at build time — no runtime Google Fonts connection occurs */}
       </head>
-      <body className={`${cairo.className} font-cairo`} suppressHydrationWarning>
+      <body className="font-cairo" suppressHydrationWarning>
         <LanguageProvider>
           <a
             href="#main-content"
