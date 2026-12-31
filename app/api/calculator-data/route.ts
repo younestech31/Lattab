@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getPricesForCalculator } from '@/lib/utils/dataMapper';
+import { buildCalculatorEtag } from '@/lib/utils/calculatorEtag';
 import { PriceRefCommune } from '@/lib/types';
 import { SUPPORTED_WILAYA_CODES } from '@/lib/data/wilayas';
 import { z } from 'zod';
@@ -27,6 +28,8 @@ type Wilaya = z.infer<typeof QuerySchema>['wilaya'];
 
 async function loadWilayaData(wilaya: Wilaya, mode: 'sale' | 'rent'): Promise<PriceRefCommune[]> {
   const suffix = mode === 'sale' ? 'transactions' : 'locations';
+  // `wilaya` is validated against the SUPPORTED_WILAYA_CODES enum above,
+  // so this template can only resolve to the bundled per-wilaya modules.
   const mod = await import(`@/lib/data/${wilaya}-price-reference-${suffix}`);
   const dataSource = (Object.values(mod).find((val) => Array.isArray(val)) as PriceRefCommune[]) ?? [];
   return dataSource;
@@ -42,69 +45,72 @@ export async function GET(request: NextRequest) {
   if (!parsed.success) {
     return NextResponse.json<CalculatorApiErrorResponse>(
       { error: 'Invalid parameters', details: parsed.error.flatten() },
-      { 
+      {
         status: 400,
         headers: {
-          'Cache-Control': 'no-store'
-        }
-      }
+          'Cache-Control': 'no-store',
+        },
+      },
     );
   }
 
   const { wilaya, mode, region } = parsed.data;
-  
-  const etag = `"${wilaya}-${mode}-${region ?? 'default'}"`;
-  const ifNoneMatch = request.headers.get('If-None-Match');
-
-  if (ifNoneMatch === etag) {
-    return new NextResponse(null, {
-      status: 304,
-      headers: {
-        'ETag': etag,
-        'Cache-Control': 'public, s-maxage=86400, stale-while-revalidate=604800',
-        'Vary': 'Accept-Encoding',
-      },
-    });
-  }
 
   try {
     const dataSource = await loadWilayaData(wilaya, mode);
-    
+
     // If no region set, get the first one for initialization
     let regionId = region || (dataSource[0] ? dataSource[0].commune : null);
-    
+
     let result = null;
     if (regionId) {
+      result = getPricesForCalculator(dataSource, regionId, mode);
+      // Fallback if regionId has mismatched spelling between rent/sale or was not found.
+      // The *actual* region used is returned as `regionId` (and used in the
+      // ETag below) so clients can sync their selection instead of silently
+      // displaying one commune's prices under another's name.
+      if (!result && dataSource[0]) {
+        regionId = dataSource[0].commune;
         result = getPricesForCalculator(dataSource, regionId, mode);
-        // Fallback if regionId has mismatched spelling between rent/sale or was not found
-        if (!result && dataSource[0]) {
-            regionId = dataSource[0].commune;
-            result = getPricesForCalculator(dataSource, regionId, mode);
-        }
+      }
     }
-    
+
+    const etag = buildCalculatorEtag(wilaya, mode, regionId, dataSource);
+    const ifNoneMatch = request.headers.get('If-None-Match');
+
+    if (ifNoneMatch === etag) {
+      return new NextResponse(null, {
+        status: 304,
+        headers: {
+          'ETag': etag,
+          'Cache-Control': 'public, s-maxage=86400, stale-while-revalidate=604800',
+          'Vary': 'Accept-Encoding',
+        },
+      });
+    }
+
     const communes = dataSource.map((c) => c.commune);
-    
+
     return NextResponse.json<CalculatorApiResponse>(
-        { data: result, communes, regionId },
-        { 
-          headers: { 
-            'Content-Type': 'application/json',
-            'Cache-Control': 'public, s-maxage=86400, stale-while-revalidate=604800',
-            'ETag': etag,
-            'Vary': 'Accept-Encoding',
-          } 
-        }
+      { data: result, communes, regionId },
+      {
+        headers: {
+          'Content-Type': 'application/json',
+          'Cache-Control': 'public, s-maxage=86400, stale-while-revalidate=604800',
+          'ETag': etag,
+          'Vary': 'Accept-Encoding',
+        },
+      },
     );
   } catch {
     return NextResponse.json<CalculatorApiErrorResponse>(
       { error: 'Internal Server Error' },
-      { 
+      {
         status: 500,
         headers: {
-          'Cache-Control': 'no-store'
-        }
-      }
+          'Cache-Control': 'no-store',
+        },
+      },
     );
   }
 }

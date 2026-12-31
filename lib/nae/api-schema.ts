@@ -1,4 +1,5 @@
 import { z } from "zod";
+import datasetManifest from "../../data/nae/manifest.json";
 
 export const SearchPayloadSchema = z.object({
   q: z.string().trim().min(1).max(180),
@@ -21,7 +22,9 @@ export const BrowsePayloadSchema = z.object({
 });
 
 export const AnalyzePayloadSchema = z.object({
-  codes: z.array(z.string().regex(/^\d{6}$/)).min(1).max(2136),
+  // Derived from the dataset manifest so the cap tracks re-imports
+  // instead of drifting when the catalog grows/shrinks.
+  codes: z.array(z.string().regex(/^\d{6}$/)).min(1).max(datasetManifest.record_count),
   description: z.string().trim().max(180).default(""),
   primaryCode: z.string().regex(/^\d{6}$/).nullable().optional(),
   lang: z.enum(["ar", "fr"]).default("ar"),

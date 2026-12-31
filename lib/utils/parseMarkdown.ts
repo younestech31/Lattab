@@ -6,11 +6,13 @@ import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
 import rehypeStringify from 'rehype-stringify';
 import rehypeExternalLinks from 'rehype-external-links';
 
-const schema = {
+type SanitizeSchema = NonNullable<Parameters<typeof rehypeSanitize>[0]>;
+
+const schema: SanitizeSchema = {
   ...defaultSchema,
   attributes: {
     ...defaultSchema.attributes,
-    a: [...(defaultSchema.attributes?.a ?? []), ['target', '_blank'], ['rel', 'noopener noreferrer']],
+    a: [...(defaultSchema.attributes?.a ?? []), ['target', '_blank'], 'rel'],
     '*': [...(defaultSchema.attributes?.['*'] ?? []), 'className', 'dir', 'lang'],
   },
   protocols: {
@@ -37,8 +39,7 @@ export async function parseMarkdown(content: string): Promise<string> {
     .use(remarkGfm)
     .use(remarkRehype, { allowDangerousHtml: false })
     .use(rehypeExternalLinks, { target: '_blank', rel: ['noopener', 'noreferrer'] })
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    .use(rehypeSanitize, schema as any)
+    .use(rehypeSanitize, schema)
     .use(rehypeStringify)
     .process(cleanContent);
   return String(result);

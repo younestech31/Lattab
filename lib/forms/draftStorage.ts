@@ -9,6 +9,13 @@ export interface FormDraft<T = unknown> {
   data: T;
 }
 
+/**
+ * Drafts contain tax identifiers (NIF, names, addresses). They expire
+ * after 7 days so a shared browser does not retain citizens'
+ * PII indefinitely; expired drafts are deleted on load.
+ */
+export const DRAFT_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
 function getStorageKey(slug: string): string {
   return `lattab:form-draft:${slug}`;
 }
@@ -38,6 +45,12 @@ export function loadDraft<T>(slug: string, parseData?: (value: unknown) => T | n
     ) {
       const data = parseData ? parseData(parsed.data) : parsed.data as T;
       if (data === null) return null;
+      // Expire stale drafts: PII-bearing form drafts must not linger forever.
+      const savedMs = typeof parsed.savedAt === 'string' ? Date.parse(parsed.savedAt) : NaN;
+      if (!Number.isFinite(savedMs) || Date.now() - savedMs > DRAFT_TTL_MS) {
+        window.localStorage.removeItem(getStorageKey(slug));
+        return null;
+      }
       const savedAt = typeof parsed.savedAt === 'string' && !Number.isNaN(Date.parse(parsed.savedAt))
         ? parsed.savedAt
         : new Date().toISOString();

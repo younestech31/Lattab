@@ -1,11 +1,19 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SITE_URL } from "@/lib/config";
-import { getNAEActivityByCode } from "@/lib/nae/data";
+import { getNAEActivities, getNAEActivityByCode } from "@/lib/nae/data";
 import { NAEActivityDetailPage } from "@/lib/nae/presentation";
 import { getNAEActivityTitle, getNAEPageDescription, isNAEActivityIndexable } from "@/lib/nae/seo";
 
 export const revalidate = 604800;
+
+// Pre-render every indexable activity in this language at build time;
+// non-indexable codes still render on demand (ISR) with noindex metadata.
+export function generateStaticParams() {
+  return getNAEActivities()
+    .filter((activity) => isNAEActivityIndexable(activity, "fr"))
+    .map((activity) => ({ code: activity.code }));
+}
 
 type Props = { params: Promise<{ code: string }> };
 

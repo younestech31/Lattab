@@ -16,12 +16,15 @@ import { GN51FormData, initialGN51Values } from '../lib/forms/gn51/schema';
 import { digitsOnly } from '../lib/forms/normalizeDigits';
 import { createHash } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const savedPdfDigests = new Map<string, string>();
 
 async function savePdfArtifact(name: string, bytes: Uint8Array): Promise<void> {
-  const outputDir = join(process.cwd(), 'artifacts', 'pdf');
+  // Generated PDFs are test evidence only: write them to the OS temp dir,
+  // never into the repository (previously this rewrote tracked files).
+  const outputDir = join(tmpdir(), 'lattab-pdf-test-artifacts');
   await mkdir(outputDir, { recursive: true });
 
   const digest = createHash('sha256').update(bytes).digest('hex');

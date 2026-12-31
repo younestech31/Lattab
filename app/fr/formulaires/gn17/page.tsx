@@ -1,92 +1,31 @@
 import { Suspense } from 'react';
 import { Metadata } from 'next';
-import { SITE_URL, GOOGLE_MAPS_URL } from '@/lib/config';
+import { buildLocaleMetadata } from '@/lib/seo/localeMetadata';
+import { buildOfficialFormSchema } from '@/lib/seo/officialFormSchema';
 import UnifiedPageHeader from '@/components/ui/UnifiedPageHeader';
 import GN17FormFiller from '@/components/forms/gn17/GN17FormFiller';
 import { JsonLdScript } from '@/components/schema';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildLocaleMetadata({
+  lang: 'fr',
+  arPath: '/formulaires/gn17',
+  frPath: '/fr/formulaires/gn17',
   title: 'Formulaire Série G N° 17 — Déclaration de Plus-Value Immobilière',
   description: 'Remplissage et génération du formulaire officiel DGI Série G N° 17 : déclaration de la plus-value de cession d\'immeubles, calcul de l\'abattement pour durée de détention et liquidation de l\'impôt à 15% (Art. 80 bis du CIDTA).',
-  alternates: {
-    canonical: `${SITE_URL}/fr/formulaires/gn17`,
-    languages: {
-      'ar-DZ': `${SITE_URL}/formulaires/gn17`,
-      'fr-DZ': `${SITE_URL}/fr/formulaires/gn17`,
-      'x-default': `${SITE_URL}/formulaires/gn17`,
-    },
-  },
-  openGraph: {
-    title: 'Formulaire Série G N° 17 — Plus-Value Immobilière | Office Notarial Oran',
-    description: 'Imprimé officiel DGI rempli et prêt pour impression et dépôt légal auprès de la recette des impôts.',
-    url: `${SITE_URL}/fr/formulaires/gn17`,
-    locale: 'fr_DZ',
-    type: 'website',
-    images: [
-      {
-        url: `${SITE_URL}/og-image.jpg`,
-        width: 1200,
-        height: 630,
-        alt: 'Formulaire Série G N° 17 — Plus-Value Immobilière',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Formulaire Série G N° 17 — Plus-Value Immobilière | Office Notarial Oran',
-    description: 'Imprimé officiel DGI rempli et prêt pour impression et dépôt légal auprès de la recette des impôts.',
-    images: [`${SITE_URL}/og-image.jpg`],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+  ogTitle: 'Formulaire Série G N° 17 — Plus-Value Immobilière | Office Notarial Oran',
+  ogDescription: 'Imprimé officiel DGI rempli et prêt pour impression et dépôt légal auprès de la recette des impôts.',
+  twitterDescription: 'Imprimé officiel DGI rempli et prêt pour impression et dépôt légal auprès de la recette des impôts.',
+  siteName: 'الأستاذ لعطب محمد — موثق بوهران',
+  imageAlt: 'Formulaire Série G N° 17 — Plus-Value Immobilière',
+});
 
 export default function GN17PageFR() {
-  const serviceSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'GovernmentService',
-    '@id': `${SITE_URL}/fr#notary-office`,
-    'name': 'Formulaire Série G N° 17 — Déclaration de Plus-Value Immobilière',
-    'url': `${SITE_URL}/fr/formulaires/gn17`,
-    'description': 'Outil de remplissage du formulaire officiel Série G N° 17 pour la liquidation de l\'IRG/Plus-value immobilière et la génération d\'un fichier PDF conforme au gabarit officiel.',
-    'provider': {
-      '@type': 'GovernmentService',
-      '@id': `${SITE_URL}/fr#notary-office`,
-      'name': 'Office Notarial - Oran',
-      'legalName': 'Office Notarial - Oran',
-      'address': {
-        '@type': 'PostalAddress',
-        'streetAddress': 'Cité 557 Logements, Immeuble D24, 1er Étage, Appt 768, Akid Lotfi',
-        'addressLocality': 'Oran',
-        'addressRegion': 'Oran',
-        'postalCode': '31000',
-        'addressCountry': 'DZ'
-      },
-      'geo': {
-        '@type': 'GeoCoordinates',
-        'latitude': 35.7277124,
-        'longitude': -0.5931358
-      },
-      'hasMap': GOOGLE_MAPS_URL,
-      'areaServed': { '@type': 'AdministrativeArea', 'name': 'Oran' },
-      'openingHoursSpecification': [
-        {
-          '@type': 'OpeningHoursSpecification',
-          'dayOfWeek': ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
-          'opens': '08:30',
-          'closes': '12:00'
-        },
-        {
-          '@type': 'OpeningHoursSpecification',
-          'dayOfWeek': ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
-          'opens': '13:30',
-          'closes': '16:00'
-        }
-      ]
-    }
-  };
+  const serviceSchema = buildOfficialFormSchema({
+    lang: 'fr',
+    slug: 'gn17',
+    name: 'Formulaire Série G N° 17 — Déclaration de Plus-Value Immobilière',
+    description: 'Outil de remplissage du formulaire officiel Série G N° 17 pour la liquidation de l\'IRG/Plus-value immobilière et la génération d\'un fichier PDF conforme au gabarit officiel.',
+  });
 
   return (
     <div>

@@ -215,7 +215,10 @@ export default function PriceCalculator({ initialData, initialCommunes, initialR
           
           setMappedData(result.data);
           setCommunes(result.communes);
-          if (result.regionId && !regionId) {
+          // The API may have fallen back to a different commune (e.g.
+          // sale/rent spelling mismatch) — sync the selector to the
+          // commune the prices actually belong to.
+          if (result.regionId && result.regionId !== regionId) {
             setRegionId(result.regionId);
           }
         } else {

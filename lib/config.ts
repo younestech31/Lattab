@@ -88,5 +88,7 @@ export const SITE_CONFIG = {
 
 export const GOOGLE_MAPS_URL = 'https://maps.app.goo.gl/NwPD6ik2evPreyCc7';
 
-export const LAST_CONTENT_UPDATED = '2026-09-24';
+// NOTE: "last updated" is derived from the newest blog post in
+// lib/server/lastUpdated.ts (server-only). Do not hardcode a date here —
+// this module is imported by Client Components and cannot read the FS.
 

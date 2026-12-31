@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { SITE_URL } from '@/lib/config';
+import { buildLocaleMetadata } from '@/lib/seo/localeMetadata';
 import { Scale, Building2, Book, Landmark, ExternalLink, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import WebPageSchema from '@/components/WebPageSchema';
@@ -10,46 +11,18 @@ export const revalidate = 86400;
 
 export async function generateMetadata(): Promise<Metadata> {
   const desc = 'Annuaire pratique des sources officielles algériennes : justice, législation, registre du commerce, investissement, fiscalité, immobilier et services administratifs.';
-  
-  return {
-    title: { absolute: 'Liens officiels et juridiques utiles en Algérie | Notaire Oran' },
+
+  return buildLocaleMetadata({
+    lang: 'fr',
+    arPath: '/useful-links',
+    frPath: '/fr/useful-links',
+    title: 'Liens officiels et juridiques utiles en Algérie | Notaire Oran',
     description: desc,
-    alternates: {
-      canonical: `${SITE_URL}/fr/useful-links`,
-      languages: {
-        'ar-DZ': `${SITE_URL}/useful-links`,
-        'fr-DZ': `${SITE_URL}/fr/useful-links`,
-        'x-default': `${SITE_URL}/useful-links`,
-      },
-    },
-    openGraph: {
-      title: 'Annuaire des liens officiels, juridiques et administratifs en Algérie | Office Notarial - Oran',
-      description: desc,
-      url: `${SITE_URL}/fr/useful-links`,
-      siteName: 'Office Public Notarial - Oran',
-      locale: 'fr_DZ',
-      alternateLocale: ['ar_DZ'],
-      type: 'website',
-      images: [
-        {
-          url: `${SITE_URL}/og-image.jpg`,
-          width: 1200,
-          height: 630,
-          alt: 'Annuaire des liens officiels, juridiques et administratifs en Algérie',
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: 'Liens officiels et juridiques utiles en Algérie | Notaire Oran',
-      description: desc,
-      images: [`${SITE_URL}/og-image.jpg`],
-    },
-    robots: {
-      index: true,
-      follow: true,
-    },
-  };
+    ogTitle: 'Annuaire des liens officiels, juridiques et administratifs en Algérie | Office Notarial - Oran',
+    siteName: 'Office Public Notarial - Oran',
+    alternateLocale: 'ar_DZ',
+    imageAlt: 'Annuaire des liens officiels, juridiques et administratifs en Algérie',
+  });
 }
 
 const IconMap = {

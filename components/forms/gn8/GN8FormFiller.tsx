@@ -124,6 +124,11 @@ export default function GN8FormFiller() {
         : `Formulaire_G08_Declaration_Existence_${dateStr}.pdf`;
 
       downloadPdfBytes(pdfBytes, fileName);
+      // Privacy: the official PDF has been downloaded — do not leave the
+      // citizen's tax identifiers sitting in localStorage afterwards.
+      clearDraft('gn8');
+      skipNextSaveRef.current = true;
+      setSavedAt(null);
     } catch (err: unknown) {
       console.error('GN8 PDF generation error:', err);
       const msg = err instanceof Error ? err.message : String(err);

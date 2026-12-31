@@ -1,45 +1,15 @@
-export const KNOWN_STATIC_ROUTES = new Set([
-  '/',
-  '/fr',
-  '/blog',
-  '/fr/blog',
-  '/services',
-  '/fr/services',
-  '/calculateur-prix-referentiel',
-  '/fr/calculateur-prix-referentiel',
-  '/useful-links',
-  '/fr/useful-links',
-  '/terms-privacy',
-  '/fr/terms-privacy',
-  '/a-propos',
-  '/fr/a-propos',
-  '/contact',
-  '/fr/contact',
-  '/services/vente-immobiliere',
-  '/fr/services/vente-immobiliere',
-  '/services/creation-societe',
-  '/fr/services/creation-societe',
-  '/services/procuration',
-  '/fr/services/procuration',
-  '/services/succession',
-  '/fr/services/succession',
-  '/services/contrat-mariage',
-  '/fr/services/contrat-mariage',
-  '/services/hypotheque',
-  '/fr/services/hypotheque',
-  '/formulaires',
-  '/fr/formulaires',
-  '/formulaires/gn17',
-  '/fr/formulaires/gn17',
-  '/formulaires/gn31',
-  '/fr/formulaires/gn31',
-  '/formulaires/gn8',
-  '/fr/formulaires/gn8',
-  '/formulaires/gn51',
-  '/fr/formulaires/gn51',
-  '/nae',
-  '/fr/nae',
-]);
+import { STATIC_LOCALE_MAP } from './localeMap';
+
+/**
+ * Single source of truth: static routes are derived from STATIC_LOCALE_MAP
+ * (the same registry the sitemap uses) instead of a hand-maintained copy.
+ * Adding a page = adding one entry there; tests/route-registries.test.ts
+ * fails CI if a page exists without a registry entry (which would
+ * otherwise be silently noindexed by middleware).
+ */
+export const KNOWN_STATIC_ROUTES = new Set(
+  STATIC_LOCALE_MAP.flatMap((entry) => [entry.arPath, ...(entry.frPath ? [entry.frPath] : [])]),
+);
 
 // Keep middleware edge-compatible: do not import the filesystem-backed blog registry here.
 // Any syntactically valid article slug can pass the middleware indexability check. Next.js

@@ -9,7 +9,7 @@ on:
       - main
     paths:
       - 'lib/data/usefulLinks.ts'
-      - 'scripts/check-useful-links.mjs'
+      - 'tools/check-useful-links.mjs'
       - '.github/workflows/useful-links-health.yml'
 
 permissions:
@@ -30,4 +30,4 @@ jobs:
           node-version: 20
 
       - name: Check external destinations
-        run: node scripts/check-useful-links.mjs
+        run: node tools/check-useful-links.mjs

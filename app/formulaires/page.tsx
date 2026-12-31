@@ -1,48 +1,23 @@
 import { Metadata } from 'next';
 import { SITE_URL } from '@/lib/config';
+import { buildLocaleMetadata } from '@/lib/seo/localeMetadata';
 import UnifiedPageHeader from '@/components/ui/UnifiedPageHeader';
 import FormsIndex from '@/components/forms/FormsIndex';
 import { JsonLdScript } from '@/components/schema';
 
 export const revalidate = 86400;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildLocaleMetadata({
+  lang: 'ar',
+  arPath: '/formulaires',
+  frPath: '/fr/formulaires',
   title: 'استمارات ضريبية رسمية للتعبئة — ج 17 ج 31 ج 08 ج 51 | ديوان التوثيق وهران',
   description: 'تعبئة وطباعة استمارات المديرية العامة للضرائب: ج17 لفائض القيمة العقارية، ج31 للرسم العقاري، ج08 للتصريح بالوجود، وج51 لمداخيل الإيجار.',
-  alternates: {
-    canonical: `${SITE_URL}/formulaires`,
-    languages: {
-      'ar-DZ': `${SITE_URL}/formulaires`,
-      'fr-DZ': `${SITE_URL}/fr/formulaires`,
-      'x-default': `${SITE_URL}/formulaires`,
-    },
-  },
-  openGraph: {
-    title: 'استمارات ضريبية رسمية للتعبئة — ج 17 ج 31 ج 08 ج 51 | ديوان التوثيق وهران',
-    description: 'تعبئة وطباعة استمارات المديرية العامة للضرائب DGI: فائض القيمة ج17، الرسم العقاري ج31، التصريح بالوجود ج08، ومداخيل الإيجار ج51.',
-    url: `${SITE_URL}/formulaires`,
-    locale: 'ar_DZ',
-    type: 'website',
-    images: [
-      {
-        url: `${SITE_URL}/og-image.jpg`,
-        width: 1200,
-        height: 630,
-        alt: 'استمارات ضريبية رسمية للتعبئة — ج 17 ج 31 ج 08 ج 51',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'استمارات ضريبية رسمية للتعبئة — ج 17 ج 31 ج 08 ج 51 | ديوان التوثيق وهران',
-    description: 'تعبئة وطباعة الاستمارات الجبائية الرسمية للمديرية العامة للضرائب DGI: فائض القيمة ج 17، الرسم العقاري ج 31، تصريح بالوجود ج 08، وإيجار العقارات ج 51.',
-    images: [`${SITE_URL}/og-image.jpg`],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+  ogDescription: 'تعبئة وطباعة استمارات المديرية العامة للضرائب DGI: فائض القيمة ج17، الرسم العقاري ج31، التصريح بالوجود ج08، ومداخيل الإيجار ج51.',
+  twitterDescription: 'تعبئة وطباعة الاستمارات الجبائية الرسمية للمديرية العامة للضرائب DGI: فائض القيمة ج 17، الرسم العقاري ج 31، تصريح بالوجود ج 08، وإيجار العقارات ج 51.',
+  siteName: 'الأستاذ لعطب محمد — موثق بوهران',
+  imageAlt: 'استمارات ضريبية رسمية للتعبئة — ج 17 ج 31 ج 08 ج 51',
+});
 
 export default function FormulairesPage() {
   const itemListSchema = {

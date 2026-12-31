@@ -1,4 +1,3 @@
-// @ts-expect-error arabic-persian-reshaper has untyped CommonJS exports
 import { ArabicShaper } from 'arabic-persian-reshaper';
 
 /**

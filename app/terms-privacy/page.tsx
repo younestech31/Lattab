@@ -1,44 +1,29 @@
 import React from 'react';
 import { Metadata } from 'next';
 import { Shield, FileText, Scale, Lock, Phone, MapPin, Mail, Clock, CheckCircle, AlertTriangle, Info } from 'lucide-react';
-import { OFFICE_INFO, LAST_CONTENT_UPDATED, SITE_CONFIG, SITE_URL, GOOGLE_MAPS_URL } from '@/lib/config';
+import { OFFICE_INFO, SITE_CONFIG, SITE_URL, GOOGLE_MAPS_URL } from '@/lib/config';
+import { LAST_CONTENT_UPDATED } from '@/lib/server/lastUpdated';
+import { buildLocaleMetadata } from '@/lib/seo/localeMetadata';
 import PhoneLink from '@/components/ui/PhoneLink';
 import UnifiedPageHeader from '@/components/ui/UnifiedPageHeader';
 import ObfuscatedContact from '@/components/ui/ObfuscatedContact';
 import AfterHoursPhone from '@/components/ui/AfterHoursPhone';
 
-export const metadata: Metadata = {
-  title: { absolute: 'الشروط والأحكام وسياسة الخصوصية — موثق وهران' },
+export const metadata: Metadata = buildLocaleMetadata({
+  lang: 'ar',
+  arPath: '/terms-privacy',
+  frPath: '/fr/terms-privacy',
+  title: 'الشروط والأحكام وسياسة الخصوصية — موثق وهران',
   description: 'الشروط والأحكام وسياسة الخصوصية لموقع ديوان التوثيق بوهران: جمع البيانات الشخصية ومعالجتها وحمايتها وحقوق المستخدمين.',
-  alternates: {
-    canonical: `${SITE_URL}/terms-privacy`,
-    languages: {
-      'ar-DZ': `${SITE_URL}/terms-privacy`,
-      'fr-DZ': `${SITE_URL}/fr/terms-privacy`,
-      'x-default': `${SITE_URL}/terms-privacy`,
-    },
-  },
-  openGraph: {
-    url: `${SITE_URL}/terms-privacy`,
-    title: 'الشروط والأحكام وسياسة الخصوصية — موثق وهران',
-    description: 'الشروط والأحكام وسياسة الخصوصية لموقع ديوان التوثيق بوهران، بما يشمل جمع البيانات الشخصية واستخدامها وحمايتها.',
-    siteName: 'ديوان التوثيق ببلدية وهران',
-    locale: 'ar_DZ',
-    alternateLocale: ['fr_DZ'],
-    type: 'website',
-    images: [{ url: `${SITE_URL}/logo.webp`, width: 512, height: 512, alt: 'الشروط والأحكام وسياسة الخصوصية' }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'الشروط والأحكام وسياسة الخصوصية — موثق وهران',
-    description: 'تعرف على الشروط والأحكام وسياسة الخصوصية لديوان التوثيق - وهران بوهران: كيفية جمع بياناتك واستخدامها وحمايتها.',
-    images: [`${SITE_URL}/logo.webp`],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+  ogDescription: 'الشروط والأحكام وسياسة الخصوصية لموقع ديوان التوثيق بوهران، بما يشمل جمع البيانات الشخصية واستخدامها وحمايتها.',
+  twitterDescription: 'تعرف على الشروط والأحكام وسياسة الخصوصية لديوان التوثيق - وهران بوهران: كيفية جمع بياناتك واستخدامها وحمايتها.',
+  siteName: 'ديوان التوثيق ببلدية وهران',
+  alternateLocale: 'fr_DZ',
+  image: `${SITE_URL}/logo.webp`,
+  imageWidth: 512,
+  imageHeight: 512,
+  imageAlt: 'الشروط والأحكام وسياسة الخصوصية',
+});
 
 export const revalidate = 86400;
 

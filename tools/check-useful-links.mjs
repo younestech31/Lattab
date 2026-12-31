@@ -1,0 +1,75 @@
+#!/usr/bin/env node
+/**
+ * Health-checks every external URL listed in lib/data/usefulLinks.ts.
+ *
+ * The URLs are extracted from the data file (url / urlFr fields) so this
+ * script can never drift from what the site actually links to.
+ *
+ * Usage: node tools/check-useful-links.mjs [--timeout-ms=15000]
+ * Exit code 0 when every destination responds, 1 otherwise.
+ */
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const source = readFileSync(join(root, 'lib', 'data', 'usefulLinks.ts'), 'utf8');
+
+const timeoutArg = process.argv.find((a) => a.startsWith('--timeout-ms='));
+const TIMEOUT_MS = timeoutArg ? Number(timeoutArg.split('=')[1]) || 15000 : 15000;
+
+const urls = [
+  ...new Set(
+    [...source.matchAll(/(?:url|urlFr):\s*'([^']+)'/g)].map((m) => m[1].trim()),
+  ),
+];
+
+if (urls.length === 0) {
+  console.error('No URLs found in lib/data/usefulLinks.ts — extraction is broken.');
+  process.exit(2);
+}
+
+async function check(url) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  try {
+    let res = await fetch(url, {
+      method: 'HEAD',
+      redirect: 'follow',
+      signal: controller.signal,
+      headers: { 'user-agent': 'LattabLinkChecker/1.0 (+https://lattab.vercel.app)' },
+    });
+    // Some government servers reject HEAD; retry with a ranged GET.
+    if (res.status === 405 || res.status === 403) {
+      res = await fetch(url, {
+        method: 'GET',
+        redirect: 'follow',
+        signal: controller.signal,
+        headers: {
+          'user-agent': 'LattabLinkChecker/1.0 (+https://lattab.vercel.app)',
+          range: 'bytes=0-1023',
+        },
+      });
+    }
+    return { url, ok: res.status < 400, status: res.status };
+  } catch (err) {
+    return { url, ok: false, status: 0, error: err?.name === 'AbortError' ? 'timeout' : String(err?.message ?? err) };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+const results = await Promise.all(urls.map(check));
+const failures = results.filter((r) => !r.ok);
+
+for (const r of results) {
+  const mark = r.ok ? 'OK  ' : 'FAIL';
+  const detail = r.error ? ` (${r.error})` : ` (${r.status})`;
+  console.log(`${mark} ${r.url}${detail}`);
+}
+
+console.log(`\n${results.length - failures.length}/${results.length} links OK.`);
+if (failures.length > 0) {
+  console.error(`\n${failures.length} broken link(s) — update lib/data/usefulLinks.ts.`);
+  process.exit(1);
+}

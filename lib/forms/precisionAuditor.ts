@@ -1,8 +1,6 @@
 import { PDFDocument, rgb, PDFFont, StandardFonts } from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
 import { FormFieldCoord, FormLocale } from './types';
-import { shapeArabicForPdf, hasArabic } from './textShaper';
-import { formatPdfDate } from './fillOfficialPdf';
 
 export const PT_PER_MM = 72 / 25.4; // 2.8346456692913384
 export const MM_PER_PT = 25.4 / 72; // 0.3527777777777778
@@ -603,8 +601,7 @@ export async function generateCalibrationOverlayPdf(options: {
   formTitle: string;
   fontBytes?: ArrayBuffer;
 }): Promise<Uint8Array> {
-  const { templateBytes, fields, lang, fontBytes } = options;
-  const isAr = lang === 'ar';
+  const { templateBytes, fields, fontBytes } = options;
 
   const pdfDoc = await PDFDocument.load(templateBytes);
   pdfDoc.registerFontkit(fontkit);

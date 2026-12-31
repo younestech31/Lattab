@@ -92,7 +92,6 @@ export async function extractPageGeometry(pdfPath: string, pageNum: number) {
 
       let idx = 0;
       const pts: Array<[number, number]> = [];
-      let subStart = 0;
       const flushSubpath = () => {
         if (pts.length >= 2) {
           let minX = Infinity,
@@ -118,7 +117,6 @@ export async function extractPageGeometry(pdfPath: string, pageNum: number) {
           }
         }
         pts.length = 0;
-        subStart++;
       };
 
       while (idx < arr.length) {
@@ -175,7 +173,7 @@ async function cli() {
     if (!byRow.has(rowKey)) byRow.set(rowKey, []);
     byRow.get(rowKey)!.push(b);
   }
-  for (const [yKey, rowBoxes] of [...byRow.entries()].sort((a, b) => b[0] - a[0])) {
+  for (const [_yKey, rowBoxes] of [...byRow.entries()].sort((a, b) => b[0] - a[0])) {
     const sorted = [...rowBoxes].sort((a, b) => a.x - b.x);
     // Deduplicate overlapping fill/stroke at same coords
     const uniq: RectBox[] = [];

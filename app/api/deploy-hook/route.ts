@@ -34,7 +34,13 @@ export async function POST(request: Request): Promise<Response> {
 
   const allUrls = [...staticPages, ...blogUrls];
 
-  await pingIndexNow(allUrls);
+  const ping = await pingIndexNow(allUrls);
+  if (!ping.success) {
+    return NextResponse.json(
+      { error: 'IndexNow submission failed', status: ping.status, submitted: 0 },
+      { status: 502 },
+    );
+  }
 
   const result = {
     submitted: allUrls.length,

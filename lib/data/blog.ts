@@ -19,37 +19,48 @@ export interface BlogPost {
   arSlug?: string;
 }
 
-
 function parseFrontmatterDate(value: unknown, file: string, field: string, required: boolean): string | undefined {
   if (value == null || value === '') {
-    if (required) throw new Error(`Missing required ${field} in content/blog/${file}`);
+    if (required) throw new Error(`Missing required ${field} in ${file}`);
     return undefined;
   }
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
-    throw new Error(`Invalid ${field} in content/blog/${file}; expected YYYY-MM-DD`);
+    throw new Error(`Invalid ${field} in ${file}; expected YYYY-MM-DD`);
   }
   const parsed = new Date(`${value}T00:00:00.000Z`);
   if (!Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== value) {
-    throw new Error(`Invalid ${field} in content/blog/${file}; expected a real calendar date`);
+    throw new Error(`Invalid ${field} in ${file}; expected a real calendar date`);
   }
   return value;
 }
 
-function loadBlogPosts(): BlogPost[] {
-  const contentDir = path.join(process.cwd(), 'content', 'blog');
+function loadBlogPostsForLocale(locale: 'ar' | 'fr'): BlogPost[] {
+  const isFr = locale === 'fr';
+  const contentDir = path.join(process.cwd(), 'content', 'blog', ...(isFr ? ['fr'] : []));
   if (!fs.existsSync(contentDir)) return [];
-  const files = fs.readdirSync(contentDir).filter(f => f.endsWith('.md'));
 
-  return files.map(file => {
+  const files = fs
+    .readdirSync(contentDir)
+    .filter((f) => f.endsWith('.md'))
+    .sort();
+
+  const posts: BlogPost[] = files.map((file) => {
     const slug = file.replace(/\.md$/, '');
+    const displayFile = `content/blog/${isFr ? 'fr/' : ''}${file}`;
     const raw = fs.readFileSync(path.join(contentDir, file), 'utf-8');
     const { data } = matter(raw);
-    
+
     // Require real publication dates; never synthesize SEO dates.
-    const dateISO = parseFrontmatterDate(data.dateISO, file, 'dateISO', true)!;
-    const dateModified = parseFrontmatterDate(data.dateModified, file, 'dateModified', false);
-    const dateObj = new Date(`${dateISO}T00:00:00`);
-    const formattedDate = dateObj.toLocaleDateString('ar-DZ', { year: 'numeric', month: 'long', day: 'numeric' });
+    // A malformed article fails the build loudly (naming the file) rather
+    // than silently publishing wrong metadata — tests/blog-content.test.ts
+    // guards every committed article.
+    const dateISO = parseFrontmatterDate(data.dateISO, displayFile, 'dateISO', true)!;
+    const dateModified = parseFrontmatterDate(data.dateModified, displayFile, 'dateModified', false);
+    const formattedDate = new Date(`${dateISO}T00:00:00`).toLocaleDateString(isFr ? 'fr-DZ' : 'ar-DZ', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    });
 
     return {
       id: slug, // Using slug as id for compatibility
@@ -60,56 +71,40 @@ function loadBlogPosts(): BlogPost[] {
       date: formattedDate,
       dateISO,
       ...(dateModified ? { dateModified } : {}),
-      category: data.category ?? 'عام',
-      readTime: data.readTime ? `${data.readTime} دقائق` : '5 دقائق',
-      language: data.language ?? 'ar',
+      category: data.category ?? (isFr ? 'Général' : 'عام'),
+      readTime: data.readTime ? `${data.readTime} ${isFr ? 'minutes' : 'دقائق'}` : isFr ? '5 minutes' : '5 دقائق',
+      language: data.language ?? locale,
       tags: data.tags,
       arSlug: data.arSlug,
     } satisfies BlogPost;
-  }).filter(post => post.dateISO <= new Date().toISOString().split('T')[0]).sort((a, b) => b.dateISO.localeCompare(a.dateISO));
+  });
+
+  const today = new Date().toISOString().split('T')[0];
+  const future = posts.filter((post) => post.dateISO > today);
+  if (future.length > 0 && process.env.NODE_ENV === 'development') {
+    console.warn(
+      `[blog] ${future.length} future-dated article(s) hidden until their publication date: ${future
+        .map((p) => p.slug)
+        .join(', ')}`,
+    );
+  }
+
+  return posts
+    .filter((post) => post.dateISO <= today)
+    .sort((a, b) => b.dateISO.localeCompare(a.dateISO));
 }
 
-function loadFrenchBlogPosts(): BlogPost[] {
-  const contentDir = path.join(process.cwd(), 'content', 'blog', 'fr');
-  if (!fs.existsSync(contentDir)) return [];
-  const files = fs.readdirSync(contentDir).filter(f => f.endsWith('.md'));
+export const blogPosts: BlogPost[] = loadBlogPostsForLocale('ar');
+export const frBlogPosts: BlogPost[] = loadBlogPostsForLocale('fr');
 
-  return files.map(file => {
-    const slug = file.replace(/\.md$/, '');
-    const raw = fs.readFileSync(path.join(contentDir, file), 'utf-8');
-    const { data } = matter(raw);
-    
-    // Require real publication dates; never synthesize SEO dates.
-    const dateISO = parseFrontmatterDate(data.dateISO, file, 'dateISO', true)!;
-    const dateModified = parseFrontmatterDate(data.dateModified, file, 'dateModified', false);
-    const dateObj = new Date(`${dateISO}T00:00:00`);
-    const formattedDate = dateObj.toLocaleDateString('fr-DZ', { year: 'numeric', month: 'long', day: 'numeric' });
-
-    return {
-      id: slug,
-      slug,
-      icon: data.icon || 'FileText',
-      title: data.title ?? slug,
-      description: data.description ?? '',
-      date: formattedDate,
-      dateISO,
-      ...(dateModified ? { dateModified } : {}),
-      category: data.category ?? 'Général',
-      readTime: data.readTime ? `${data.readTime} minutes` : '5 minutes',
-      language: data.language ?? 'fr',
-      tags: data.tags,
-      arSlug: data.arSlug,
-    } satisfies BlogPost;
-  }).filter(post => post.dateISO <= new Date().toISOString().split('T')[0]).sort((a, b) => b.dateISO.localeCompare(a.dateISO));
-}
-
-export const blogPosts: BlogPost[] = loadBlogPosts();
-export const frBlogPosts: BlogPost[] = loadFrenchBlogPosts();
-
+/**
+ * Accessors are cached module-level exports — previously each call
+ * synchronously re-read and re-parsed every Markdown file.
+ */
 export function getBlogPosts(): BlogPost[] {
-  return loadBlogPosts();
+  return blogPosts;
 }
 
 export function getFrBlogPosts(): BlogPost[] {
-  return loadFrenchBlogPosts();
+  return frBlogPosts;
 }

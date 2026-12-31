@@ -1,48 +1,22 @@
 import { Metadata } from 'next';
 import { SITE_URL } from '@/lib/config';
+import { buildLocaleMetadata } from '@/lib/seo/localeMetadata';
 import UnifiedPageHeader from '@/components/ui/UnifiedPageHeader';
 import FormsIndex from '@/components/forms/FormsIndex';
 import { JsonLdScript } from '@/components/schema';
 
 export const revalidate = 86400;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildLocaleMetadata({
+  lang: 'fr',
+  arPath: '/formulaires',
+  frPath: '/fr/formulaires',
   title: 'Formulaires fiscaux officiels à remplir — G17 G31 G08 G51 | Office notarial Oran',
   description: 'Préparez et imprimez les formulaires de la DGI : G17 (plus-value immobilière), G31 (taxe foncière), G08 (déclaration d’existence) et G51 (revenus locatifs).',
-  alternates: {
-    canonical: `${SITE_URL}/fr/formulaires`,
-    languages: {
-      'ar-DZ': `${SITE_URL}/formulaires`,
-      'fr-DZ': `${SITE_URL}/fr/formulaires`,
-      'x-default': `${SITE_URL}/formulaires`,
-    },
-  },
-  openGraph: {
-    title: 'Formulaires fiscaux officiels à remplir — G17 G31 G08 G51 | Office notarial Oran',
-    description: 'Remplissage et impression des formulaires fiscaux officiels de la DGI : plus-value immobilière G17, taxe foncière G31, déclaration d’existence G08 et location immobilière G51.',
-    url: `${SITE_URL}/fr/formulaires`,
-    locale: 'fr_DZ',
-    type: 'website',
-    images: [
-      {
-        url: `${SITE_URL}/og-image.jpg`,
-        width: 1200,
-        height: 630,
-        alt: 'Formulaires fiscaux officiels à remplir — G17 G31 G08 G51',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Formulaires fiscaux officiels à remplir — G17 G31 G08 G51 | Office notarial Oran',
-    description: 'Remplissage et impression des formulaires fiscaux officiels de la DGI : plus-value immobilière G17, taxe foncière G31, déclaration d’existence G08 et location immobilière G51.',
-    images: [`${SITE_URL}/og-image.jpg`],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+  ogDescription: 'Remplissage et impression des formulaires fiscaux officiels de la DGI : plus-value immobilière G17, taxe foncière G31, déclaration d’existence G08 et location immobilière G51.',
+  siteName: 'الأستاذ لعطب محمد — موثق بوهران',
+  imageAlt: 'Formulaires fiscaux officiels à remplir — G17 G31 G08 G51',
+});
 
 export default function FormulairesPageFR() {
   const itemListSchema = {

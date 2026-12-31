@@ -1,3 +1,7 @@
+> **Status: completed.** This plan describes the migration from cookie-based
+> to URL-segment (`/` AR, `/fr` FR) routing, which is now the implemented
+> architecture. Kept for historical context — see README.md.
+
 # i18n URL-Segment Migration Plan
 This document outlines the complete transition plan from cookie-based language routing to deterministic URL-segment routing (`/` for Arabic and `/fr` for French).
 
