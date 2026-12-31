@@ -11,6 +11,7 @@ export interface LanguageContextType {
   setLang: (lang: Language) => void;
   toggleLang: () => void;
   isPending: boolean;
+  alternatePaths: Record<Language, string> | null;
   setAlternatePaths: (paths: Record<Language, string> | null) => void;
 }
 
@@ -22,7 +23,7 @@ function resolveLangFromPath(pathname: string | null): Language {
 }
 
 /** Map a path to the other language using alternatePaths, blog pairs, or /fr prefix. */
-function resolveTargetPath(
+export function resolveTargetPath(
   pathname: string,
   nextLang: Language,
   alternatePaths: Record<Language, string> | null,
@@ -113,7 +114,7 @@ export function LanguageProvider({
 
   return (
     <LanguageContext.Provider
-      value={{ lang: langFromPath, setLang, toggleLang, isPending, setAlternatePaths }}
+      value={{ lang: langFromPath, setLang, toggleLang, isPending, alternatePaths, setAlternatePaths }}
     >
       {children}
     </LanguageContext.Provider>

@@ -106,6 +106,7 @@ export function buildBlogMetadata(lang: BlogLang, post: BlogPost): Metadata {
       card: 'summary_large_image',
       title: renderedTitle,
       description: enrichedDesc,
+      images: [`${selfUrl}/opengraph-image`],
     },
   };
 }

@@ -23,10 +23,18 @@ export function getNAEActivityTitle(activity: NAEActivity, lang: NAEPageLanguage
     : activity.code;
 }
 
+/** Compact page title: activity name + code, without the long site-suffix tail. */
+export function getNAEPageTitle(activity: NAEActivity, lang: NAEPageLanguage): string {
+  const title = getNAEActivityTitle(activity, lang);
+  return lang === "ar"
+    ? `${title} ${activity.code} | موثق وهران`
+    : `${title} ${activity.code} | Notaire Oran`;
+}
+
 export function getNAEPageDescription(activity: NAEActivity, lang: NAEPageLanguage): string {
   const title = getNAEActivityTitle(activity, lang);
   if (lang === "ar") {
-    return `بطاقة مرجعية للنشاط الاقتصادي «${title}»، رمز NAE ${activity.code}. تتضمن التسمية والتصنيف ومحتوى النشاط والبيانات التنظيمية المتاحة في ملف المصدر.`;
+    return `بطاقة مرجعية للنشاط الاقتصادي «${title}»، رمز NAE ${activity.code}.`;
   }
   const content = activity.contenue_fr.replace(/\s+/gu, " ").trim();
   const excerpt = content.length > 150 ? `${content.slice(0, 147).trimEnd()}…` : content;

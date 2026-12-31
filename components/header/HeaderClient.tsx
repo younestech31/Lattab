@@ -156,6 +156,7 @@ export default function HeaderClient() {
             height={40}
             quality={75}
             priority={true}
+            fetchPriority="high"
           />
         </div>
         <div>

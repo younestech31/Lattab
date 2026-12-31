@@ -12,6 +12,8 @@ import type { NAEActivity } from "@/lib/nae/schema";
 import type { ActivityItem } from "@/components/nae/types";
 import type { NAEPageLanguage } from "./seo";
 import { getNAELocalizedField } from "./display";
+import { SITE_URL } from "@/lib/config";
+import { JsonLdScript } from "@/components/schema";
 
 export type { NAEPageLanguage } from "./seo";
 
@@ -259,8 +261,34 @@ export function NAEActivityDetailPage({ lang, activity }: { lang: NAEPageLanguag
     openSource: "Portail officiel Sidjilcom",
   };
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": ar ? "الرئيسية" : "Accueil",
+        "item": ar ? SITE_URL : `${SITE_URL}/fr`,
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": ar ? "مدونة الأنشطة الاقتصادية" : "Nomenclature des activités économiques",
+        "item": `${SITE_URL}${action}`,
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": `${title} — ${activity.code}`,
+        "item": `${SITE_URL}${action}/${activity.code}`,
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-gray-50" dir={ar ? "rtl" : "ltr"} lang={lang}>
+      <JsonLdScript schema={breadcrumbSchema} />
       <UnifiedPageHeader
         lang={lang}
         eyebrow={ar ? "الديوان العمومي للتوثيق — وهران" : "Office public de notariat — Maître Lattab Mohamed, Oran"}

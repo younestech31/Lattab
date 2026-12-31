@@ -1,19 +1,20 @@
 import NextTopLoader from 'nextjs-toploader';
 import { LanguageProvider } from '@/lib/i18n';
 import type { Metadata } from 'next';
-import { Cairo } from 'next/font/google';
-import './globals.css';
+import localFont from 'next/font/local';
+import '@/app/globals.css';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import { AnalyticsWrapper } from "@/components/AnalyticsWrapper";
+import { AnalyticsWrapper } from '@/components/AnalyticsWrapper';
 import CookieBanner from '@/components/CookieBanner';
 import { SITE_URL, OFFICE_INFO } from '@/lib/config';
-import { headers } from 'next/headers';
 import type { Viewport } from 'next';
+import { SPECULATION_RULES } from '@/lib/seo/speculationRules';
 
-const cairo = Cairo({ 
-  subsets: ['arabic', 'latin'], 
+// Self-hosted from public/fonts (avoids build-time Google Fonts dependency)
+const cairo = localFont({
+  src: '../public/fonts/Cairo-Regular.ttf',
   variable: '--font-cairo',
   display: 'swap',
   preload: true,
@@ -92,35 +93,46 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({children}: {children: React.ReactNode}) {
-  const requestHeaders = await headers();
-  const lang = requestHeaders.get('x-lang') === 'fr' ? 'fr' : 'ar';
+/**
+ * Shared root layout for both AR and FR route groups. Locale is supplied by
+ * the route group (not from request headers) so public pages remain static/ISR
+ * and can be shared-cached.
+ */
+export default function RootLayout({
+  children,
+  lang,
+}: {
+  children: React.ReactNode;
+  lang: 'ar' | 'fr';
+}) {
   const isArabic = lang === 'ar';
 
   return (
-    <html lang={lang === "fr" ? "fr-DZ" : "ar-DZ"} dir={isArabic ? "rtl" : "ltr"} className={cairo.variable}>
+    <html lang={isArabic ? 'ar-DZ' : 'fr-DZ'} dir={isArabic ? 'rtl' : 'ltr'} className={cairo.variable}>
+      {/* eslint-disable-next-line @next/next/no-head-element -- App Router root layout needs <head> for preload/speculation rules */}
       <head>
-        {/* Favicon */}
+        {/* Favicon + PWA icons */}
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
-        {/* Apple Touch Icon */}
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-        {/* PWA Manifest */}
         <link rel="manifest" href="/manifest.json" />
-
+        {/* Preload the header/hero brand image (LCP candidate) */}
+        <link rel="preload" as="image" href="/logo-small.webp" fetchPriority="high" />
+        {/* Speculation rules for top internal paths (hash-allowlisted in CSP) */}
+        <script type="speculationrules" dangerouslySetInnerHTML={{ __html: SPECULATION_RULES }} />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         {/* next/font/google self-hosts Cairo at build time — no runtime Google Fonts connection occurs */}
       </head>
       <body className={`${cairo.className} font-cairo`} suppressHydrationWarning>
         <LanguageProvider>
-          <a 
-            href="#main-content" 
+          <a
+            href="#main-content"
             className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 [html[dir=rtl]_&]:focus:right-4 [html[dir=rtl]_&]:focus:left-auto focus:z-[9999] focus:bg-emerald-600 focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:font-bold"
           >
             تخطى إلى المحتوى الرئيسي / Passer au contenu principal
           </a>
-          <NextTopLoader 
+          <NextTopLoader
             color="#059669"
             showSpinner={false}
             height={3}
@@ -129,7 +141,7 @@ export default async function RootLayout({children}: {children: React.ReactNode}
             <Header />
           </div>
           <FloatingWhatsApp />
-          
+
           <main id="main-content" className="flex-grow flex flex-col">
             {children}
           </main>

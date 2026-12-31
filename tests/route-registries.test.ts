@@ -14,7 +14,9 @@ function collectStaticPageRoutes(dir: string, prefix = ''): string[] {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       if (entry.name.startsWith('[')) continue; // dynamic segment
-      routes.push(...collectStaticPageRoutes(full, `${prefix}/${entry.name}`));
+      // Route groups like (ar) and (fr) do not appear in the URL.
+      const segment = /^\(.*\)$/.test(entry.name) ? prefix : `${prefix}/${entry.name}`;
+      routes.push(...collectStaticPageRoutes(full, segment));
     } else if (entry.name === 'page.tsx') {
       routes.push(prefix === '' ? '/' : prefix);
     }
@@ -33,10 +35,16 @@ test('every STATIC_LOCALE_MAP entry has a real page file', () => {
   const missing: string[] = [];
   for (const entry of STATIC_LOCALE_MAP) {
     const hasPage = (parts: string[]) => {
-      if (existsSync(path.join(root, 'app', ...parts, 'page.tsx'))) return true;
-      // Entries under a dynamic route folder (e.g. /services/[slug]) are covered by it.
-      for (let i = parts.length - 1; i >= 1; i--) {
-        if (existsSync(path.join(root, 'app', ...parts.slice(0, i), '[slug]', 'page.tsx'))) return true;
+      // AR/FR route groups do not affect URL paths.
+      const candidates = [['(ar)', ...parts], ['(fr)', ...parts], parts];
+      for (const candidate of candidates) {
+        if (existsSync(path.join(root, 'app', ...candidate, 'page.tsx'))) return true;
+        // Entries under a dynamic route folder (e.g. /services/[slug]) are covered by it.
+        for (let i = candidate.length - 1; i >= 1; i--) {
+          if (existsSync(path.join(root, 'app', ...candidate.slice(0, i), '[slug]', 'page.tsx'))) {
+            return true;
+          }
+        }
       }
       return false;
     };

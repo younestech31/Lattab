@@ -1,27 +1,62 @@
-# Maître Lattab Mohamed — Notaire Agréé, Oran, Algérie
 # مكتب الأستاذ لعطب محمد — موثق معتمد، وهران، الجزائر
 
-> A licensed notary office in Oran (Wilaya 31), Algeria, 
-> specializing in real estate deeds, company formation, POA, 
-> inheritance, and marriage contracts.
+> Office public notarial de Maître Lattab Mohamed, notaire agréé près le tribunal de Fellaoucen, Oran, Algérie.
 
-## Contact
-- Phone: +213562296981
-- Support phone (الدعم خارج أوقات العمل / Assistance hors heures de travail): +213558440001
-- Address: Cité 557 Logements, Immeuble D24, 1er étage, N°768, Colonel Lotfi, Oran
-- Hours: Sunday–Thursday 08:30–12:00 and 13:30–16:00
+هاتف المكتب: ‎+213 562 29 69 81‎ — هاتف الدعم خارج أوقات العمل: ‎+213 558 44 00 01‎ — البريد الإلكتروني: maitrelattabmohamed@gmail.com — العنوان: حي 557 مسكن، العمارة D24، الطابق الأول، رقم 768، العقيد لطفي، وهران‎ 31000. أوقات العمل: الأحد إلى الخميس 08:30–12:00 و13:30–16:00. نطاق الخدمة: وهران (31) والعقيد لطفي وبئر الجير ضمن اختصاص محكمة فلاوسن. اللغات: العربية والفرنسية.
 
-## Services
-- Acte de vente immobilier / عقد البيع العقاري
-- Création de sociétés (SARL, EURL, SPA) / تأسيس الشركات
-- Procuration générale et spéciale / الوكالات العامة والخاصة
-- Succession et héritage / الإرث والتركة
-- Contrat de mariage / عقد الزواج
-- Hypothèque et crédit bancaire / الرهن العقاري
-- Calculateur prix référentiel immobilier 2026
+## الصفحات الرئيسية
 
-## Coverage Area
-Oran, Ain Temouchent, Mostaganem, Relizane (Wilaya 31, 46, 27, 48)
+- [الصفحة الرئيسية — ديوان التوثيق بوهران](https://lattab.vercel.app/)
 
-## Languages
-Arabic (العربية), French (Français)
+- [من نحن — التعريف بالمكتب](https://lattab.vercel.app/a-propos)
+
+- [معلومات الاتصال وساعات العمل](https://lattab.vercel.app/contact)
+
+- [دليل الخدمات التوثيقية](https://lattab.vercel.app/services)
+
+- [المدونة القانونية والعقارية](https://lattab.vercel.app/blog)
+
+- [الاستمارات الرسمية ج17 ج31 ج08 ج51](https://lattab.vercel.app/formulaires)
+
+- [حاسبة السعر المرجعي للعقار](https://lattab.vercel.app/calculateur-prix-referentiel)
+
+- [مدونة الأنشطة الاقتصادية NAE](https://lattab.vercel.app/nae)
+
+- [روابط إدارية وقانونية مفيدة](https://lattab.vercel.app/useful-links)
+
+
+## الخدمات
+
+- [عقد بيع عقار في وهران](https://lattab.vercel.app/services/vente-immobiliere)
+
+- [تأسيس شركة تجارية في وهران](https://lattab.vercel.app/services/creation-societe)
+
+- [تحرير وكالة رسمية بوهران](https://lattab.vercel.app/services/procuration)
+
+- [الفريضة والتركات العقارية في وهران](https://lattab.vercel.app/services/succession)
+
+- [عقد الرهن العقاري بوهران](https://lattab.vercel.app/services/hypotheque)
+
+- [عقد الزواج والاتفاق المالي بوهران](https://lattab.vercel.app/services/contrat-mariage)
+
+
+## النسخة الفرنسية
+
+- [Accueil — Office notarial de Maître Lattab Mohamed](https://lattab.vercel.app/fr)
+
+- [Guide des services notariaux](https://lattab.vercel.app/fr/services)
+
+- [Blog juridique et immobilier](https://lattab.vercel.app/fr/blog)
+
+
+## مقالات مختارة
+
+- [تأسيس شركة ذات مسؤولية محدودة (SARL) في الجزائر](https://lattab.vercel.app/blog/comment-creer-sarl-en-algerie-2026)
+
+- [شراء عقار بقرض بنكي في الجزائر](https://lattab.vercel.app/blog/achat-immobilier-credit-bancaire-algerie)
+
+- [السعر المرجعي للعقارات في وهران 2026](https://lattab.vercel.app/blog/prix-referentiel-immobilier-oran-2026)
+
+- [الفريضة والإرث في الجزائر: المراحل](https://lattab.vercel.app/blog/fredha-succession-algerie-etapes)
+
+- [الوكالة العامة في الجزائر](https://lattab.vercel.app/blog/wikalat-am-algerie-guide)
