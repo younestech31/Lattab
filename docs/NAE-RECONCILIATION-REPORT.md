@@ -1,98 +1,91 @@
-# Rapport de Réconciliation et d'Intégrité des Données NAE / CNRC
-# تقرير مطابقة وسلامة بيانات المدونة الوطنية للأنشطة الاقتصادية (NAE / CNRC)
+# NAE / CNRC source reconciliation and integrity report
+# تقرير مطابقة مصادر بيانات المدونة الوطنية للأنشطة الاقتصادية
 
-**Date d'audit :** Novembre 2026  
-**Établissement :** الديوان العمومي للتوثيق — الأستاذ لعطب محمد / Office Notarial Maître Lattab Mohamed (Oran, Algérie)  
-**Objet :** Réconciliation formelle entre l'instantané CSV du référentiel (2 136 codes, révision 2026-10-01) et la table de consultation en ligne UpGrowth (2 134 codes, relevé du 2026-11-02).
+**Audit updated / تاريخ التحديث:** 31 December 2026 / 31 ديسمبر 2026  
+**Repository snapshot / نسخة المستودع:** UpGrowth CSV revision 1 October 2026 / نسخة CSV بتاريخ 1 أكتوبر 2026
 
----
+## 1. Scope and source boundaries / نطاق التقرير ومصادره
 
-## 1. Contexte et Objectif
+This report distinguishes the repository's dated CSV snapshot from the publisher's dataset metadata and from UpGrowth's later monitoring observations. These are different observations and must not be presented as one live count.
 
-Le portail institutionnel de l'office notarial intègre le catalogue des Activités Économiques Algériennes (NAE / CNRC) pour l'assistance à la constitution et la préparation de projets juridiques et statutaires.
+يعرض هذا التقرير ملف CSV المؤرخ في المستودع، وبيانات وصف مجموعة البيانات المنشورة لدى UpGrowth، ثم الملاحظات اللاحقة التي نشرتها UpGrowth حول صفحات المدونة. هذه ملاحظات منفصلة، ولا يجوز دمجها في رقم واحد أو وصفها بأنها استعلام مباشر آني من CNRC.
 
-Une discordance apparente a été relevée entre :
-1. **Le jeu de données du dépôt :** 2 136 enregistrements issus de l'export CSV officiel CNRC 2026 diffusé sous licence CC BY 4.0 par UpGrowth (SHA-256 : `d443511fa8b798acf4240de4eca3868fd7cb67879afa4397fa985a0106001ed5`, révision 2026-10-01).
-2. **La table en ligne UpGrowth :** 2 134 enregistrements affichés sur la page web publique d'UpGrowth (relevé du 2026-11-02).
+Sources:
+- Published dataset snapshot: https://www.upgrowth.dz/datasets/cnrc-2026
+- UpGrowth portal change log: https://www.upgrowth.dz/en/nomenclature/changes
+- Official CNRC portal: https://sidjilcom.cnrc.dz/ar/web/sidjilcom/نشاطات
 
-La mission d'ingénierie consistait à :
-- Réconcilier ligne par ligne les 2 136 enregistrements avec la table en ligne ;
-- Identifier la cause exacte des écarts de comptage par secteur (Secteur 3 : 185 vs 184 ; Secteur 5 : 365 vs 364) et par statut réglementaire (Statut bloqué / rouge : 145 vs 143) ;
-- Valider s'il s'agissait d'ajouts, de suppressions, de modifications de libellés ou de retraits réglementaires ;
-- Déterminer la politique de conservation des données conformément aux exigences d'intégrité notariée.
+The repository CSV hash is `d443511fa8b798acf4240de4eca3868fd7cb67879afa4397fa985a0106001ed5`. The original CSV is not committed. No independent live query or download from CNRC/Sidjilcom was performed for this report.
 
----
+## 2. Repository snapshot / نسخة المستودع
 
-## 2. Résultats de la Comparaison Ligne à Ligne
+The repository retains 2,136 records from the 2026-10-01 CSV snapshot.
 
-L'audit comparatif exhaustif établit que :
-- **2 134 codes** sont rigoureusement identiques entre l'export CSV du dépôt et la table en ligne en termes de codes, libellés arabes, libellés français, secteurs et statuts.
-- **0 ajout** n'est présent dans la table en ligne par rapport à notre référentiel.
-- **0 libellé** n'a subi de modification textuelle entre les deux versions.
-- **0 changement de statut** n'a affecté les codes communs (1 641 activités libres `normal`, 350 activités réglementées `green`, 143 activités bloquées `red`).
-- **Exactement 2 codes** manquent dans la table de consultation en ligne mais figurent dans l'export officiel du catalogue CNRC.
+| Measure | Records |
+|---|---:|
+| Total | 2,136 |
+| Sector 1 | 452 |
+| Sector 2 | 81 |
+| Sector 3 | 185 |
+| Sector 4 | 278 |
+| Sector 5 | 365 |
+| Sector 6 | 754 |
+| Sector 7 | 21 |
+| `normal` | 1,641 |
+| `green` | 350 |
+| `red` | 145 |
 
-### Détail des 2 codes discordants
+Records `301205` and `501308` remain preserved with source status `red` (UpGrowth's catalogue label “Blocked”). This is source-data description, not a separate legal conclusion.
 
-#### 1. Code `301205` (Secteur 3 — Commerce de gros)
-- **Code :** `301205`
-- **Secteur :** 3 (*Commerce de gros / تجارة بالجملة*)
-- **Groupe / Sous-groupe :** `301` / `3012`
-- **Libellé français :** *Commerce de gros de la charcuterie*
-- **Libellé arabe :** *تجارة بالجملة للخنازيريات*
-- **Libellé anglais :** *Wholesale trade in pork meat products*
-- **Statut source :** `red` (Bloquée / محظور)
-- **Contenu :** *Commerce de gros de la charcuterie.*
-- **Cause de l'écart :** Explique la différence de 185 (dépôt) à 184 (table en ligne) dans le Secteur 3.
+يحتفظ المستودع بالسجلين `301205` و`501308` كما وردا في ملف المصدر، مع قيمة الحالة الأصلية `red` التي تقابل تسمية «محظور» في فهرس الناشر. هذا وصف لبيانات المصدر وليس استنتاجًا قانونيًا مستقلًا.
 
-#### 2. Code `501308` (Secteur 5 — Commerce de détail)
-- **Code :** `501308`
-- **Secteur :** 5 (*Commerce de détail / تجارة بالتجزئة*)
-- **Groupe / Sous-groupe :** `501` / `5013`
-- **Libellé français :** *Commerce de détail de la charcuterie*
-- **Libellé arabe :** *تجارة بالتجزئة للحوم الخنازير*
-- **Libellé anglais :** *Retail trade services of pork meat products*
-- **Statut source :** `red` (Bloquée / محظور)
-- **Contenu :** *Vente au détail de la charcuterie, plats préparés, conserves de porc. (activité supprimée par la réglementation interdisant l'élevage et la commercialisation du porc).*
-- **Accessoires :** *Vente de boissons non alcoolisées à emporter; | Vente au détail des produits de la conserverie et des produits laitiers.*
-- **Cause de l'écart :** Explique la différence de 365 (dépôt) à 364 (table en ligne) dans le Secteur 5.
+## 3. Published dataset metadata / البيانات الوصفية المنشورة
 
----
+The public UpGrowth dataset page advertises 2,136 records for the 2026-10-01 snapshot. Its displayed sector and status aggregate totals match the corresponding repository manifest metadata.
 
-## 3. Analyse Juridique et Réglementaire
+This is an aggregate metadata comparison only. It does not establish a byte-for-byte match with a fresh source download or an independent line-by-line comparison.
 
-Le texte officiel du contenu du code `501308` explicite sans ambiguïté la situation légale :  
-> *(activité supprimée par la réglementation interdisant l'élevage et la commercialisation du porc)*
+## 4. Latest portal observation / آخر ملاحظة منشورة عن البوابة
 
-En droit algérien, l'élevage et le commerce des produits porcins et de la charcuterie porcine font l'objet d'une interdiction légale formelle. Dans la nomenclature CNRC d'origine, le Centre National du Registre du Commerce a conservé l'historique de ces deux codes en leur attribuant le statut technique `red` (activité bloquée / محظورة).
+UpGrowth's monitoring page identifies 2026-12-18 as its latest observation and reports:
 
-Lors de la mise en ligne d'une vue de consultation simplifiée sur son site web le 2026-11-02, le diffuseur UpGrowth a appliqué un filtre d'affichage excluant ces deux activités interdites au grand public, aboutissant au total affiché de 2 134 codes ($2\,136 - 2 = 2\,134$).
+| Publisher-reported measure | Count |
+|---|---:|
+| Codes reported present at CNRC | 2,132 |
+| Pages published by UpGrowth | 2,136 |
+| Other withdrawn-code pages retained as archives | 4 |
 
----
+The page also reports that `301205` and `501308` were restored on 2026-12-18 after a withdrawal observed on 2026-12-14. Both remain labelled “Blocked” (`red`). The four archived pages are other withdrawn-code pages.
 
-## 4. Tableau Synthétique de Réconciliation
+صفحة المتابعة لدى UpGrowth تذكر أن آخر رصد بتاريخ 18 ديسمبر 2026 سجّل 2,132 رمزًا حاضرًا لدى CNRC، مع بقاء 2,136 صفحة منشورة لدى UpGrowth، منها أربع صفحات أخرى لرموز مسحوبة محفوظة في الأرشيف. كما تذكر إعادة إدراج الرمزين `301205` و`501308` في رصد 18 ديسمبر بعد سحبهما في رصد 14 ديسمبر.
 
-| Dimension | Référentiel Dépôt (CSV 2026-10-01) | Table en Ligne (Web 2026-11-02) | Écart ($\Delta$) | Motif technique & réglementaire |
-|---|---:|---:|---:|---|
-| **Total activités** | **2 136** | **2 134** | **-2** | Omission des 2 activités de charcuterie bloquées |
-| Secteur 1 (Production/Extraction) | 452 | 452 | 0 | Parfaite identité |
-| Secteur 2 (BTP/Artisanat) | 81 | 81 | 0 | Parfaite identité |
-| **Secteur 3 (Gros)** | **185** | **184** | **-1** | Code `301205` (*Commerce de gros de la charcuterie*) filtré |
-| Secteur 4 (Import/Export) | 278 | 278 | 0 | Parfaite identité |
-| **Secteur 5 (Détail)** | **365** | **364** | **-1** | Code `501308` (*Commerce de détail de la charcuterie*) filtré |
-| Secteur 6 (Services) | 754 | 754 | 0 | Parfaite identité |
-| Secteur 7 (Activités diverses) | 21 | 21 | 0 | Parfaite identité |
-| Statut libre (`normal` / حر) | 1 641 | 1 641 | 0 | Aucune modification |
-| Statut réglementé (`green` / منظم) | 350 | 350 | 0 | Aucune modification |
-| **Statut bloqué (`red` / محظور)** | **145** | **143** | **-2** | Codes `301205` et `501308` (tous deux `red`) |
+The active listing's published breakdown is 452, 81, 185, 274, 365, 754 and 21 by sector, and 1,641 free, 350 regulated and 141 blocked. Compared with the dated 2,136-row snapshot, the four-page archive delta is confined to sector 4 and the blocked status total. This is a reconciliation of published aggregate counts; the four archived code identities are not inferred here.
 
----
+These are UpGrowth's secondary monitoring statements, not a direct CNRC/Sidjilcom response independently retrieved by LATTAB.
 
-## 5. Décision d'Ingénierie et Politique de Conservation
+## 5. Historical observations / الملاحظات السابقة
 
-Conformément aux instructions strictes du projet notarial :
-1. **Interdiction de supprimer des enregistrements sources :** Les deux codes `301205` et `501308` sont **maintenus** dans la base de données JSON partitionnée du dépôt (`sector-3.json` et `sector-5.json`). Un office notarial ne doit pas masquer artificiellement l'historique d'une codification CNRC officielle.
-2. **Statut scrupuleusement préservé :** Les deux codes portent leur statut source réel `red` (محظور / Bloquée). Tout utilisateur consultant ces codes constate immédiatement leur caractère interdit/bloqué.
-3. **Traçabilité dans le manifeste :** Le fichier `data/nae/manifest.json` inclut le bloc structuré `reconciliation` documentant l'écart avec la vue en ligne du 2026-11-02.
-4. **Attribution et transparence de date :** Le jeu de données demeure attribué à UpGrowth sous licence CC BY 4.0, avec mention explicite qu'il s'agit d'un instantané arrêté et non d'une connexion en temps réel au registre CNRC.
-5. **Couverture de tests automatisés :** Des tests unitaires spécifiques vérifient l'exactitude des totaux réconciliés ($2\,136 - 2 = 2\,134$, Secteur 3 : $185 \to 184$, Secteur 5 : $365 \to 364$, statut `red` : $145 \to 143$) et l'existence inaltérée des deux codes.
+- 2026-11-02: an UpGrowth table observation displayed 2,134 entries. This is historical and superseded.
+- 2026-12-14: UpGrowth reported 2,130 active codes and six withdrawn-code pages retained in its archive.
+- 2026-12-18: UpGrowth reported the restoration of `301205` and `501308`, 2,132 active codes and four other archived pages.
+
+The historic 2,134 figure must not be used as the current active-code count.
+
+## 6. Data-quality safeguards / ضمانات سلامة البيانات
+
+- The dated 2026-10-01 CSV snapshot is preserved; portal observations do not rewrite it.
+- Seven source-label cells containing `#NOM?` remain unchanged and unusable: two Arabic, three French and two English.
+- Usable-field coverage excludes empty strings and `#NOM?`.
+- Group and subgroup names are not inferred because the CSV does not supply them.
+- Translation overlays are informational, bound to source text and never rewrite source cells.
+- Catalogue statuses are source metadata only; this report is not a legal opinion on whether an activity may be registered or exercised.
+
+## 7. Reproducibility / إعادة التحقق
+
+```bash
+bun run nae:import -- --input ./data-source/cnrc-2026.csv --output ./data/nae
+bun run nae:audit-translations
+bun run test:nae
+```
+
+The importer retains a reconciliation only when the imported CSV SHA-256 is unchanged. A new source hash clears the earlier reconciliation pending a dated review. The audit recomputes record counts, sector/status totals, usable field coverage, invalid labels and translation coverage, then regenerates `data/nae/quality-report.md`.

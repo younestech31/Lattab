@@ -19,9 +19,9 @@
   },
   "field_coverage": {
     "code": 2136,
-    "label_fr": 2136,
-    "label_en": 2136,
-    "label_ar": 2136,
+    "label_fr": 2133,
+    "label_en": 2134,
+    "label_ar": 2134,
     "status": 2136,
     "sector_code": 2136,
     "group_code": 2136,
@@ -98,57 +98,80 @@
     "basis": "UpGrowth dataset documentation, which describes the CNRC status field as free / regulated / blocked.",
     "limitation": "The catalog status does not, by itself, prove that no separate sector-specific title or other legal requirement applies."
   },
-  "reconciliation": {
-    "target": "UpGrowth online table snapshot (2026-11-02)",
-    "target_record_count": 2134,
-    "delta_count": 2,
-    "discrepancy_explanation": "Two codes with status 'red' (Blocked / Bloquée) representing pork/charcuterie commerce were omitted in UpGrowth's 2026-11-02 online table view but are retained as blocked historical/statutory records in the official CNRC nomenclature snapshot (2026-10-01). Per institutional retention rules, these records are preserved in the repository with raw status 'red'.",
-    "discrepant_codes": [
-      {
-        "code": "301205",
-        "sector": "3",
-        "status": "red",
-        "label_ar": "تجارة بالجملة للخنازيريات",
-        "label_fr": "Commerce de gros de la charcuterie",
-        "reason": "Statutory prohibition; omitted from UpGrowth online table view (Sector 3: 185 vs 184)"
+  "source_reconciliation": {
+    "comparison_status": "published_metadata_counts_match_with_archive_adjustment",
+    "checked_at": "2026-12-31",
+    "publisher_snapshot": {
+      "source_url": "https://www.upgrowth.dz/datasets/cnrc-2026",
+      "revision_date": "2026-10-01",
+      "record_count": 2136,
+      "record_count_delta": 0,
+      "sector_counts": {
+        "1": 452,
+        "2": 81,
+        "3": 185,
+        "4": 278,
+        "5": 365,
+        "6": 754,
+        "7": 21
       },
-      {
-        "code": "501308",
-        "sector": "5",
-        "status": "red",
-        "label_ar": "تجارة بالتجزئة للحوم الخنازير",
-        "label_fr": "Commerce de détail de la charcuterie",
-        "reason": "Statutory prohibition noted in contenue_fr ('activité supprimée par la réglementation interdisant l'élevage et la commercialisation du porc'); omitted from UpGrowth online table view (Sector 5: 365 vs 364)"
-      }
-    ],
-    "sector_deltas": {
-      "3": {
-        "manifest": 185,
-        "online_table": 184,
-        "delta": 1
+      "status_counts": {
+        "normal": 1641,
+        "green": 350,
+        "red": 145
       },
-      "5": {
-        "manifest": 365,
-        "online_table": 364,
-        "delta": 1
+      "comparison_scope": "Published aggregate metadata only; not a byte-for-byte re-download or independent row-by-row verification."
+    },
+    "latest_portal_observation": {
+      "source_url": "https://www.upgrowth.dz/en/nomenclature/changes",
+      "observed_at": "2026-12-18",
+      "reported_cnrc_active_code_count": 2132,
+      "upgrowth_published_pages_count": 2136,
+      "archived_withdrawn_pages_count": 4,
+      "restored_codes": [
+        {
+          "code": "301205",
+          "status": "red"
+        },
+        {
+          "code": "501308",
+          "status": "red"
+        }
+      ],
+      "note": "UpGrowth reports 301205 and 501308 restored on 2026-12-18 after the 2026-12-14 withdrawal; four other withdrawn-code pages remain online as archives.",
+      "active_sector_counts": {
+        "1": 452,
+        "2": 81,
+        "3": 185,
+        "4": 274,
+        "5": 365,
+        "6": 754,
+        "7": 21
+      },
+      "active_status_counts": {
+        "normal": 1641,
+        "green": 350,
+        "red": 141
+      },
+      "archived_sector_counts": {
+        "4": 4
+      },
+      "archived_status_counts": {
+        "red": 4
       }
     },
-    "status_deltas": {
-      "red": {
-        "manifest": 145,
-        "online_table": 143,
-        "delta": 2
+    "historical_observations": {
+      "2026-11-02": {
+        "upgrowth_table_record_count": 2134,
+        "status": "superseded"
       },
-      "normal": {
-        "manifest": 1641,
-        "online_table": 1641,
-        "delta": 0
-      },
-      "green": {
-        "manifest": 350,
-        "online_table": 350,
-        "delta": 0
+      "2026-12-14": {
+        "reported_cnrc_active_code_count": 2130,
+        "upgrowth_published_pages_count": 2136,
+        "archived_withdrawn_pages_count": 6,
+        "status": "superseded_by_2026-12-18"
       }
-    }
+    },
+    "verification_scope": "Repository snapshot compared with UpGrowth's published dataset metadata and 2026-12-18 monitoring page. CNRC-active/archive counts are UpGrowth observations, not an independently performed direct CNRC/Sidjilcom query or download."
   }
 }

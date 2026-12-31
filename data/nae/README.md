@@ -1,80 +1,65 @@
 # NAE reference data
 
-This directory contains the generated, sector-partitioned JSON snapshot used by the LATTAB NAE project-preparation workspace.
+This directory contains the dated, sector-partitioned Algerian Economic Activities Nomenclature (NAE) snapshot used by LATTAB.
 
-- **Dataset publisher:** UpGrowth.
-- **Source page:** https://www.upgrowth.dz/ar/datasets/cnrc-2026
-- **Publisher-reported snapshot date:** 2026-10-01.
-- **Official source portal:** https://sidjilcom.cnrc.dz/ar/web/sidjilcom/نشاطات
-- **Source SHA-256:** `d443511fa8b798acf4240de4eca3868fd7cb67879afa4397fa985a0106001ed5`
-- **Source licence:** CC BY 4.0. Attribution: UpGrowth (2026), *Nomenclature CNRC 2026 : 2 136 codes d'activité économique en Algérie*.
-- **Imported records:** 2,136, partitioned into seven sector JSON files plus `manifest.json`.
-- The original CSV is intentionally not committed; it remains excluded by `.gitignore`.
-- The publisher-reported snapshot date is not the same as the date on which LATTAB acquired the file; `source_acquired_at` remains unknown. This is a dated snapshot, not a live connection to CNRC.
-- Group and subgroup codes are present, but their names are not supplied by this CSV. Do not infer or invent their labels.
-- Seven invalid label cells containing `#NOM?` are preserved in the data and excluded from search label indexing; no replacement labels were guessed.
+- Publisher: UpGrowth.
+- Dataset page: https://www.upgrowth.dz/datasets/cnrc-2026
+- Snapshot revision: 2026-10-01.
+- Source SHA-256: `d443511fa8b798acf4240de4eca3868fd7cb67879afa4397fa985a0106001ed5`
+- Licence: CC BY 4.0. Attribution: UpGrowth (2026), *Nomenclature CNRC 2026 : 2 136 codes d'activité économique en Algérie*.
+- Imported rows: 2,136 in seven sector JSON files plus `manifest.json`. The source CSV remains excluded by `.gitignore`.
+- This is a dated snapshot, not a live connection to CNRC/Sidjilcom.
+- Seven invalid source-label cells containing `#NOM?` remain unchanged across five records; unusable values are excluded from coverage and search indexing.
+- Group and subgroup names are not supplied by the CSV and must not be inferred.
 
-## Source status field
+## Snapshot totals
 
-The raw `status` values are preserved verbatim. The UpGrowth dataset page documents the following display mapping:
+| Measure | Records |
+|---|---:|
+| Total | 2,136 |
+| Sectors 1–7 | 452, 81, 185, 278, 365, 754, 21 |
+| `normal` / Free | 1,641 |
+| `green` / Regulated | 350 |
+| `red` / Blocked | 145 |
 
-| Raw value | Dataset status |
-|---|---|
-| `normal` | Free |
-| `green` | Regulated |
-| `red` | Blocked |
+## Usable source-field coverage
 
-This mapping is attributed to UpGrowth's dataset documentation under CC BY 4.0. It is **not** represented as an independent CNRC legal opinion. The status is a catalogue-level signal: it does not, by itself, determine every sector-specific condition or whether an authorization must be obtained before registration or before exercising the activity.
+Counts exclude empty strings and `#NOM?`.
 
-## Reconciled snapshot discrepancy (2,136 vs 2,134 records)
+| Field | Usable records |
+|---|---:|
+| French label | 2,133 |
+| English label | 2,134 |
+| Arabic label | 2,134 |
+| Code, status, hierarchy codes | 2,136 each |
+| Tutelle (French) | 379 |
+| Authorization type (French) | 379 |
+| Content (French) | 2,136 |
+| Accessories (French) | 905 |
+| Legal references (French) | 379 |
 
-UpGrowth's online table view (snapshot 2026-11-02) lists 2,134 records, whereas the raw CSV dataset snapshot (2026-10-01) imported into this repository contains 2,136 records.
+## Source status
 
-Detailed row-by-row reconciliation confirms that the 2-record discrepancy comprises:
-1. `301205` (*Commerce de gros de la charcuterie* / *تجارة بالجملة للخنازيريات*): Sector 3 (185 in repo vs 184 online).
-2. `501308` (*Commerce de détail de la charcuterie* / *تجارة بالتجزئة للحوم الخنازير*): Sector 5 (365 in repo vs 364 online).
+UpGrowth documents `normal` as Free, `green` as Regulated and `red` as Blocked. These are catalogue labels, not an independent CNRC legal opinion.
 
-Both codes have status `red` (Blocked / Bloquée / محظور) due to national statutory prohibitions on pork products. UpGrowth's web table filtered these blocked codes out, while the official CNRC nomenclature records them as blocked activities. In accordance with institutional data retention rules, both records are retained in this repository with their true source status (`red`) and documented in `manifest.json` and `docs/NAE-RECONCILIATION-REPORT.md`.
+## Dated source reconciliation
+
+The published UpGrowth dataset metadata lists 2,136 records and sector/status totals matching the repository's 2026-10-01 CSV metadata. This compares aggregate metadata only, not a fresh byte-for-byte or row-by-row download.
+
+UpGrowth's monitoring page reports that its latest observation, dated 2026-12-18, found 2,132 codes present at CNRC while 2,136 pages remained published by UpGrowth; four withdrawn-code pages remained online as archives. It also reports that `301205` and `501308` were restored on 2026-12-18 after a 2026-12-14 withdrawal. Both remain in this repository's dated snapshot with source status `red`.
+
+The active listing's aggregate breakdown is 452, 81, 185, 274, 365, 754 and 21 by sector, with 1,641 free, 350 regulated and 141 blocked. Comparing these published active counts with the dated snapshot accounts for the four archived pages: four records in sector 4 and four blocked records. The four code identities are not inferred.
+
+The older 2026-11-02 count of 2,134 entries is historical and superseded. These are UpGrowth observations, not an independently performed direct CNRC/Sidjilcom query or download.
+
+See [reconciliation report](../../docs/NAE-RECONCILIATION-REPORT.md) and [quality report](./quality-report.md).
 
 ## Regeneration
 
-Regenerate these files from the original source with:
-
 ```bash
 bun run nae:import -- --input ./data-source/cnrc-2026.csv --output ./data/nae
+bun run nae:audit-translations
 bun run test:nae
 ```
 
-The application imports these JSON files from a `server-only` module. Do not pass the complete dataset or search index to a Client Component or expose them as a public static asset.
-
-## Second-language gap overlay (`gap-translations.json`)
-
-Index file plus maps under `data/nae/gap-translations/`. Holds **informational** second-language fills for fields that exist only in one language in the official snapshot. It does **not** rewrite `sector-*.json`.
-
-| Layer | Status |
-|---|---|
-| `tutelle_fr` → Arabic | Complete (58 exact source strings) |
-| `type_autorisation_fr` → Arabic | Complete (17 exact source strings) |
-| High-frequency `accessoires_fr` → Arabic | Partial (exact-string map; ~523/905 records) |
-| `references_texte_fr` missing French (code `607004`) | Filled as informational French; Arabic source cell preserved |
-| `#NOM?` labels | Preserved; no invented replacements |
-| `contenue_fr` → Arabic | 18 source-bound reviewed translations; the previous 105 code-keyed entries are quarantined because some were attached to unrelated source descriptions |
-
-Policy: never re-translate an official cell that already has text; only add the missing language. UI consumers must treat overlay values as citizen-facing informational text and keep the French source as the catalogue reference.
-
-
-## Translation quality safeguard (2026-11-09)
-
-A source-to-translation audit found that the former 105-entry `contenue.json` contained mismatches between activity codes and French source descriptions, including 32 keys that do not exist in this 2,136-record catalogue. The file was moved to `gap-translations/contenue-unverified-drafts.json`; application code does not import it.
-
-The active `contenue-reviewed.json` contains 18 Arabic descriptions paired with the exact French source text reviewed for each code. The resolver refuses code-only lookups and refuses a translation if its source description changes. This deliberately prefers a clear “translation unavailable” state over showing a plausible but incorrect administrative description.
-
-Current measured coverage:
-- Arabic activity-content translations: 18 / 2,136.
-- Arabic accessory translations: 598 / 905 records.
-- Arabic tutelle translations: 379 / 379 populated source records.
-- Arabic authorization-type translations: 379 / 379 populated source records.
-- Arabic legal-reference source text preserved: 1 / 379 populated source records.
-- Valid source labels: 2,134 Arabic and 2,133 French; five language-label cells contain `#NOM?` and remain untouched.
-
-Run `bun run nae:audit-translations` to recalculate coverage and validate every active content translation against its paired source string.
+The importer writes `import-report.md` separately from the generated `quality-report.md`. It excludes `#NOM?` from usable coverage, preserves reconciliation only when the imported CSV SHA-256 is unchanged, and clears it when the source hash changes. The audit validates data integrity, field coverage, translation coverage and the dated source comparison, then regenerates the quality report.

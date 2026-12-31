@@ -74,40 +74,28 @@ test("source warning values remain data and are not indexed as labels", () => {
   assert.equal(searchNAE(indexAr, "nom").some((item) => item.activity.label_ar === "#NOM?"), false);
 });
 
-test("reconciliation: accounts for the two blocked pork activities vs UpGrowth online table", () => {
-  // Reconciled codes
-  const code301205 = activities.find((item) => item.code === "301205");
-  const code501308 = activities.find((item) => item.code === "501308");
-
-  assert.ok(code301205, "Code 301205 must be retained in repository");
-  assert.equal(code301205?.sector_code, "3");
-  assert.equal(code301205?.status, "red");
-  assert.equal(code301205?.label_fr, "Commerce de gros de la charcuterie");
-  assert.equal(code301205?.label_ar, "تجارة بالجملة للخنازيريات");
-
-  assert.ok(code501308, "Code 501308 must be retained in repository");
-  assert.equal(code501308?.sector_code, "5");
-  assert.equal(code501308?.status, "red");
-  assert.equal(code501308?.label_fr, "Commerce de détail de la charcuterie");
-  assert.equal(code501308?.label_ar, "تجارة بالتجزئة للحوم الخنازير");
-
-  // Reconciled math
-  const redCount = activities.filter((item) => item.status === "red").length;
-  assert.equal(redCount, 145);
-  assert.equal(redCount - 2, 143, "Online table has 143 blocked codes");
-
-  assert.equal(sector3.length, 185);
-  assert.equal(sector3.length - 1, 184, "Online table Sector 3 count is 184");
-
-  assert.equal(sector5.length, 365);
-  assert.equal(sector5.length - 1, 364, "Online table Sector 5 count is 364");
-
+test("source reconciliation distinguishes the dated CSV from current archive-aware monitoring", () => {
+  const a = activities.find((x) => x.code === "301205");
+  const b = activities.find((x) => x.code === "501308");
+  assert.ok(a); assert.equal(a?.status, "red"); assert.equal(a?.sector_code, "3");
+  assert.ok(b); assert.equal(b?.status, "red"); assert.equal(b?.sector_code, "5");
   assert.equal(activities.length, 2136);
-  assert.equal(activities.length - 2, 2134, "Online table total count is 2134");
-
-  // Manifest reconciliation structure
-  assert.ok(manifest.reconciliation, "Manifest must contain reconciliation block");
-  assert.equal(manifest.reconciliation.target_record_count, 2134);
-  assert.equal(manifest.reconciliation.delta_count, 2);
+  assert.equal(activities.filter((x) => x.status === "red").length, 145);
+  assert.equal(sector3.length, 185); assert.equal(sector5.length, 365);
+  const rec = manifest.source_reconciliation;
+  assert.equal(rec.comparison_status, "published_metadata_counts_match_with_archive_adjustment");
+  assert.equal(rec.checked_at, "2026-12-31");
+  assert.equal(rec.publisher_snapshot.record_count, 2136);
+  const observation = rec.latest_portal_observation;
+  assert.equal(observation.observed_at, "2026-12-18");
+  assert.equal(observation.reported_cnrc_active_code_count, 2132);
+  assert.equal(observation.upgrowth_published_pages_count, 2136);
+  assert.equal(observation.archived_withdrawn_pages_count, 4);
+  assert.deepEqual(observation.active_sector_counts, {"1":452,"2":81,"3":185,"4":274,"5":365,"6":754,"7":21});
+  assert.deepEqual(observation.active_status_counts, {normal:1641,green:350,red:141});
+  assert.deepEqual(observation.archived_sector_counts, {"4":4});
+  assert.deepEqual(observation.archived_status_counts, {red:4});
+  for (const code of ["301205", "501308"]) assert.ok(observation.restored_codes.some((x) => x.code === code && x.status === "red"));
+  assert.equal(rec.historical_observations["2026-11-02"].status, "superseded");
+  assert.match(rec.verification_scope, /not an independently performed direct CNRC\/Sidjilcom query/);
 });
-
