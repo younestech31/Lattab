@@ -90,36 +90,24 @@ The audit command is `bun run nae:audit-translations`. It fails if a reviewed tr
 - Group and subgroup names are not present in the CSV and are not generated from numeric codes.
 - The source revision and acquisition dates are unknown; no official revision date is asserted.
 
-## Reconciliation with UpGrowth online table (snapshot 2026-11-02)
+## Dated source reconciliation
 
-A comparison between the bundled CSV dataset (2,136 records, snapshot 2026-10-01) and UpGrowth's online table view (2,134 records, snapshot 2026-11-02) was conducted to verify sector and status discrepancies:
+### Published UpGrowth dataset snapshot
 
-- **Sector 3**: 185 records in repository vs 184 in online table (delta: -1).
-- **Sector 5**: 365 records in repository vs 364 in online table (delta: -1).
-- **Blocked status (`red`)**: 145 records in repository vs 143 in online table (delta: -2).
-- **Free (`normal`) & Regulated (`green`)**: Identical counts (1,641 free, 350 regulated).
-- **Total records**: 2,136 vs 2,134 (net difference of 2 records).
+- Dataset page: https://www.upgrowth.dz/datasets/cnrc-2026
+- Published revision: 2026-10-01
+- Published records: 2,136; aggregate count delta versus repository CSV: 0.
+- Sector and status metadata totals match the repository snapshot.
+- Scope: metadata totals only; not a byte-for-byte re-download or independent row-by-row audit.
 
-### Discrepant codes identified
+### Latest UpGrowth portal monitoring observation
 
-1. **`301205`** — Sector 3 (Wholesale / تجارة بالجملة):
-   - Label FR: *Commerce de gros de la charcuterie*
-   - Label AR: *تجارة بالجملة للخنازيريات*
-   - Raw Status: `red` (محظور / Bloquée / Blocked)
-   - Contenue FR: *Commerce de gros de la charcuterie.*
-   - Explanation: Regulated statutory prohibition on pork/charcuterie products under Algerian commercial law. Omitted from UpGrowth's online table view, but present in the full CNRC nomenclature.
+- Observation date: 2026-12-18
+- Codes reported active at CNRC by UpGrowth: 2,132
+- Pages published by UpGrowth: 2,136
+- Other withdrawn-code pages retained as archives: 4
+- Codes reported restored on 2026-12-18: 301205 and 501308 (both source status red / Blocked).
 
-2. **`501308`** — Sector 5 (Retail / تجارة بالتجزئة):
-   - Label FR: *Commerce de détail de la charcuterie*
-   - Label AR: *تجارة بالتجزئة للحوم الخنازير*
-   - Raw Status: `red` (محظور / Bloquée / Blocked)
-   - Contenue FR: *Vente au détail de la charcuterie, plats préparés, conserves de porc. (activité supprimée par la réglementation interdisant l'élevage et la commercialisation du porc).*
-   - Explanation: Expressly marked as deleted/prohibited by regulation in its source text. Omitted from UpGrowth's online table view, but maintained in the full CNRC nomenclature.
+The 2026-11-02 observation of 2,134 entries is historical and superseded. On 2026-12-14, UpGrowth reported 2,130 active codes and six archived pages; on 2026-12-18 it reported two restorations and four other archived pages.
 
-### Action & Policy
-
-Per LATTAB institutional data retention guidelines:
-- Neither code is removed or fabricated. The full 2,136 records are retained in the repository.
-- No records were deleted merely to match an arbitrary online display filter.
-- Both codes remain appropriately flagged as `red` (محظور / Bloquée).
-- Provenance and CC BY 4.0 attribution to UpGrowth are preserved.
+The repository preserves the 2,136-row CSV snapshot published with revision date 2026-10-01. Portal counts are UpGrowth observations, not an independently performed direct CNRC/Sidjilcom query or download.

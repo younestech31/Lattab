@@ -13,7 +13,7 @@ function argValue(name: string, fallback: string): string {
 }
 const inputPath = path.resolve(ROOT, argValue("--input", "data-source/cnrc-2026.csv"));
 const outputDir = path.resolve(ROOT, argValue("--output", "data/nae"));
-const reportPath = path.join(outputDir, "quality-report.md");
+const reportPath = path.join(outputDir, "import-report.md");
 const manifestPath = path.join(outputDir, "manifest.json");
 const sourceRevisionDate = argValue("--source-revision-date", "") || null;
 const sourceAcquiredAt = argValue("--source-acquired-at", "") || null;
@@ -31,9 +31,24 @@ function markdownCell(value: string): string {
   return value.replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
 }
 
+function isUsableSourceValue(value: unknown): boolean {
+  return typeof value === "string" && value.trim().length > 0 && value.trim() !== "#NOM?";
+}
+
 async function main(): Promise<void> {
   const buffer = await readFile(inputPath);
   const sourceHash = createHash("sha256").update(buffer).digest("hex");
+  let retainedSourceReconciliation: Record<string, unknown> | null = null;
+  try {
+    const previous = JSON.parse(await readFile(manifestPath, "utf8")) as Record<string, unknown>;
+    const reconciliation = previous.source_reconciliation;
+    if (previous.source_sha256 === sourceHash && reconciliation !== null &&
+        typeof reconciliation === "object" && !Array.isArray(reconciliation)) {
+      retainedSourceReconciliation = reconciliation as Record<string, unknown>;
+    }
+  } catch {
+    // First import or no readable previous manifest.
+  }
   const sourceText = new TextDecoder("utf-8", { fatal: true }).decode(buffer).replace(/^\uFEFF/, "");
   const matrix = parseSemicolonCsv(sourceText);
   if (matrix.length < 2) throw new Error("CSV has no activity rows.");
@@ -142,7 +157,7 @@ async function main(): Promise<void> {
     field,
     activities.filter((activity) => {
       const value = activity[field as keyof NAEActivity];
-      return value !== null && value !== "";
+      return isUsableSourceValue(value);
     }).length,
   ]));
   const sectorCounts = Object.fromEntries(
@@ -162,6 +177,7 @@ async function main(): Promise<void> {
     source_attribution: "UpGrowth (2026), Nomenclature CNRC 2026, CC BY 4.0.",
     official_portal_url: "https://sidjilcom.cnrc.dz/ar/web/sidjilcom/نشاطات",
     official_portal_observed_updated_at: officialPortalUpdatedAt,
+    source_reconciliation: retainedSourceReconciliation,
     status_mapping: {
       normal: { meaning: "free", label_ar: "حر", label_fr: "Libre" },
       green: { meaning: "regulated", label_ar: "نشاط منظم", label_fr: "Réglementée" },
