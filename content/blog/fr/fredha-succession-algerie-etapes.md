@@ -2,8 +2,8 @@
 title: "Fredha : le règlement de la succession"
 description: "Guide pratique sur l'établissement de l'acte notarié de Fredha en Algérie, la dévolution successorale et le transfert de propriété immobilière."
 dateISO: "2026-05-18"
-dateModified: "2026-11-04"
-lastLegalReview: "2026-11-04"
+dateModified: "2027-01-01"
+lastLegalReview: "2027-01-01"
 category: "Juridique"
 language: "fr"
 readTime: "7"
@@ -26,6 +26,7 @@ Les pièces et moyens de vérification varient selon la situation des héritiers
 ## Liens utiles
 - Consultez notre article sur la [Sortie de l'indivision immobilière](/fr/blog/sortie-indivision-immobiliere-algerie).
 - Découvrez nos services de [succession et règlement d'héritage](/fr/services/succession).
+- Consultez les [délais et pénalités de déclaration de succession en 2027](/fr/blog/declaration-succession-2027-algerie).
 
 ## Avertissement légal
 Cet article est fourni à titre strictement informatif. Il ne remplace pas une consultation notariale personnalisée ou l'examen des textes légaux et réglementaires en vigueur.

@@ -2,8 +2,8 @@
 title: "Auto-entrepreneur et startups en Algérie"
 description: "Guide d'information sur le statut de l'auto-entrepreneur et les avantages accordés aux startups en Algérie, du régime fiscal au rôle du notaire."
 dateISO: "2026-05-20"
-dateModified: "2026-11-04"
-lastLegalReview: "2026-11-04"
+dateModified: "2027-01-01"
+lastLegalReview: "2027-01-01"
 category: "Sociétés"
 language: "fr"
 readTime: "6"
@@ -32,6 +32,7 @@ L'Algérie a mis en place un cadre législatif rénové destiné à encourager l
 ## Liens utiles
 - Découvrez nos prestations de [création de sociétés](/fr/services/creation-societe).
 - Comparez les formes juridiques avec notre [comparatif EURL, SARL, SPA](/fr/blog/comparaison-eurl-sarl-spa-algerie-2026).
+- Lire les nouveautés 2027 : [cinq ans d'exonération et 5 % de droits de douane](/fr/blog/startups-incubateurs-exoneration-2027-algerie).
 
 ## Avertissement légal
 Cet article est fourni à titre strictement informatif. Il ne remplace pas une consultation notariale personnalisée ou l'examen des textes légaux et réglementaires en vigueur.
@@ -39,4 +40,5 @@ Cet article est fourni à titre strictement informatif. Il ne remplace pas une c
 ## Références et sources officielles
 - [Agence nationale de l'auto-entrepreneur](https://www.anae.dz).
 - [Direction générale des impôts](https://www.mfdgi.gov.dz).
+- [Loi de finances pour 2027 — loi n° 26-15, Journal officiel n° 91 du 30 décembre 2026](https://www.joradp.dz/FTP/jo-francais/2026/F2026091.pdf) (articles 131 et 138).
 - [Ministère de l'Économie de la Connaissance, des Startups et des Micro-entreprises](https://www.startup.dz).

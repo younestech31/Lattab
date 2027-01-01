@@ -22,13 +22,17 @@ export const SLUG_TO_CLUSTER: Record<string, ArticleCluster> = {
   // French
   'acte-de-vente-immobilier-oran': 'immobilier',
   'taxe-fonciere-gn31-algerie': 'immobilier',
+  'impot-fortune-2027-algerie': 'immobilier',
+  'frais-enregistrement-publicite-fonciere-2027-algerie': 'immobilier',
 
   // Societes
   'comment-creer-sarl-en-algerie-2026': 'societes',
   'comparaison-eurl-sarl-spa-algerie-2026': 'societes',
+  'startups-incubateurs-exoneration-2027-algerie': 'societes',
   'auto-entrepreneur-startups-algerie-avantages': 'societes',
   'cession-fonds-de-commerce-algerie': 'societes',
   'contrat-location-commercial-oran': 'societes',
+  'regularisation-fiscale-volontaire-2027-algerie': 'societes',
 
 
   // Famille / Statut personnel / Procurations
@@ -40,6 +44,7 @@ export const SLUG_TO_CLUSTER: Record<string, ArticleCluster> = {
   'wikalat-am-algerie-guide': 'famille',
   'notaire-algeriens-etranger-procuration-legalisation': 'famille',
   'renonciation-succession-notaire-algerie': 'famille',
+  'declaration-succession-2027-algerie': 'famille',
 };
 
 export const CLUSTER_NAMES = {

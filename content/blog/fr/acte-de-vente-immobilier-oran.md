@@ -2,8 +2,8 @@
 title: "Guide de l'Acte de Vente Immobilier à Oran"
 description: "Découvrez les étapes clés, les documents requis et le rôle du notaire dans la conclusion d'un acte de vente immobilier à Oran, en Algérie."
 dateISO: "2026-05-19"
-dateModified: "2026-11-04"
-lastLegalReview: "2026-11-04"
+dateModified: "2027-01-01"
+lastLegalReview: "2027-01-01"
 category: "Immobilier"
 language: "fr"
 arSlug: "guide-acte-de-vente-immobilier"
@@ -49,6 +49,7 @@ L'accomplissement de chaque étape, de la vérification des documents à la publ
 ## Liens utiles
 - Pour le financement bancaire, consultez notre article sur l'[Achat immobilier par crédit bancaire](/fr/blog/achat-immobilier-credit-bancaire-algerie).
 - Découvrez nos [services de vente immobilière](/fr/services/vente-immobiliere).
+- Consultez les [frais d'enregistrement et de publicité foncière en 2027](/fr/blog/frais-enregistrement-publicite-fonciere-2027-algerie).
 - Utilisez le [calculateur du prix de référence](/fr/calculateur-prix-referentiel) pour estimer les valeurs indicatives à Oran.
 
 ## Avertissement légal
