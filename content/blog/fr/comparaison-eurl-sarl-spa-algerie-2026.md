@@ -1,5 +1,5 @@
 ---
-title: "Comparatif des formes juridiques de sociétés en Algérie : EURL, SARL, SPA"
+title: "EURL, SARL ou SPA : quel statut choisir ?"
 description: "Guide comparatif des structures de sociétés en Algérie (EURL, SARL, SPA) pour choisir le statut adapté à votre projet d'entreprise."
 dateISO: "2026-05-18"
 dateModified: "2026-11-04"

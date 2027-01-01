@@ -1,5 +1,5 @@
 ---
-title: "La cession de fonds de commerce en Algérie : Procédures et opposition"
+title: "Cession de fonds de commerce : la procédure"
 description: "Guide sur la cession du fonds de commerce en droit algérien, la rédaction notariée, les publications légales au BOAL et la protection des créanciers."
 dateISO: "2026-05-20"
 dateModified: "2026-11-03"

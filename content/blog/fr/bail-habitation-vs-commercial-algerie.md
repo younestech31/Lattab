@@ -1,5 +1,5 @@
 ---
-title: "Bail d'habitation et commercial en Algérie : Différences et rôle du notariat"
+title: "Bail d'habitation ou commercial : différences"
 description: "Comparaison informative entre le bail d'habitation et le bail commercial en termes de nature, durée, protection, et importance de l'acte notarié."
 dateISO: "2026-11-01"
 dateModified: "2026-11-03"

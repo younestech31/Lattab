@@ -1,5 +1,5 @@
 ---
-title: "La vente sur plan (VSP) à Oran : Procédures et garanties légales"
+title: "Vente sur plan (VSP) à Oran : garanties"
 description: "Guide juridique sur l'achat d'un bien en l'état futur d'achèvement à Oran, les clauses du contrat VSP et la protection du souscripteur."
 dateISO: "2026-05-18"
 dateModified: "2026-11-03"

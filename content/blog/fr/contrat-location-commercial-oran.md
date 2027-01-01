@@ -1,5 +1,5 @@
 ---
-title: "Le bail commercial à Oran : Procédures et sécurité juridique"
+title: "Le bail commercial à Oran : vos garanties"
 description: "Guide sur le bail commercial à Oran, la protection du fonds de commerce, et les obligations des parties selon le Code de commerce algérien."
 dateISO: "2026-05-18"
 dateModified: "2026-11-03"

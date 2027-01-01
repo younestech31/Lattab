@@ -1,9 +1,9 @@
 ---
-title: "مقارنة الأنظمة القانونية للشركات في الجزائر: EURL وSARL وSPA"
+title: "مقارنة EURL وSARL وSPA: أي شكل قانوني؟"
 description: "دليل شامل للمقارنة بين أشكال الشركات التجارية في الجزائر (EURL, SARL, SPA) لمساعدتك على اختيار الهيكل الأنسب لمشروعك الاستثماري."
 dateISO: "2026-05-18"
 dateModified: "2026-11-04"
-lastLegalReview: "2026-11-03"
+lastLegalReview: "2026-11-04"
 category: "شركات"
 language: "ar"
 readTime: "7"

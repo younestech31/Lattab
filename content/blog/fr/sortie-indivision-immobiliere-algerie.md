@@ -1,5 +1,5 @@
 ---
-title: "La sortie de l'indivision immobilière en Algérie : Partage amiable"
+title: "Sortir de l'indivision : le partage"
 description: "Guide juridique sur la fin de l'indivision immobilière en Algérie, l'acte de partage amiable notarié, la soulte et le partage judiciaire."
 dateISO: "2026-11-01"
 dateModified: "2026-11-03"

@@ -1,5 +1,5 @@
 ---
-title: "La promesse de vente immobilière en Algérie : Conditions et garanties"
+title: "Promesse de vente immobilière : conditions"
 description: "Guide juridique sur la promesse de vente notariée en Algérie, les arrhes, les conditions suspensives de crédit et la sécurité des parties."
 dateISO: "2026-05-18"
 dateModified: "2026-11-03"

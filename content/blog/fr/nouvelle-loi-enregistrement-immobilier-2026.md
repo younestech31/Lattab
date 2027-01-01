@@ -1,5 +1,5 @@
 ---
-title: "Procédures d'immatriculation et de publicité foncière en Algérie"
+title: "Publicité foncière : les procédures"
 description: "Présentation des évolutions réglementaires de l'enregistrement et de la publicité foncière en Algérie, du numéro d'identification foncier au rôle du notaire."
 dateISO: "2026-05-18"
 dateModified: "2026-11-03"

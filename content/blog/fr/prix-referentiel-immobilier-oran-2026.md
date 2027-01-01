@@ -1,5 +1,5 @@
 ---
-title: "Référentiel immobilier 2025–2026 à Oran : comprendre les fourchettes fiscales"
+title: "Référentiel immobilier 2026 à Oran"
 description: "Guide informatif sur le référentiel immobilier 2025–2026 de la DGI et les fourchettes de valeurs selon la zone et le type de bien, avec leurs limites fiscales."
 dateISO: "2026-05-18"
 dateModified: "2026-11-04"

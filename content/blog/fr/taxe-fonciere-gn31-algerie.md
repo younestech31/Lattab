@@ -1,5 +1,5 @@
 ---
-title: "Taxe foncière en Algérie et formulaire G31 : Principes et démarches"
+title: "Taxe foncière et formulaire G31"
 description: "Guide d'information sur la taxe foncière annuelle sur les propriétés bâties et non bâties, et le rôle du formulaire G31 auprès des impôts."
 dateISO: "2026-11-01"
 dateModified: "2026-11-03"

@@ -1,5 +1,5 @@
 ---
-title: "Acte sous seing privé vs acte authentique en Algérie : Différences"
+title: "Acte sous seing privé ou acte authentique ?"
 description: "Comparaison juridique entre l'acte sous seing privé et l'acte authentique notarié en droit algérien, force probante et force exécutoire."
 dateISO: "2026-05-18"
 dateModified: "2026-11-03"

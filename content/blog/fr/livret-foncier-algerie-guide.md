@@ -1,5 +1,5 @@
 ---
-title: "Le livret foncier en Algérie : Procédures et importance juridique"
+title: "Le livret foncier : procédure et utilité"
 description: "Guide juridique sur le livret foncier (Livret Foncier) en Algérie, les étapes de sa délivrance par la conservation foncière et sa valeur probante."
 dateISO: "2026-05-18"
 dateModified: "2026-11-03"

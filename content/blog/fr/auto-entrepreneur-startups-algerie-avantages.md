@@ -1,5 +1,5 @@
 ---
-title: "Cadre juridique de l'auto-entrepreneur et des startups en Algérie"
+title: "Auto-entrepreneur et startups en Algérie"
 description: "Guide d'information sur le statut de l'auto-entrepreneur et les avantages accordés aux startups en Algérie, du régime fiscal au rôle du notaire."
 dateISO: "2026-05-20"
 dateModified: "2026-11-04"

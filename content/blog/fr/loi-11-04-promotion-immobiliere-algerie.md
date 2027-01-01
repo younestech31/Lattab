@@ -1,5 +1,5 @@
 ---
-title: "Loi 11-04 sur la promotion immobilière en Algérie : Garanties et rôle du notaire"
+title: "Loi 11-04 : promotion immobilière"
 description: "Explication des dispositions de la loi 11-04 protégeant les acquéreurs en vente sur plan (VSP) et le rôle du fonds de garantie FGCMPI."
 dateISO: "2026-05-18"
 dateModified: "2026-11-03"

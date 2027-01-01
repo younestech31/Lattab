@@ -1,5 +1,5 @@
 ---
-title: "Comment créer une SARL en Algérie : Procédures et statuts notariés"
+title: "Créer une SARL en Algérie : les étapes clés"
 description: "Guide juridique sur la création d'une société à responsabilité limitée (SARL) en Algérie, la rédaction des statuts devant notaire et l'immatriculation."
 dateISO: "2026-05-18"
 dateModified: "2026-11-03"

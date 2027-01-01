@@ -1,5 +1,5 @@
 ---
-title: "La renonciation à la succession devant notaire en Algérie"
+title: "Renoncer à une succession devant notaire"
 description: "Guide sur l'abandon ou la renonciation aux parts successorales devant notaire en Algérie, les conditions de validité et les effets juridiques."
 dateISO: "2026-11-01"
 dateModified: "2026-11-03"

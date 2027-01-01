@@ -1,5 +1,5 @@
 ---
-title: "Procuration générale et spéciale en Algérie : Différences et portée"
+title: "Procuration générale ou spéciale ?"
 description: "Guide sur la procuration notariée en Algérie, la distinction entre mandat général et mandat spécial, et la protection du mandant."
 dateISO: "2026-05-18"
 dateModified: "2026-11-03"

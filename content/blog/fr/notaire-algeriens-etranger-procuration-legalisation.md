@@ -1,5 +1,5 @@
 ---
-title: "Procurations des Algériens de l'étranger et légalisation consulaire"
+title: "Procurations depuis l'étranger : légalisation"
 description: "Guide pour les ressortissants algériens établis à l'étranger pour la rédaction de procurations et la légalisation consulaire pour les actes en Algérie."
 dateISO: "2026-11-01"
 dateModified: "2026-11-03"

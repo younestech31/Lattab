@@ -1,5 +1,5 @@
 ---
-title: "Droit des successions en Algérie : Principes et règlement notarié"
+title: "Successions en Algérie : principes et rôle"
 description: "Présentation des règles de l'héritage en droit algérien selon le Code de la famille, le règlement des dettes et le rôle du notaire dans la dévolution."
 dateISO: "2026-05-18"
 dateModified: "2026-11-04"

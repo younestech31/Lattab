@@ -1,5 +1,5 @@
 ---
-title: "Le contrat de mariage notarié en Algérie : Régime matrimonial"
+title: "Contrat de mariage notarié en Algérie"
 description: "Guide juridique sur le contrat de mariage notarié en Algérie, la séparation de biens et la convention d'aménagement des biens communs."
 dateISO: "2026-05-18"
 dateModified: "2026-11-04"

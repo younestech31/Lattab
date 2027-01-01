@@ -1,5 +1,5 @@
 ---
-title: "La donation immobilière en Algérie : Conditions et formalités"
+title: "Donation immobilière : conditions et forme"
 description: "Guide sur l'acte de donation (Hiba) entre ascendants, descendants ou époux en Algérie, la prise de possession et la publication foncière."
 dateISO: "2026-05-18"
 dateModified: "2026-11-03"

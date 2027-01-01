@@ -1,5 +1,5 @@
 ---
-title: "Achat immobilier par crédit bancaire en Algérie : Procédures et rôle du notaire"
+title: "Achat immobilier à crédit : rôle du notaire"
 description: "Guide sur l'acquisition d'un bien immobilier via un crédit bancaire ou la finance islamique en Algérie, de la promesse de vente à l'hypothèque."
 dateISO: "2026-05-20"
 dateModified: "2026-11-02"

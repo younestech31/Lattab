@@ -1,5 +1,5 @@
 ---
-title: "Responsabilité et obligations du mandataire en droit algérien"
+title: "Responsabilité du mandataire en Algérie"
 description: "Guide juridique sur les obligations du mandataire en Algérie, le devoir de reddition de comptes et les conseils au mandant pour sécuriser ses mandats."
 dateISO: "2026-05-18"
 dateModified: "2026-11-04"

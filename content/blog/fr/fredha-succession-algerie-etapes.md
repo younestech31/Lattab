@@ -1,5 +1,5 @@
 ---
-title: "L'acte de Fredha et le règlement de la succession en Algérie"
+title: "Fredha : le règlement de la succession"
 description: "Guide pratique sur l'établissement de l'acte notarié de Fredha en Algérie, la dévolution successorale et le transfert de propriété immobilière."
 dateISO: "2026-05-18"
 dateModified: "2026-11-04"

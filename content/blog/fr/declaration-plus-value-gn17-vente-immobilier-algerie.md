@@ -1,5 +1,5 @@
 ---
-title: "Déclaration de la plus-value immobilière en Algérie : Formulaire G17 et rôle du notaire"
+title: "Plus-value immobilière : formulaire G17"
 description: "Guide informatif sur l'obligation du vendeur de déclarer la plus-value immobilière via le formulaire G17, les délais, et le rôle du notaire."
 dateISO: "2026-11-01"
 dateModified: "2026-11-04"

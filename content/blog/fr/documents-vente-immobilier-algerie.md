@@ -1,5 +1,5 @@
 ---
-title: "Documents requis pour la vente immobilière en Algérie : Guide complet"
+title: "Vendre un bien : les documents requis"
 description: "Liste détaillée des documents administratifs, de propriété, techniques et fiscaux nécessaires pour conclure un acte de vente notarié en Algérie."
 dateISO: "2026-05-18"
 dateModified: "2026-11-03"

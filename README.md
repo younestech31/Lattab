@@ -108,11 +108,11 @@ fails the build with a file-named error on violations):
 
 ```yaml
 ---
-title: "..."                  # required, keep <= 52 chars so the site suffix fits in 60
-description: "..."            # required, 30-160 chars (aim for 115-160)
+title: "..."                  # required, <=47 chars (AR) / <=45 (FR) so the site suffix fits in 60
+description: "..."            # required, 115-160 chars (enforced)
 dateISO: "2026-05-20"         # required, valid date (YYYY-MM-DD)
 dateModified: "2026-11-03"    # required, valid date, >= dateISO
-lastLegalReview: "2026-11-03" # required, valid date, >= dateISO and not in the future
+lastLegalReview: "2026-11-03" # required, valid date, >= dateModified and not in the future
 category: "..."               # required: AR 3aqari/sharikat/qanuni, FR Immobilier/Sociétés/Juridique
 language: "ar"                # required, "ar" or "fr", must match the folder
 readTime: "6"                 # required, numeric string

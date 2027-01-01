@@ -63,6 +63,10 @@ test('every committed article has valid frontmatter (loader throws otherwise)', 
         (data.description as string).trim().length >= 30,
         `${label}: description looks too short for SEO (<30 chars)`,
       );
+      assert.ok(
+        (data.description as string).trim().length >= 115,
+        `${label}: description is below the 115-160 char SEO target`,
+      );
       assertValidDate(data.dateISO, `${label}: dateISO`, true);
       assertValidDate(data.dateModified, `${label}: dateModified`, false);
       assertValidDate(data.lastLegalReview, `${label}: lastLegalReview`, false);
@@ -90,12 +94,21 @@ test('every committed article has valid frontmatter (loader throws otherwise)', 
         `${label}: lastLegalReview cannot precede dateISO`,
       );
       assert.ok(
+        (data.lastLegalReview as string) >= (data.dateModified as string),
+        `${label}: lastLegalReview cannot precede dateModified (re-review after editing)`,
+      );
+      assert.ok(
         (data.lastLegalReview as string) <= today,
         `${label}: lastLegalReview cannot be in the future`,
       );
       assert.ok(
         (data.description as string).length <= 160,
         `${label}: description exceeds the 160-char SEO limit`,
+      );
+      const titleLimit = locale === 'ar' ? 47 : 45;
+      assert.ok(
+        (data.title as string).length <= titleLimit,
+        `${label}: title is ${(data.title as string).length} chars; keep <= ${titleLimit} so the site suffix fits inside the 60-char SERP limit`,
       );
 
       const headings = [...content.matchAll(/^## (.+)$/gm)].map((m) => m[1].trim());

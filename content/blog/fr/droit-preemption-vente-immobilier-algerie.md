@@ -1,5 +1,5 @@
 ---
-title: "Droit de préemption dans la vente immobilière en Algérie : Exercice et rôle du notaire"
+title: "Droit de préemption : exercice et délais"
 description: "Guide informatif sur le droit de préemption lors d'une vente immobilière, les bénéficiaires, les délais et les procédures devant notaire."
 dateISO: "2026-11-01"
 dateModified: "2026-11-04"
