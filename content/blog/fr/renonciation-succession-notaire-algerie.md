@@ -34,7 +34,7 @@ Ces qualifications ne s'emploient pas l'une pour l'autre, ni dans l'acte ni dans
 - Consultez notre article sur [L'acte de Fredha et le règlement de la succession](/fr/blog/fredha-succession-algerie-etapes).
 - Découvrez nos services de [succession et partage héréditaire](/fr/services/succession).
 
-## Conclusion et note importante
+## Avertissement légal
 Ce guide est purement informatif. **Note :** La fiscalité et les droits d'enregistrement varient considérablement selon que la cession est faite à titre gratuit ou onéreux, et selon le degré de parenté entre les héritiers. Il est impératif de consulter votre notaire pour optimiser le règlement successoral et éviter les contentieux fiscaux.
 
 ## Références et sources officielles

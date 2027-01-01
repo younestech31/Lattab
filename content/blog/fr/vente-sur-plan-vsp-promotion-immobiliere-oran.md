@@ -26,7 +26,7 @@ La vente sur plan (VSP) est un contrat d'acquisition d'un bien immobilier à con
 - Pour en savoir plus, consultez notre article sur la [Loi 11-04 sur la promotion immobilière](/fr/blog/loi-11-04-promotion-immobiliere-algerie).
 - Découvrez nos prestations de [ventes immobilières](/fr/services/vente-immobiliere).
 
-## Conclusion et note importante
+## Avertissement légal
 Ce guide est purement informatif. **Note :** avant tout versement, identifiez le contrat concerné : réservation ou vente sur plans. L'avance du contrat de réservation et les tranches de paiement de la VSP ne relèvent pas du même mécanisme. Chaque versement doit correspondre au texte réglementaire, au contrat et à l'étape réelle d'avancement des travaux; vérifiez également la garantie du projet auprès du FGCMPI.
 
 ## Références et sources officielles

@@ -28,7 +28,7 @@ La procuration notariée est le contrat par lequel une personne (le mandant) don
 - Pour les résidents à l'étranger, consultez [Procuration consulaire pour les Algériens de l'étranger](/fr/blog/notaire-algeriens-etranger-procuration-legalisation).
 - Découvrez nos services de [procurations notariées](/fr/services/procuration).
 
-## Conclusion et note importante
+## Avertissement légal
 Ce guide est purement informatif. **Note :** Le mandat prend fin automatiquement au décès de l'une des parties ou en cas de perte de capacité. Les banques ou administrations peuvent refuser des mandats trop anciens ou imprécis ; préférez toujours des mandats actualisés et spécifiques.
 
 ## Références et sources officielles

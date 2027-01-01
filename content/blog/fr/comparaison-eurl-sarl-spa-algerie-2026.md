@@ -35,9 +35,9 @@ Le Code de commerce algérien propose différentes formes juridiques d'entrepris
 - Consultez notre guide détaillé sur la [création d'une SARL](/fr/blog/comment-creer-sarl-en-algerie-2026).
 - Découvrez nos services de [création de sociétés](/fr/services/creation-societe).
 
-## Références officielles
-- [Loi n° 15-20 du 30 décembre 2015](https://droit.mjustice.gov.dz/sites/default/files/Loi_N%C2%B015-20.pdf), notamment les articles 2 à 4 modifiant les articles 566, 567 et 590 du Code de commerce.
-- [Ministère du Commerce — SARL et SPA](https://www.commerce.gov.dz/fr/la-societe-a-responsabilite-limitee-sarl-societe-par-actions-spa).
-
 ## Avertissement légal
 Cet article est fourni à titre strictement informatif. Il ne remplace pas une consultation notariale personnalisée ou l'examen des textes légaux et réglementaires en vigueur.
+
+## Références et sources officielles
+- [Loi n° 15-20 du 30 décembre 2015](https://droit.mjustice.gov.dz/sites/default/files/Loi_N%C2%B015-20.pdf), notamment les articles 2 à 4 modifiant les articles 566, 567 et 590 du Code de commerce.
+- [Ministère du Commerce — SARL et SPA](https://www.commerce.gov.dz/fr/la-societe-a-responsabilite-limitee-sarl-societe-par-actions-spa).

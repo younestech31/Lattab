@@ -29,3 +29,8 @@ Le Code civil et le Code de commerce algériens distinguent nettement l'**acte s
 
 ## Avertissement légal
 Cet article est fourni à titre strictement informatif. Il ne remplace pas une consultation notariale personnalisée ou l'examen des textes légaux et réglementaires en vigueur.
+
+## Références et sources officielles
+- [Code civil algérien](https://www.joradp.dz) (articles 324 et suivants).
+- [Code de commerce algérien — Ministère du Commerce](https://www.commerce.gov.dz/reglementation/recueil/code-commerce) (article 545).
+- [Ministère de la Justice](https://www.mjustice.dz).

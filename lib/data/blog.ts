@@ -12,6 +12,7 @@ export interface BlogPost {
   date: string;
   dateISO: string;
   dateModified?: string;
+  lastLegalReview?: string;
   category: string;
   readTime: string;
   language: 'ar' | 'fr';
@@ -56,6 +57,12 @@ function loadBlogPostsForLocale(locale: 'ar' | 'fr'): BlogPost[] {
     // guards every committed article.
     const dateISO = parseFrontmatterDate(data.dateISO, displayFile, 'dateISO', true)!;
     const dateModified = parseFrontmatterDate(data.dateModified, displayFile, 'dateModified', false);
+    const lastLegalReview = parseFrontmatterDate(
+      data.lastLegalReview,
+      displayFile,
+      'lastLegalReview',
+      false,
+    );
     const formattedDate = new Date(`${dateISO}T00:00:00`).toLocaleDateString(isFr ? 'fr-DZ' : 'ar-DZ', {
       year: 'numeric',
       month: 'long',
@@ -71,6 +78,7 @@ function loadBlogPostsForLocale(locale: 'ar' | 'fr'): BlogPost[] {
       date: formattedDate,
       dateISO,
       ...(dateModified ? { dateModified } : {}),
+      ...(lastLegalReview ? { lastLegalReview } : {}),
       category: data.category ?? (isFr ? 'Général' : 'عام'),
       readTime: data.readTime ? `${data.readTime} ${isFr ? 'minutes' : 'دقائق'}` : isFr ? '5 minutes' : '5 دقائق',
       language: data.language ?? locale,

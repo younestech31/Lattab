@@ -33,3 +33,8 @@ Il faut donc examiner la date du bail initial, les renouvellements éventuels et
 
 ## Avertissement légal
 Cet article est fourni à titre strictement informatif. Il ne remplace pas une consultation notariale personnalisée ou l'examen des textes légaux et réglementaires en vigueur.
+
+## Références et sources officielles
+- [Loi n° 05-02 — Journal officiel n° 11 du 9 février 2005](https://www.joradp.dz/FTP/jo-arabe/2005/A2005011.pdf) (articles 187 bis et 187 ter).
+- [Code de commerce algérien](https://www.joradp.dz) (articles 169 et suivants).
+- [Direction générale des impôts](https://www.mfdgi.gov.dz).

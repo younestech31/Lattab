@@ -27,3 +27,8 @@ Le règlement des successions en Algérie est régi par le Code de la famille. L
 
 ## Avertissement légal
 Cet article est fourni à titre strictement informatif. Il ne remplace pas une consultation notariale personnalisée ou l'examen des textes légaux et réglementaires en vigueur.
+
+## Références et sources officielles
+- [Code de la famille algérien](https://www.joradp.dz) (articles 126 à 183).
+- [Code civil algérien](https://www.joradp.dz).
+- [Ministère de la Justice](https://www.mjustice.dz).

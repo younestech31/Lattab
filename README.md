@@ -97,6 +97,10 @@ Notes:
 
 ## Writing a blog article
 
+Read `docs/BLOG-EDITORIAL-GUIDE.md` first: it documents the storage and
+rendering pipeline, the frontmatter/SEO limits, the Arabic/French parity
+rules, the editorial structure and the recurring legal pitfalls.
+
 One file per language: `content/blog/<slug>.md` (Arabic) and
 `content/blog/fr/<slug>.md` (French). Frontmatter contract (enforced by
 `tests/blog-content.test.ts` and the loader in `lib/data/blog.ts`, which
@@ -104,25 +108,32 @@ fails the build with a file-named error on violations):
 
 ```yaml
 ---
-title: "..."                  # required
-description: "..."            # required, at least 30 characters
+title: "..."                  # required, keep <= 52 chars so the site suffix fits in 60
+description: "..."            # required, 30-160 chars (aim for 115-160)
 dateISO: "2026-05-20"         # required, valid date (YYYY-MM-DD)
-dateModified: "2026-11-03"    # optional, valid date if present
-lastLegalReview: "2026-11-03" # optional
-category: "..."               # optional
-language: "ar"                # "ar" or "fr", must match the folder
-readTime: "6"                 # optional, display string
-icon: "Building"              # optional
-tags: ["..."]                 # optional
+dateModified: "2026-11-03"    # required, valid date, >= dateISO
+lastLegalReview: "2026-11-03" # required, valid date, >= dateISO and not in the future
+category: "..."               # required: AR 3aqari/sharikat/qanuni, FR Immobilier/Sociétés/Juridique
+language: "ar"                # required, "ar" or "fr", must match the folder
+readTime: "6"                 # required, numeric string
+icon: "Building"              # required, lucide icon name
+tags: ["..."]                 # required, non-empty
 arSlug: "<arabic-slug>"       # FR files only: slug of the AR counterpart
 ---
 ```
 
+Body contract: no `#` H1 (the title comes from frontmatter), required H2
+sections in order — AR `مقدمة` → content → `خدمات وروابط ذات صلة` →
+`خلاصة وتنبيه إرشادي` → `المراجع والمصادر الرسمية`; FR `Introduction` →
+content → `Liens utiles` → `Avertissement légal` →
+`Références et sources officielles`. The official-reference section must
+be last and contain at least one official HTTPS link (both languages).
+
 Rules: future-dated posts are hidden (with a dev-mode warning); FR
 `arSlug` must point at an existing AR file and the pair maps in
-`lib/data/localeMap.ts` must stay inverse-consistent (tested). Raw HTML
-and scripts in article bodies are stripped by the sanitizer — write
-plain Markdown.
+`lib/data/localeMap.ts` must stay inverse-consistent (tested); register
+the slug in `lib/data/clusters.ts`. Raw HTML and scripts in article
+bodies are stripped by the sanitizer — write plain Markdown.
 
 ## Extending the site
 

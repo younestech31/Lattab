@@ -9,6 +9,7 @@ readTime: "9"
 icon: "FileText"
 tags: ["documents de vente", "livret foncier", "titre de propriété", "vente immobilière"]
 arSlug: "documents-vente-immobilier-algerie"
+lastLegalReview: "2026-11-03"
 ---
 
 ## Introduction
@@ -46,3 +47,8 @@ La conclusion d'un acte de vente immobilier en législation algérienne exige la
 
 ## Avertissement légal
 Cet article est fourni à titre strictement informatif. Il ne remplace pas une consultation notariale personnalisée ou l'examen des textes légaux et réglementaires en vigueur.
+
+## Références et sources officielles
+- [Code civil algérien](https://www.joradp.dz).
+- [Direction générale des impôts](https://www.mfdgi.gov.dz).
+- [Agence nationale de l'arpentage, du cadastre et de la conservation foncière (ANACF)](https://www.anscf.dz).

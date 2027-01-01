@@ -17,7 +17,7 @@ L'acte de Fredha est le document notarié établissant le décès du de cujus, l
 
 ## Étapes de l'établissement de la Fredha
 1. **Constitution du dossier :** acte de décès et documents d'état civil permettant d'identifier les héritiers et leurs liens de parenté.
-2. **Vérification des héritiers :** le notaire vérifie les pièces produites et peut demander l'audition de témoins ou des justificatifs complémentaires si le dossier le nécessite. **La présence de deux témoins ne doit pas être présentée comme une condition uniforme et systématique de toute Fredha sans fondement juridique précis.**
+2. **Vérification des héritiers :** le notaire vérifie les pièces produites et peut demander l'audition de témoins ou des justificatifs complémentaires si le dossier le nécessite. **La présence de deux témoins n'est exigée que dans les cas et selon les conditions prévus par un texte applicable ; elle n'est pas une formalité uniforme pour toute Fredha.**
 3. **Établissement de la Fredha :** le notaire détermine les héritiers et leurs quotes-parts conformément au Code de la famille.
 4. **Transfert immobilier :** après accomplissement des formalités nécessaires, l'attestation notariale relative aux immeubles est établie et publiée à la conservation foncière, le cas échéant.
 
@@ -29,3 +29,8 @@ Les pièces et moyens de vérification varient selon la situation des héritiers
 
 ## Avertissement légal
 Cet article est fourni à titre strictement informatif. Il ne remplace pas une consultation notariale personnalisée ou l'examen des textes légaux et réglementaires en vigueur.
+
+## Références et sources officielles
+- [Code de la famille algérien](https://www.joradp.dz) (dispositions de la succession et du legs).
+- [Code civil algérien](https://www.joradp.dz).
+- [Ministère de la Justice](https://www.mjustice.dz).

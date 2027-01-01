@@ -7,9 +7,12 @@ lastLegalReview: "2026-11-04"
 category: "Immobilier"
 language: "fr"
 arSlug: "guide-acte-de-vente-immobilier"
-readTime: 5
+icon: "Building"
+tags: ["vente immobilière", "acte authentique", "Oran", "notaire"]
+readTime: "5"
 ---
 
+## Introduction
 L’acquisition ou la vente d’un bien immobilier est une étape majeure qui requiert l’intervention obligatoire du notaire en Algérie. Pour conclure un acte de vente immobilier dans la wilaya d'Oran, il est impératif de respecter une série d’étapes juridiques et administratives destinées à protéger les droits de l’acquéreur et du vendeur. Ce guide vous détaille le processus officiel, les documents requis, et les responsabilités du notaire dans la transaction.
 
 ## Le Rôle Central du Notaire dans la Vente Immobilière
@@ -42,3 +45,15 @@ Une fois les vérifications terminées et le projet d'acte rédigé, une séance
 Finalement, le document authentique est déposé à la conservation foncière d'Oran pour sa publication. Cette dernière étape est primordiale, car c'est la formalité de publicité qui confère à la transaction son efficacité juridique et le transfert effectif de la propriété de manière opposable aux tiers.
 
 L'accomplissement de chaque étape, de la vérification des documents à la publication foncière, permet d'assurer la conformité de la transaction à la législation algérienne en vigueur.
+
+## Liens utiles
+- Pour le financement bancaire, consultez notre article sur l'[Achat immobilier par crédit bancaire](/fr/blog/achat-immobilier-credit-bancaire-algerie).
+- Découvrez nos [services de vente immobilière](/fr/services/vente-immobiliere).
+- Utilisez le [calculateur du prix de référence](/fr/calculateur-prix-referentiel) pour estimer les valeurs indicatives à Oran.
+
+## Avertissement légal
+Cet article est fourni à titre strictement informatif. Les pièces et formalités peuvent varier selon la situation du bien et des parties. Il ne remplace pas une consultation notariale personnalisée ou l'examen des textes légaux et réglementaires en vigueur.
+
+## Références et sources officielles
+- [Code civil algérien](https://www.joradp.dz) (articles 324 et 793).
+- [Code de l'enregistrement et Code du timbre — Direction générale des impôts](https://www.mfdgi.gov.dz).

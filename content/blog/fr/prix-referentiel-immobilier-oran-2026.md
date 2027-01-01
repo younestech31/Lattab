@@ -33,7 +33,7 @@ Le notaire accomplit les formalités liées à l’acte conformément aux règle
 - Utilisez notre [calculateur de prix référentiel](/fr/calculateur-prix-referentiel).
 - Consultez la liste des [documents de vente immobilière](/fr/blog/documents-vente-immobilier-algerie).
 
-## Conclusion et note importante
+## Avertissement légal
 Ce guide est purement informatif sur les méthodes d'évaluation fiscale. **Note :** L’administration fiscale peut, lorsque les conditions légales et procédurales sont réunies, examiner la valeur déclarée et engager une procédure de rectification ou de réévaluation conformément aux textes applicables. Cette procédure fiscale doit être distinguée du droit de préemption, qui relève de règles distinctes.
 
 ## Références et sources officielles
