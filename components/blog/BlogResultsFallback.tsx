@@ -15,12 +15,12 @@ export default function BlogResultsFallback({ posts, lang }: BlogResultsFallback
   const isFr = lang === 'fr';
 
   return (
-    <main className="flex-grow py-12" dir={isFr ? 'ltr' : 'rtl'} lang={lang}>
+    <div className="flex-grow py-12" dir={isFr ? 'ltr' : 'rtl'} lang={lang}>
       <div className="container mx-auto px-4 max-w-6xl">
         <section aria-label={isFr ? "Liste d'articles" : 'قائمة المقالات'}>
           <BlogPostGrid posts={posts} />
         </section>
       </div>
-    </main>
+    </div>
   );
 }
