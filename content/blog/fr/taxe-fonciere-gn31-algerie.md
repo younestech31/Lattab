@@ -2,14 +2,14 @@
 title: "Taxe foncière et formulaire G31"
 description: "Guide d'information sur la taxe foncière annuelle sur les propriétés bâties et non bâties, et le rôle du formulaire G31 auprès des impôts."
 dateISO: "2026-11-01"
-dateModified: "2026-11-03"
+dateModified: "2027-01-01"
 category: "Immobilier"
 language: "fr"
 readTime: "6"
 icon: "FileText"
 tags: ["taxe foncière", "G31", "fiscalité immobilière", "propriété"]
 arSlug: "taxe-fonciere-gn31-algerie"
-lastLegalReview: "2026-11-03"
+lastLegalReview: "2027-01-01"
 ---
 
 ## Introduction
@@ -34,6 +34,7 @@ Une fois la déclaration validée, l'administration fiscale fixe la valeur locat
 ## Liens utiles
 - Utilisez notre [générateur du formulaire G31](/fr/formulaires/gn31) pour préparer votre déclaration foncière.
 - Consultez l'ensemble de nos [formulaires administratifs](/fr/formulaires).
+- Distinguez la taxe annuelle de l'[impôt sur la fortune 2027](/fr/blog/impot-fortune-2027-algerie).
 
 ## Avertissement légal
 Cet article est fourni à titre strictement informatif. Il ne remplace pas une consultation notariale personnalisée ou l'examen des textes légaux et réglementaires en vigueur.
