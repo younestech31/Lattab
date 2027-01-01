@@ -249,8 +249,8 @@ export default function ContactPageView({ lang }: ContactPageViewProps) {
           <div className="space-y-3 text-sm text-gray-700 leading-relaxed">
             <p>
               {isAr
-                ? `يستقبل الديوان العمومي للتوثيق المواطنين ويُودع ملفات العقود التوثيقية خلال أوقات العمل الرسمية: ${WORKING_HOURS.full.ar}.`
-                : `L’office public notarial reçoit les citoyens et dépose les dossiers d’actes notariés pendant ses horaires officiels : ${WORKING_HOURS.full.fr}.`}
+                ? `يمكن إيداع ملفات العقود التوثيقية لدى الديوان العمومي للتوثيق خلال أوقات العمل الرسمية: ${WORKING_HOURS.full.ar}.`
+                : `Les dossiers d’actes notariés peuvent être déposés auprès de l’office pendant ses horaires officiels : ${WORKING_HOURS.full.fr}.`}
             </p>
             <p>
               {isAr
