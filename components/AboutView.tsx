@@ -172,20 +172,20 @@ export default function AboutView({ lang }: AboutViewProps) {
               <ul className="mt-3 grid gap-2 text-sm text-gray-600">
                 {(isAr
                   ? [
-                      'عقد بيع عقار',
-                      'تأسيس الشركات التجارية',
-                      'الوكالات الرسمية والتفويضات',
-                      'الفريضة ونقل الملكية العقارية بالإرث',
-                      'عقود الزواج والاتفاق المالي بين الزوجين',
-                      'الرهن العقاري والتأمينات العينية',
+                      'عقد بيع عقار في وهران',
+                      'تأسيس الشركات التجارية في وهران',
+                      'الوكالات الرسمية والتفويضات في وهران',
+                      'الفريضة ونقل الملكية العقارية بالإرث في وهران',
+                      'عقود الزواج والاتفاق المالي بين الزوجين بوهران',
+                      'الرهن العقاري والتأمينات العينية بوهران',
                     ]
                   : [
-                      'Acte de vente immobilière',
-                      'Création de sociétés commerciales',
-                      'Procurations notariées',
-                      'Succession et acte de notoriété (Fridha)',
-                      'Contrat de mariage et régime patrimonial',
-                      'Hypothèque immobilière et sûretés',
+                      'Acte de vente immobilière à Oran',
+                      'Création de sociétés commerciales à Oran',
+                      'Procurations notariées à Oran',
+                      'Succession et acte de notoriété (Fridha) à Oran',
+                      'Contrat de mariage et régime patrimonial à Oran',
+                      'Hypothèque immobilière et sûretés à Oran',
                     ]
                 ).map((service) => (
                   <li key={service} className="flex items-start gap-2">
