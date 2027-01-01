@@ -19,7 +19,7 @@ export default function ErrorPage({
   return (
     <div className="min-h-screen bg-white flex flex-col">
       {/* Set meta tags manually for client components if needed or rely on metadata */}
-      <main className="flex-grow flex items-center justify-center pt-32 pb-20">
+      <div className="flex-grow flex items-center justify-center pt-32 pb-20">
         <div className="text-center">
           <h1 className="text-6xl font-bold text-gray-900 mb-4">500</h1>
           <h2 className="text-2xl font-bold text-gray-700 mb-6">حدث خطأ غير متوقع</h2>
@@ -39,7 +39,7 @@ export default function ErrorPage({
             العودة للرئيسية
           </Link>
         </div>
-      </main>
+      </div>
     </div>
   );
 }
