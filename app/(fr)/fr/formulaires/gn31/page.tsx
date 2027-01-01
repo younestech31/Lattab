@@ -42,7 +42,7 @@ export default function GN31PageFR() {
           { name: 'Série G N° 31' },
         ]}
       />
-      <main className="bg-gray-50 min-h-[60vh] pb-16">
+      <div className="bg-gray-50 min-h-[60vh] pb-16">
         <Suspense
           fallback={
             <div className="container mx-auto px-4 py-16 text-center text-gray-500">
@@ -52,7 +52,7 @@ export default function GN31PageFR() {
         >
           <GN31FormFiller />
         </Suspense>
-      </main>
+      </div>
     </div>
   );
 }
