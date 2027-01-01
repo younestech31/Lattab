@@ -28,6 +28,7 @@ export const SLUG_TO_CLUSTER: Record<string, ArticleCluster> = {
   // Societes
   'comment-creer-sarl-en-algerie-2026': 'societes',
   'comparaison-eurl-sarl-spa-algerie-2026': 'societes',
+  'startups-incubateurs-exoneration-2027-algerie': 'societes',
   'auto-entrepreneur-startups-algerie-avantages': 'societes',
   'cession-fonds-de-commerce-algerie': 'societes',
   'contrat-location-commercial-oran': 'societes',
