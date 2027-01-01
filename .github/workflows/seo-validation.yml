@@ -3,6 +3,7 @@ name: SEO indexability validation
 on:
   push:
     branches:
+      - main
       - "fix/**"
     paths:
       - "middleware.ts"

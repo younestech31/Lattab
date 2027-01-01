@@ -1,5 +1,4 @@
 import { z } from "zod";
-import datasetManifest from "../../data/nae/manifest.json";
 
 export const SearchPayloadSchema = z.object({
   q: z.string().trim().min(1).max(180),
@@ -21,10 +20,17 @@ export const BrowsePayloadSchema = z.object({
   pageSize: z.number().int().min(1).max(100).default(24),
 });
 
+/**
+ * Maximum activities in one project analysis. A project is a handful of
+ * codes, not the whole catalogue: 50 codes ≈ 500 bytes of JSON, well
+ * under the 16 KB `readJsonBody` limit. The previous cap
+ * (`record_count` = 2,136 ≈ 19 KB) could never pass the body limit, so
+ * large requests failed with a confusing 413 despite passing validation.
+ */
+export const MAX_ANALYZE_CODES = 50;
+
 export const AnalyzePayloadSchema = z.object({
-  // Derived from the dataset manifest so the cap tracks re-imports
-  // instead of drifting when the catalog grows/shrinks.
-  codes: z.array(z.string().regex(/^\d{6}$/)).min(1).max(datasetManifest.record_count),
+  codes: z.array(z.string().regex(/^\d{6}$/)).min(1).max(MAX_ANALYZE_CODES),
   description: z.string().trim().max(180).default(""),
   primaryCode: z.string().regex(/^\d{6}$/).nullable().optional(),
   lang: z.enum(["ar", "fr"]).default("ar"),

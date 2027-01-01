@@ -12,15 +12,25 @@ async function loadResourceBytes(url: string): Promise<ArrayBuffer> {
     const fs = await import('fs');
     const path = await import('path');
     const cleanUrl = url.startsWith('/') ? url.slice(1) : url;
-    let filePath = path.resolve(process.cwd(), 'public', cleanUrl);
+    // Only bundled public assets may be read: reject traversal (`../`,
+    // backslashes, absolute paths) so a future caller passing user input
+    // cannot escape `public/`. Do not leak the absolute path in errors.
+    if (!cleanUrl || cleanUrl.includes('..') || cleanUrl.includes('\\') || path.isAbsolute(cleanUrl)) {
+      throw new Error(`مسار مورد غير صالح: ${cleanUrl}`);
+    }
+    const publicRoot = path.resolve(process.cwd(), 'public');
+    let filePath = path.resolve(publicRoot, cleanUrl);
+    if (!filePath.startsWith(publicRoot + path.sep)) {
+      throw new Error(`مسار مورد غير صالح: ${cleanUrl}`);
+    }
     if (!fs.existsSync(filePath)) {
-      const altPath = path.resolve(process.cwd(), 'public', cleanUrl.toLowerCase());
-      if (fs.existsSync(altPath)) {
+      const altPath = path.resolve(publicRoot, cleanUrl.toLowerCase());
+      if (altPath.startsWith(publicRoot + path.sep) && fs.existsSync(altPath)) {
         filePath = altPath;
       }
     }
     if (!fs.existsSync(filePath)) {
-      throw new Error(`الملف غير موجود في المسار: ${filePath}`);
+      throw new Error(`الملف غير موجود: ${cleanUrl}`);
     }
     const buf = fs.readFileSync(filePath);
     return buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);

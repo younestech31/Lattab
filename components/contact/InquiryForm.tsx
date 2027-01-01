@@ -10,6 +10,7 @@ import { useLang } from '@/lib/i18n';
 import { translations } from '@/lib/i18n/translations';
 import { AdministrativeInquirySchema } from '@/lib/contact/inquirySchema';
 import { buildInquiryWaUrl } from '@/lib/contact/channels';
+import { formatPhoneNumberInput, normalizePhoneInput } from '@/lib/contact/phone';
 
 export default function InquiryForm({ services }: { services: readonly string[] }) {
   const { lang } = useLang();
@@ -28,9 +29,7 @@ export default function InquiryForm({ services }: { services: readonly string[] 
     if (isInquirySubmitted) retryButtonRef.current?.focus();
   }, [isInquirySubmitted]);
 
-  const formatPhoneNumber = (value: string) => {
-    return value.replace(/[^\d\s\+\-\(\)]/g, '');
-  };
+  const formatPhoneNumber = formatPhoneNumberInput;
 
   const handleInquirySubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -42,7 +41,10 @@ export default function InquiryForm({ services }: { services: readonly string[] 
     }
 
     const cleanedName = cleanText(inquiryData.name);
-    const cleanedPhone = cleanText(inquiryData.phone).replace(/\s+/g, '').replace(/^\+/, '');
+    // Same normalization as the server (Arabic-Indic digits, dashes,
+    // parens, 00213…) — previously only spaces/`+` were stripped, so
+    // valid numbers typed on an Arabic keyboard were rejected here.
+    const cleanedPhone = normalizePhoneInput(cleanText(inquiryData.phone));
     const cleanedService = cleanText(inquiryData.service);
     const cleanedMessage = cleanText(inquiryData.message);
 
@@ -67,7 +69,7 @@ export default function InquiryForm({ services }: { services: readonly string[] 
 
   const handleRetryOpen = () => {
     const cleanedService = cleanText(inquiryData.service);
-    const waUrl = buildInquiryWaUrl(lang, cleanedService, { name: cleanText(inquiryData.name), phone: cleanText(inquiryData.phone), message: cleanText(inquiryData.message) });
+    const waUrl = buildInquiryWaUrl(lang, cleanedService, { name: cleanText(inquiryData.name), phone: normalizePhoneInput(cleanText(inquiryData.phone)), message: cleanText(inquiryData.message) });
     window.open(waUrl, '_blank', 'noopener,noreferrer');
   };
 
@@ -133,7 +135,7 @@ export default function InquiryForm({ services }: { services: readonly string[] 
             id="inq-phone"
             type="tel"
             required
-            pattern="^\+?[0-9\s\-\(\)]{8,}$"
+            pattern="^\+?[0-9\u0660-\u0669\u06F0-\u06F9\s\-\(\)]{8,}$"
             title={t_form.phone_error}
             value={inquiryData.phone}
             onChange={(e) => setInquiryData({ ...inquiryData, phone: formatPhoneNumber(e.target.value) })}
@@ -173,14 +175,14 @@ export default function InquiryForm({ services }: { services: readonly string[] 
           id="inq-message"
           required
           rows={4}
-          maxLength={500}
+          maxLength={1000}
           value={inquiryData.message}
           onChange={(e) => setInquiryData({ ...inquiryData, message: e.target.value })}
           className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none"
           placeholder={lang === 'ar' ? 'اكتب تفاصيل استفسارك الإداري حول المعاملة أو الوثائق المطلوبة...' : 'Précisez votre demande d\'information administrative...'}
         />
         <div className={`flex ${isAr ? 'justify-end' : 'justify-start'} mt-1`}>
-          <span className="text-xs text-gray-400">{inquiryData.message.length} / 500</span>
+          <span className="text-xs text-gray-400">{inquiryData.message.length} / 1000</span>
         </div>
       </div>
 

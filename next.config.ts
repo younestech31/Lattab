@@ -35,7 +35,9 @@ const nextConfig: NextConfig = {
         source: '/(.*)\\.(ico|png|jpg|jpeg|webp|avif|svg|woff2|woff)',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
-          ...(isProd ? [{ key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' }] : []),
+          // No `preload` here either — see the note on `securityHeaders`
+          // above. Asset responses must not contradict the main policy.
+          ...(isProd ? [{ key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' }] : []),
         ],
       },
     ];

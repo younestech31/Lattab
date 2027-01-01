@@ -117,7 +117,9 @@ export interface InquiryMessageDetails {
 function sanitizeMessageField(value: string | undefined, maxLength: number): string {
   return (value || '')
     .replace(/[<>]/g, '')
-    .replace(/[\x00-\x1F\x7F-\x9F]/g, '')
+    // Control chars (incl. newlines/tabs) become spaces — deleting them
+    // would glue adjacent words together ("line1\nline2" -> "line1line2").
+    .replace(/[\x00-\x1F\x7F-\x9F]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, maxLength);

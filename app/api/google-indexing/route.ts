@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { pingIndexNow as notifyIndexNow } from '@/lib/utils/indexnow';
 import { validateBearerAuth } from '@/lib/utils/auth';
+import { readJsonBody } from '@/lib/utils/requestBody';
 import { z } from 'zod';
 
 export const runtime = 'nodejs';
@@ -31,7 +32,17 @@ export async function PUT(req: NextRequest) {
   const authError = checkAuth(req);
   if (authError) return authError;
 
-  const body = await req.json().catch(() => ({}));
+  // Byte-limited body parsing like every other POST/PUT route — never
+  // buffer an unbounded body via `req.json()`. An absent body means
+  // "no URLs supplied" (200), preserving the previous empty-body contract.
+  let body: unknown = {};
+  if (req.body) {
+    const result = await readJsonBody(req, 16_384);
+    if (!result.ok) {
+      return NextResponse.json({ error: result.error }, { status: result.status });
+    }
+    body = result.data;
+  }
   const parsed = PutBodySchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json({ error: 'Invalid body parameter', details: parsed.error.flatten() }, { status: 400 });

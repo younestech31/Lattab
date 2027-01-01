@@ -1,3 +1,5 @@
+> **Note:** Reference template (not routed as a page). Kept in `docs/` for the office's use; it is not published by the blog loader (`content/blog/`).
+
 # نموذج مراسلة إدارية رسمية موجهة إلى الغرفة الجهوية لموثقي ناحية الغرب
 ## Modèle officiel de déclaration et demande d'avis à la Chambre Régionale des Notaires
 

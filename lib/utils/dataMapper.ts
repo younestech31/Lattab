@@ -32,7 +32,9 @@ export const getPricesForCalculator = (dataSource: PriceRefCommune[], regionId: 
       const zones: Record<string, CalculatorZoneResult> = {};
       
       const processRange = (label: string, range?: { min: number; max: number }) => {
-        if (!range) return;
+        // Defensive: skip non-finite or inverted ranges instead of
+        // surfacing NaN prices (the API also schema-validates the source).
+        if (!range || !Number.isFinite(range.min) || !Number.isFinite(range.max) || range.max < range.min) return;
         if (calculationMode === 'sale') {
           zones[label] = { min: range.min, max: range.max };
         } else {

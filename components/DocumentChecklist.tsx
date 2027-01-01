@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { useLang } from '@/lib/i18n';
 import { officeTelDigits, supportTelDigits, supportPhoneTag } from '@/lib/contact/channels';
+import { parseStoredChecklist, type StoredChecklist } from '@/lib/utils/checklistStorage';
 
 interface DocumentChecklistProps {
   documents: string[];
@@ -23,10 +24,17 @@ export const DocumentChecklist = ({ documents, contractType }: DocumentChecklist
     setMounted(true);
     try {
       const saved = localStorage.getItem(keyPrefix);
-      if (saved) setCheckedState(JSON.parse(saved));
+      const parsed = parseStoredChecklist(saved, documents.length);
+      if (parsed) {
+        setCheckedState(parsed);
+      } else if (saved) {
+        // Expired or corrupt payload: drop it instead of keeping it forever.
+        localStorage.removeItem(keyPrefix);
+      }
     } catch (e) {
       console.error('Failed to load checklist', e);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [keyPrefix]);
 
   const toggleDocument = (index: number) => {
@@ -34,7 +42,12 @@ export const DocumentChecklist = ({ documents, contractType }: DocumentChecklist
     const newState = { ...checkedState, [key]: !checkedState[key] };
     setCheckedState(newState);
     try {
-      localStorage.setItem(keyPrefix, JSON.stringify(newState));
+      const payload: StoredChecklist = {
+        v: 1,
+        savedAt: new Date().toISOString(),
+        state: newState,
+      };
+      localStorage.setItem(keyPrefix, JSON.stringify(payload));
     } catch (e) {
       console.error('Failed to save checklist', e);
     }

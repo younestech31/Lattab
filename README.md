@@ -29,10 +29,12 @@ are no language cookies).
 | `bun run build` | SEO indexability test, then `next build` |
 | `bun run typecheck` | `tsc --noEmit` (must stay green) |
 | `bun run lint` | ESLint (must stay at 0 errors/warnings) |
-| `bun run test` | Full test suite (`tests/*.test.ts`, via `tsx --test`) |
-| `bun run test:nae` / `test:seo` / `test:pdf` | Individual suites |
+| `bun run test` | Full test suite (`tests/*.test.ts` except the standalone PDF QA runner, via `tsx --test`) |
+| `bun run test:nae` / `test:seo` / `test:pdf` | Individual suites (`test:pdf` runs the standalone `tests/pdf_coordinates.test.ts` QA runner directly) |
 | `bun run check:useful-links` | Health-checks every URL in `lib/data/usefulLinks.ts` |
 | `bun run nae:import` | Rebuilds the NAE JSON dataset from source CSVs |
+| `bun run nae:audit-translations` | Audits NAE translation overlays in `data/nae/gap-translations/` |
+| `bun run audit:pdf` | Audits official-form PDF field coordinates (`tools/audit-pdf-coordinates.ts`) |
 | `bun run indexnow` | Pings IndexNow locally (needs a running server + `CRON_SECRET`) |
 
 CI (`.github/workflows/ci.yml`) runs typecheck → lint → all tests → build
@@ -52,12 +54,16 @@ Notes:
   `PUT /api/google-indexing`) **fail closed**: with no `CRON_SECRET` set
   outside development they answer HTTP 503 rather than trusting requests.
 - Contact/appointment inquiries are validated server-side. When
-  `NOTIFY_WEBHOOK_URL` is set, the inquiry is POSTed there and the
+  `NOTIFY_WEBHOOK_URL` is set, the inquiry is POSTed there as JSON
+  (`{ name, phone, service, message, company, submittedAt }`) and the
   submission only succeeds if the webhook accepts it — otherwise the
   visitor sees an explicit error (never a silent drop). Without a
   webhook, the form hands off to WhatsApp with the composed message.
   Rate limiting is in-memory per instance (bounded sliding window) —
   adequate for a single-instance deployment, not a distributed quota.
+  The same limiter guards the public APIs (`/api/calculator-data`,
+  `/api/nae/*`); swap `RateLimiter` for a shared store (e.g. Upstash
+  Redis) behind the same `peek`/`record` interface for a hard quota.
 
 ## Architecture
 
@@ -117,6 +123,21 @@ Rules: future-dated posts are hidden (with a dev-mode warning); FR
 `lib/data/localeMap.ts` must stay inverse-consistent (tested). Raw HTML
 and scripts in article bodies are stripped by the sanitizer — write
 plain Markdown.
+
+## Extending the site
+
+- **New wilaya (price calculator):** add `lib/data/<code>-price-reference-{transactions,locations}.ts`
+  exporting a `PriceRefCommune[]`, add the code to `WILAYAS` in
+  `lib/data/wilayas.ts` (`isSupported: true`). The API validates the
+  dataset at request time (`lib/types/price-reference-schema.ts`).
+- **New NAE sector/activity:** rebuild the dataset with
+  `bun run nae:import` (see `tools/nae/README.md`); sector metadata lives
+  in `lib/nae/sectors.ts` and indexability in `lib/nae/seo.ts`.
+- **New official form:** add a registry entry in `lib/forms/registry.ts`,
+  a `lib/forms/<slug>/{schema,fields,compute}.ts` trio, a filler under
+  `components/forms/<slug>/`, pages under `app/(ar)/formulaires/<slug>/`
+  and `app/(fr)/fr/formulaires/<slug>/`, and a `STATIC_LOCALE_MAP` entry
+  in `lib/data/localeMap.ts` (enforced by `tests/route-registries.test.ts`).
 
 ## Configuration & Deployment
 

@@ -1,10 +1,10 @@
 import { NextResponse } from 'next/server';
 import { pingIndexNow } from '@/lib/utils/indexnow';
+import { buildIndexNowUrlList } from '@/lib/utils/indexnowUrls';
 import { validateBearerAuth } from '@/lib/utils/auth';
-import { getBlogPosts, getFrBlogPosts } from '@/lib/data/blog';
-import { SITE_URL } from '@/lib/config';
 
 export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
 
 export async function POST(request: Request): Promise<Response> {
   const secret = process.env.DEPLOY_HOOK_SECRET;
@@ -15,24 +15,10 @@ export async function POST(request: Request): Promise<Response> {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  const base = SITE_URL;
-  const staticPages = [
-    `${base}/`,
-    `${base}/fr`,
-    `${base}/blog`,
-    `${base}/fr/blog`,
-    `${base}/calculateur-prix-referentiel`,
-  ];
-
-  const arPosts = getBlogPosts();
-  const frPosts = getFrBlogPosts();
-
-  const blogUrls = [
-    ...arPosts.map(post => `${base}/blog/${post.slug}`),
-    ...frPosts.map(post => `${base}/fr/blog/${post.slug}`),
-  ];
-
-  const allUrls = [...staticPages, ...blogUrls];
+  // Same canonical list as the cron route (`/api/index-now`) — see
+  // `lib/utils/indexnowUrls.ts`. Previously this route hardcoded 5
+  // static pages and silently missed every newly registered route.
+  const allUrls = buildIndexNowUrlList();
 
   const ping = await pingIndexNow(allUrls);
   if (!ping.success) {

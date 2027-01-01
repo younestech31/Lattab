@@ -16,6 +16,17 @@ interface CacheEntry {
 
 const cache = new Map<string, CacheEntry>();
 
+/** Hard cap so the per-process cache can never grow without bound. */
+const MAX_CACHE_ENTRIES = 200;
+
+function cacheSet(key: string, entry: CacheEntry): void {
+  if (cache.size >= MAX_CACHE_ENTRIES && !cache.has(key)) {
+    const oldest = cache.keys().next().value;
+    if (oldest !== undefined) cache.delete(oldest);
+  }
+  cache.set(key, entry);
+}
+
 /**
  * Render a blog article's Markdown to sanitized HTML, memoized per file
  * version (mtime + size). Pages keep a short ISR window, so a legal
@@ -64,6 +75,6 @@ export async function getRenderedBlogPost(
   );
 
   const rendered = { html, wordCount };
-  cache.set(filePath, { mtimeMs: stats.mtimeMs, size: stats.size, rendered });
+  cacheSet(filePath, { mtimeMs: stats.mtimeMs, size: stats.size, rendered });
   return rendered;
 }

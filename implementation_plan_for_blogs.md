@@ -1,3 +1,5 @@
+> **Status: completed audit (2026-11-03).** Historical legal-content audit of the blog — kept for reference, not a live plan. See README.md for current architecture.
+
 تقرير تدقيق المحتوى القانوني لمدونة Lattab
 
 الرابط: https://lattab.vercel.app/blog
