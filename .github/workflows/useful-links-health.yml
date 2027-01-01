@@ -4,6 +4,11 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '17 6 * * 1'
+  pull_request:
+    paths:
+      - 'lib/data/usefulLinks.ts'
+      - 'tools/check-useful-links.mjs'
+      - '.github/workflows/useful-links-health.yml'
   push:
     branches:
       - main
@@ -27,7 +32,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Check external destinations
         run: node tools/check-useful-links.mjs
