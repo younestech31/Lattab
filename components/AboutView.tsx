@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Language } from '@/lib/i18n/translations';
-import { SITE_URL, GOOGLE_MAPS_URL, OFFICE_INFO } from '@/lib/config';
+import { SITE_URL, GOOGLE_MAPS_URL, OFFICE_INFO, WORKING_HOURS } from '@/lib/config';
 import { JsonLdScript } from '@/components/schema';
 import PhoneLink from '@/components/ui/PhoneLink';
 import UnifiedPageHeader from '@/components/ui/UnifiedPageHeader';
@@ -137,6 +137,63 @@ export default function AboutView({ lang }: AboutViewProps) {
                 <p className="font-bold text-gray-800">{isAr ? 'طبيعة الخدمة' : 'Nature de la fonction'}</p>
                 <p className="text-gray-600">{isAr ? 'تقديم الخدمات والتحريرات التوثيقية الرسمية' : 'Authentification et rédaction des actes officiels'}</p>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Verified role, territorial competence and services */}
+        <section className="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm space-y-6">
+          <h2 className="text-2xl font-bold text-gray-900 flex items-center gap-3">
+            <span className="w-2.5 h-7 bg-emerald-600 rounded-full" />
+            {isAr ? 'الصفة والاختصاص' : 'Statut et compétences'}
+          </h2>
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="space-y-3 text-sm text-gray-600 leading-relaxed">
+              <p>
+                {isAr
+                  ? `${OFFICE_INFO.officialDesignation.ar} — ${OFFICE_INFO.notaryName.ar}، موثق معتمد لدى ${OFFICE_INFO.tribunal.ar}.`
+                  : `${OFFICE_INFO.officialDesignation.fr} — ${OFFICE_INFO.notaryName.fr}, notaire agréé près du ${OFFICE_INFO.tribunal.fr}.`}
+              </p>
+              <p>
+                <span className="font-bold text-gray-900">{isAr ? 'العنوان' : 'Adresse'} :</span>{' '}
+                {OFFICE_INFO.address[lang]}
+              </p>
+              <p>
+                <span className="font-bold text-gray-900">{isAr ? 'اللغات العاملة' : 'Langues de travail'} :</span>{' '}
+                {isAr ? 'العربية والفرنسية' : 'Arabe et français'}
+              </p>
+              <p>
+                <span className="font-bold text-gray-900">{isAr ? 'أوقات العمل' : 'Horaires'} :</span>{' '}
+                {WORKING_HOURS.full[lang]}
+              </p>
+            </div>
+            <div>
+              <h3 className="font-bold text-gray-900">{isAr ? 'الخدمات التوثيقية' : 'Services notariaux'}</h3>
+              <ul className="mt-3 grid gap-2 text-sm text-gray-600">
+                {(isAr
+                  ? [
+                      'عقود بيع العقارات',
+                      'تأسيس الشركات',
+                      'الوكالات',
+                      'الفريضة والإرث',
+                      'عقود الزواج',
+                      'الرهن العقاري',
+                    ]
+                  : [
+                      'Ventes immobilières',
+                      'Constitution de sociétés',
+                      'Procurations',
+                      'Frédha et successions',
+                      'Contrats de mariage',
+                      'Hypothèques immobilières',
+                    ]
+                ).map((service) => (
+                  <li key={service} className="flex items-start gap-2">
+                    <span aria-hidden="true" className="text-emerald-600">•</span>
+                    <span>{service}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>

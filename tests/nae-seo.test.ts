@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import type { NAEActivity } from "../lib/nae/schema";
-import { getNAEActivityTitle, getNAEPageDescription, hasValidNAELabel, isNAEActivityIndexable } from "../lib/nae/seo";
+import { getNAEActivityTitle, getNAEPageDescription, getNAEPageTitle, hasValidNAELabel, isNAEActivityIndexable } from "../lib/nae/seo";
 
 const activity: NAEActivity = {
   code: "611001",
@@ -41,4 +41,19 @@ test("missing localized label never falls back to the other interface language",
 test("metadata descriptions are localized", () => {
   assert.match(getNAEPageDescription(activity, "fr"), /^Code NAE 611001/);
   assert.match(getNAEPageDescription(activity, "ar"), /بطاقة مرجعية/);
+});
+
+test("NAE metadata keeps compact French titles and descriptive Arabic cards", () => {
+  assert.equal(
+    getNAEPageTitle(activity, "fr"),
+    "Location de biens immobiliers 611001",
+  );
+  assert.equal(
+    getNAEPageTitle(activity, "ar"),
+    "تأجير أملاك عقارية 611001 | موثق وهران",
+  );
+  assert.equal(
+    getNAEPageDescription(activity, "ar"),
+    "بطاقة مرجعية للنشاط الاقتصادي «تأجير أملاك عقارية»، رمز NAE 611001. تتضمن التسمية والتصنيف ومحتوى النشاط والبيانات التنظيمية المتاحة في ملف المصدر.",
+  );
 });
