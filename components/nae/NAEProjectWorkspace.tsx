@@ -956,7 +956,7 @@ export default function NAEProjectWorkspace({
       <div data-nae-print-sheet className="hidden">
         <header className="border-b-2 border-gray-800 pb-4 text-center">
           <p className="text-sm font-bold tracking-wide text-gray-800">{t.printOffice}</p>
-          <h1 className="mt-1 text-2xl font-bold text-gray-950">{t.printDocTitle}</h1>
+          <h2 className="mt-1 text-2xl font-bold text-gray-950">{t.printDocTitle}</h2>
           <p className="mt-1 text-xs text-gray-700 max-w-2xl mx-auto">
             {t.printDocSubtitle}
           </p>

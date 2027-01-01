@@ -59,6 +59,8 @@ export default function BlogPostView({
         eyebrow: 'Blog Juridique et Immobilier — Office Notarial',
         home: 'Accueil',
         blog: 'Blog',
+        byline: "Par l'Office Public Notarial — Maître Lattab Mohamed",
+        published: 'Publié le :',
         updated: 'Dernière mise à jour :',
         readTime: post.readTime,
         disclaimerBorder: 'border-l-4 rounded-r-lg',
@@ -80,6 +82,8 @@ export default function BlogPostView({
         eyebrow: 'المدونة القانونية والعقارية — ديوان التوثيق',
         home: 'الرئيسية',
         blog: 'المدونة',
+        byline: 'بقلم الديوان العمومي للتوثيق — الأستاذ لعطب محمد',
+        published: 'تاريخ النشر:',
         updated: 'آخر تحديث:',
         readTime: `${post.readTime} قراءة`,
         disclaimerBorder: 'border-r-4 rounded-l-lg',
@@ -125,7 +129,7 @@ export default function BlogPostView({
     },
     'image': {
       '@type': 'ImageObject',
-      'url': `${SITE_URL}/og-image.jpg`,
+      'url': `${SITE_URL}${selfPath}/opengraph-image`,
       'width': 1200,
       'height': 630,
     },
@@ -178,25 +182,31 @@ export default function BlogPostView({
           { name: post.title },
         ]}
       >
-        <div className="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm text-emerald-200/90 pt-1 font-medium">
-          <div className="flex items-center gap-1.5">
-            <Calendar className="w-4 h-4 text-amber-400" />
-            <span>{post.date}</span>
+        <div className="flex flex-col items-center gap-2 text-xs sm:text-sm text-emerald-200/90 pt-1 font-medium">
+          <p className="text-emerald-100/95">{copy.byline}</p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <div className="flex items-center gap-1.5">
+              <Calendar className="w-4 h-4 text-amber-400" />
+              <span>{copy.published}</span>
+              <time dateTime={post.dateISO}>{post.date}</time>
+            </div>
+            <span className="text-white/40" aria-hidden="true">·</span>
+            <div className="flex items-center gap-1.5">
+              <Clock className="w-4 h-4 text-amber-400" />
+              <span>{copy.readTime}</span>
+            </div>
+            {post.dateModified && post.dateModified !== post.dateISO && (
+              <>
+                <span className="text-white/40" aria-hidden="true">·</span>
+                <div className="flex items-center gap-1.5 text-emerald-200/75">
+                  <span>{copy.updated}</span>
+                  <time dateTime={post.dateModified}>
+                    {new Date(post.dateModified).toLocaleDateString(isFr ? 'fr-DZ' : 'ar-DZ')}
+                  </time>
+                </div>
+              </>
+            )}
           </div>
-          <span className="text-white/40" aria-hidden="true">·</span>
-          <div className="flex items-center gap-1.5">
-            <Clock className="w-4 h-4 text-amber-400" />
-            <span>{copy.readTime}</span>
-          </div>
-          {post.dateModified && post.dateModified !== post.dateISO && (
-            <>
-              <span className="text-white/40" aria-hidden="true">·</span>
-              <div className="flex items-center gap-1.5 text-emerald-200/75">
-                <span>{copy.updated}</span>
-                <span>{new Date(post.dateModified).toLocaleDateString(isFr ? 'fr-DZ' : 'ar-DZ')}</span>
-              </div>
-            </>
-          )}
         </div>
       </UnifiedPageHeader>
 

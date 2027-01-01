@@ -104,7 +104,60 @@ function buildHomeSchemas(lang: Language): Record<string, unknown>[] {
     }))
   };
 
-  return [websiteSchema, notarySchema, faqSchema];
+  const personSchema: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": `${SITE_URL}/#lattab-mohamed`,
+        "url": isAr ? `${SITE_URL}/` : pageUrl,
+        "name": isAr ? "الأستاذ لعطب محمد" : "Maître Lattab Mohamed",
+        "jobTitle": isAr
+          ? "موثق معتمد لدى محكمة فلاوسن بوهران"
+          : "Notaire agréé près le tribunal de Fellaoucen à Oran",
+        "image": `${SITE_URL}/logo.webp`,
+        "worksFor": {
+          "@id": notaryId,
+        },
+        "knowsLanguage": ["ar-DZ", "fr-DZ"],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": isAr
+            ? "حي 557 مسكن، العمارة D24، الطابق الأول، رقم 768، العقيد لطفي"
+            : "Cité 557 Logements, Immeuble D24, 1er Étage, Appt 768, Akid Lotfi",
+          "addressLocality": isAr ? "وهران" : "Oran",
+          "addressRegion": isAr ? "وهران" : "Oran",
+          "postalCode": "31000",
+          "addressCountry": "DZ",
+        },
+      },
+      {
+        "@id": notaryId,
+        "founder": {
+          "@id": `${SITE_URL}/#lattab-mohamed`,
+        },
+        "knowsAbout": isAr
+          ? [
+              "عقود بيع العقارات",
+              "تأسيس الشركات SARL وEURL وSPA",
+              "الوكالات العامة والخاصة",
+              "الفريضة والإرث والتركات العقارية",
+              "عقود الزواج",
+              "الرهن العقاري والقروض البنكية",
+            ]
+          : [
+              "Actes de vente immobilière",
+              "Création de sociétés SARL, EURL et SPA",
+              "Procuration générale et spéciale",
+              "Succession et héritage immobilier",
+              "Contrat de mariage",
+              "Hypothèque et crédits bancaires",
+            ],
+      },
+    ],
+  };
+
+  return [websiteSchema, notarySchema, faqSchema, personSchema];
 }
 
 export async function HomeContent({ lang }: { lang: Language }) {

@@ -24,6 +24,14 @@ const nextConfig: NextConfig = {
         headers: securityHeaders,
       },
       {
+        // Public HTML page routes share the ISR/CDN cache. Middleware narrows
+        // this to private/no-store for query variants and non-GET/HEAD requests.
+        source: '/((?!api/|.*\\..*).*)',
+        headers: [
+          { key: 'Cache-Control', value: 'public, s-maxage=3600, stale-while-revalidate=86400' },
+        ],
+      },
+      {
         source: '/(.*)\\.(ico|png|jpg|jpeg|webp|avif|svg|woff2|woff)',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
