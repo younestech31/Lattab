@@ -210,7 +210,7 @@ export default function BlogPostView({
         </div>
       </UnifiedPageHeader>
 
-      <main className="flex-grow -mt-6 relative z-20 pb-20" dir={isAr ? 'rtl' : 'ltr'}>
+      <div className="flex-grow -mt-6 relative z-20 pb-20" dir={isAr ? 'rtl' : 'ltr'}>
         <div className="container mx-auto px-4 max-w-4xl">
           <article
             className="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden"
@@ -285,7 +285,7 @@ export default function BlogPostView({
             />
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }
