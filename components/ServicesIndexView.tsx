@@ -111,7 +111,7 @@ export default function ServicesIndexView({ lang }: { lang: 'ar' | 'fr' }) {
         ]}
       />
 
-      <main className="flex-grow py-12">
+      <div className="flex-grow py-12">
         <div className="container mx-auto px-4 max-w-6xl">
           <section aria-label={copy.listLabel} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
             {serviceList.map((service) => {
@@ -203,7 +203,7 @@ export default function ServicesIndexView({ lang }: { lang: 'ar' | 'fr' }) {
             </div>
           </section>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

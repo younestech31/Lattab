@@ -3,6 +3,7 @@ import { Suspense } from 'react';
 import { BookOpen } from 'lucide-react';
 import WebPageSchema from '@/components/WebPageSchema';
 import { BlogResults, BlogSearchBox } from '@/components/blog/BlogClientSearch';
+import BlogResultsFallback from '@/components/blog/BlogResultsFallback';
 import UnifiedPageHeader from '@/components/ui/UnifiedPageHeader';
 import { JsonLdScript } from '@/components/schema';
 import { SITE_URL } from '@/lib/config';
@@ -106,7 +107,7 @@ export default function BlogList() {
         </Suspense>
       </UnifiedPageHeader>
 
-      <Suspense fallback={null}>
+      <Suspense fallback={<BlogResultsFallback posts={blogPosts} lang="ar" />}>
         <BlogResults posts={blogPosts} lang="ar" />
       </Suspense>
     </div>

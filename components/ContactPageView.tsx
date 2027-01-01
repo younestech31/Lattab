@@ -1,5 +1,6 @@
+import Link from 'next/link';
 import { Language } from '@/lib/i18n/translations';
-import { SITE_URL, GOOGLE_MAPS_URL, OFFICE_INFO } from '@/lib/config';
+import { SITE_URL, GOOGLE_MAPS_URL, OFFICE_INFO, WORKING_HOURS } from '@/lib/config';
 import { officeEmail, officeTelDigits, buildNotaryContactPoints } from '@/lib/contact/channels';
 import { JsonLdScript } from '@/components/schema';
 import MapComponent from '@/components/MapComponent';
@@ -238,6 +239,37 @@ export default function ContactPageView({ lang }: ContactPageViewProps) {
             </a>
           </div>
         </div>
+
+        {/* File deposit process — only the published administrative facts */}
+        <section className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm space-y-4">
+          <h2 className="text-2xl font-bold text-gray-900 flex items-center gap-3">
+            <span className="w-2.5 h-7 bg-emerald-600 rounded-full" />
+            {isAr ? 'كيفية إيداع الملف' : 'Dépôt du dossier'}
+          </h2>
+          <div className="space-y-3 text-sm text-gray-700 leading-relaxed">
+            <p>
+              {isAr
+                ? `يمكن إيداع ملفات العقود التوثيقية لدى الديوان العمومي للتوثيق خلال أوقات العمل الرسمية: ${WORKING_HOURS.full.ar}.`
+                : `Les dossiers d’actes notariés peuvent être déposés auprès de l’office pendant ses horaires officiels : ${WORKING_HOURS.full.fr}.`}
+            </p>
+            <p>
+              {isAr
+                ? 'للتعرف على قائمة الوثائق المطلوبة حسب نوع العقد، يرجى الاطلاع على صفحة الخدمة المعنية.'
+                : 'Pour connaître la liste des pièces demandées selon le type d’acte, consultez la page du service concerné.'}
+            </p>
+            <p>
+              {isAr
+                ? 'للاستفسار المسبق عن الملف، يمكنكم الاتصال بالمكتب هاتفياً أو عبر البريد الإلكتروني الموضحين أعلاه. ولا يمكن تحديد أجل موحد أو ضمانه قبل دراسة الملف.'
+                : 'Pour vous informer au préalable, vous pouvez contacter l’office par téléphone ou par e-mail via les coordonnées ci-dessus. Aucun délai uniforme ne peut être annoncé ou garanti avant l’étude du dossier.'}
+            </p>
+            <Link
+              href={isAr ? '/services' : '/fr/services'}
+              className="inline-flex items-center text-emerald-700 hover:text-emerald-800 font-bold hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 rounded"
+            >
+              {isAr ? 'الاطلاع على صفحات الخدمات' : 'Consulter les pages des services'}
+            </Link>
+          </div>
+        </section>
 
         {/* Institutional notice */}
         <section className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm text-sm text-gray-700 leading-relaxed">

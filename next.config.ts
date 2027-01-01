@@ -44,6 +44,19 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Keep legacy root-locale URLs from becoming broken internal links.
+      // The switcher itself already maps "/" to "/fr"; these rules also
+      // cover links emitted by an older deployment.
+      {
+        source: '/fr/index',
+        destination: '/fr',
+        permanent: true,
+      },
+      {
+        source: '/index',
+        destination: '/',
+        permanent: true,
+      },
       {
         source: '/fr/blog/guide-acte-de-vente-immobilier',
         destination: '/fr/blog/acte-de-vente-immobilier-oran',

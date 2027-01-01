@@ -66,9 +66,9 @@ export default function FormulairesPageFR() {
           { name: 'Formulaires officiels' },
         ]}
       />
-      <main className="bg-gray-50 min-h-[60vh]">
+      <div className="bg-gray-50 min-h-[60vh]">
         <FormsIndex />
-      </main>
+      </div>
     </div>
   );
 }

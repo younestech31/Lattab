@@ -67,9 +67,9 @@ export default function FormulairesPage() {
           { name: 'الاستمارات الرسمية' },
         ]}
       />
-      <main className="bg-gray-50 min-h-[60vh]">
+      <div className="bg-gray-50 min-h-[60vh]">
         <FormsIndex />
-      </main>
+      </div>
     </div>
   );
 }

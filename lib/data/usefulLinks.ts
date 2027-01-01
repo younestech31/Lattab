@@ -123,7 +123,7 @@ export const USEFUL_LINKS: UsefulLink[] = [
   },
   {
     id: 'dgi',
-    url: 'https://mfdgi.gov.dz/',
+    url: 'https://www.mfdgi.gov.dz/',
     name: { ar: 'المديرية العامة للضرائب (DGI)', fr: 'Direction générale des impôts (DGI)' },
     desc: {
       ar: 'المصدر الرسمي للمعلومات الجبائية، والتصريحات والدفع عن بُعد، والخدمات الرقمية الموجهة للمكلفين بالضريبة.',

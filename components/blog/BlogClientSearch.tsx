@@ -39,7 +39,7 @@ export function BlogResults({ posts, lang }: BlogClientProps) {
   const filteredPosts = filterPosts(posts, q);
 
   return (
-    <main className="flex-grow py-12" dir={isFr ? 'ltr' : 'rtl'} lang={lang}>
+    <div className="flex-grow py-12" dir={isFr ? 'ltr' : 'rtl'} lang={lang}>
       <div className="container mx-auto px-4 max-w-6xl">
         <section aria-label={isFr ? "Liste d'articles" : 'قائمة المقالات'} aria-live="polite" aria-busy={false}>
           {q && (
@@ -76,6 +76,6 @@ export function BlogResults({ posts, lang }: BlogClientProps) {
           )}
         </section>
       </div>
-    </main>
+    </div>
   );
 }
