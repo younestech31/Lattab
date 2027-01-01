@@ -1,5 +1,5 @@
 ---
-title: "Responsabilité et obligations du mandataire en droit algérien"
+title: "Responsabilité du mandataire en Algérie"
 description: "Guide juridique sur les obligations du mandataire en Algérie, le devoir de reddition de comptes et les conseils au mandant pour sécuriser ses mandats."
 dateISO: "2026-05-18"
 dateModified: "2026-11-04"
@@ -31,3 +31,7 @@ La procuration notariée établit une relation juridique fondée sur la confianc
 
 ## Avertissement légal
 Cet article est fourni à titre strictement informatif. Il ne remplace pas une consultation notariale personnalisée ou l'examen des textes légaux et réglementaires en vigueur.
+
+## Références et sources officielles
+- [Code civil algérien](https://www.joradp.dz) (articles 571 à 589).
+- [Ministère de la Justice](https://www.mjustice.dz).

@@ -1,5 +1,5 @@
 ---
-title: "Le contrat de mariage notarié en Algérie : Régime matrimonial"
+title: "Contrat de mariage notarié en Algérie"
 description: "Guide juridique sur le contrat de mariage notarié en Algérie, la séparation de biens et la convention d'aménagement des biens communs."
 dateISO: "2026-05-18"
 dateModified: "2026-11-04"
@@ -26,3 +26,8 @@ Le Code de la famille algérien régit le régime matrimonial. Le principe léga
 
 ## Avertissement légal
 Cet article est fourni à titre strictement informatif. Il ne remplace pas une consultation notariale personnalisée ou l'examen des textes légaux et réglementaires en vigueur.
+
+## Références et sources officielles
+- [Code de la famille algérien](https://www.joradp.dz) (article 37).
+- [Code civil algérien](https://www.joradp.dz).
+- [Ministère de la Justice](https://www.mjustice.dz).

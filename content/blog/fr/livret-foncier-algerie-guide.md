@@ -1,5 +1,5 @@
 ---
-title: "Le livret foncier en Algérie : Procédures et importance juridique"
+title: "Le livret foncier : procédure et utilité"
 description: "Guide juridique sur le livret foncier (Livret Foncier) en Algérie, les étapes de sa délivrance par la conservation foncière et sa valeur probante."
 dateISO: "2026-05-18"
 dateModified: "2026-11-03"
@@ -28,7 +28,7 @@ Les formalités dépendent de la situation juridique et cadastrale du bien. Il c
 - Consultez la liste des [documents de vente immobilière](/fr/blog/documents-vente-immobilier-algerie).
 - Découvrez nos services de [vente et publicité foncière](/fr/services/vente-immobiliere).
 
-## Conclusion et note importante
+## Avertissement légal
 Ce guide est purement informatif. **Note :** le décret exécutif n° 26-15 de 2026 a donné une base juridique expresse au livret foncier sous forme électronique. Le niveau de déploiement et les modalités concrètes de dépôt ou de délivrance peuvent toutefois varier selon la conservation compétente. Il faut également distinguer les immeubles soumis au système de publicité foncière réel de ceux dont la situation cadastrale ou foncière relève d'un autre régime.
 
 ## Références et sources officielles

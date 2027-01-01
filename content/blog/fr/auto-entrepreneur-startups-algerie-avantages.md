@@ -1,5 +1,5 @@
 ---
-title: "Cadre juridique de l'auto-entrepreneur et des startups en Algérie"
+title: "Auto-entrepreneur et startups en Algérie"
 description: "Guide d'information sur le statut de l'auto-entrepreneur et les avantages accordés aux startups en Algérie, du régime fiscal au rôle du notaire."
 dateISO: "2026-05-20"
 dateModified: "2026-11-04"
@@ -24,7 +24,7 @@ L'Algérie a mis en place un cadre législatif rénové destiné à encourager l
 ## Incitations en faveur des Startups
 - **Distinction juridique :** les avantages du label Startup ne sont pas accordés à toute société nouvellement créée; l'obtention du label et le respect de ses conditions sont nécessaires.
 - **Exonération d'IFU en 2026 :** selon l'article 100 de la loi de finances pour 2026, les personnes physiques et morales titulaires du label Startup bénéficient d'une exonération d'IFU pendant **quatre ans à compter de l'obtention du label**, avec **deux années supplémentaires en cas de renouvellement**, sous réserve des conditions réglementaires.
-- **Autres avantages :** des exonérations relatives à l'IBS, à la TVA et à la TAP peuvent exister selon la nature de l'opération et le texte applicable. Il faut se reporter à la loi de finances 2026 et aux précisions de la DGI; ne pas laisser entendre que toutes les taxes sont automatiquement exonérées.
+- **Autres avantages :** des exonérations relatives à l'IBS, à la TVA et à la TAP peuvent exister selon la nature de l'opération et le texte applicable. Ces exonérations ne sont pas générales : reportez-vous à la loi de finances 2026 et aux précisions de la DGI pour chaque impôt et chaque opération.
 - **TAP :** la DGI décrit des dispositions concernant les encaissements réalisés à partir de 2024 au titre de factures ou situations établies en 2023 ou avant. Il s'agit d'un champ transitoire précis, non d'une exonération générale et inconditionnelle.
 - **Financement :** des mécanismes dédiés peuvent être accessibles selon les conditions de chaque dispositif.
 - **Structuration notariale :** les statuts et contrats doivent protéger les droits des fondateurs et la propriété intellectuelle; consultez notre [guide de création d'une SARL](/fr/blog/comment-creer-sarl-en-algerie-2026).
@@ -35,3 +35,8 @@ L'Algérie a mis en place un cadre législatif rénové destiné à encourager l
 
 ## Avertissement légal
 Cet article est fourni à titre strictement informatif. Il ne remplace pas une consultation notariale personnalisée ou l'examen des textes légaux et réglementaires en vigueur.
+
+## Références et sources officielles
+- [Agence nationale de l'auto-entrepreneur](https://www.anae.dz).
+- [Direction générale des impôts](https://www.mfdgi.gov.dz).
+- [Ministère de l'Économie de la Connaissance, des Startups et des Micro-entreprises](https://www.startup.dz).

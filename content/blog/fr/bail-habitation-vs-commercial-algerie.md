@@ -1,5 +1,5 @@
 ---
-title: "Bail d'habitation et commercial en Algérie : Différences et rôle du notariat"
+title: "Bail d'habitation ou commercial : différences"
 description: "Comparaison informative entre le bail d'habitation et le bail commercial en termes de nature, durée, protection, et importance de l'acte notarié."
 dateISO: "2026-11-01"
 dateModified: "2026-11-03"
@@ -25,13 +25,14 @@ En plus de cette exigence de forme, le bail commercial est soumis aux règles pa
 - Déterminer la nature de l'usage (habitation ou commercial).
 - Fixer la durée et le montant du loyer.
 - Rédiger le contrat précisant les obligations de maintenance et de réparation.
-- [Préparer les documents nécessaires](/fr/formulaires) pour la formalisation.
-
 ## Rôle du notaire
 L'acte notarié apporte une sécurité juridique majeure en conférant date certaine à l'acte, en formalisant la volonté des parties, en sécurisant les engagements financiers et en réduisant les risques de litiges.
-Pour plus d'informations, consultez notre article sur le [bail commercial à Oran](/fr/blog/contrat-location-commercial-oran).
 
-## Conclusion et note importante
+## Liens utiles
+- [Préparer les documents nécessaires](/fr/formulaires) pour la formalisation.
+- Pour plus d'informations, consultez notre article sur le [bail commercial à Oran](/fr/blog/contrat-location-commercial-oran).
+
+## Avertissement légal
 Le choix du type de bail et la rédaction appropriée garantissent les intérêts des parties. **Note :** Les pièces requises peuvent varier selon que le bailleur est un particulier ou une personne morale. Il est toujours recommandé de consulter un notaire pour authentifier vos contrats et assurer la sécurité juridique.
 
 ## Références et sources officielles

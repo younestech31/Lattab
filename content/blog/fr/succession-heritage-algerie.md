@@ -1,5 +1,5 @@
 ---
-title: "Droit des successions en Algérie : Principes et règlement notarié"
+title: "Successions en Algérie : principes et rôle"
 description: "Présentation des règles de l'héritage en droit algérien selon le Code de la famille, le règlement des dettes et le rôle du notaire dans la dévolution."
 dateISO: "2026-05-18"
 dateModified: "2026-11-04"
@@ -27,3 +27,8 @@ Le règlement des successions en Algérie est régi par le Code de la famille. L
 
 ## Avertissement légal
 Cet article est fourni à titre strictement informatif. Il ne remplace pas une consultation notariale personnalisée ou l'examen des textes légaux et réglementaires en vigueur.
+
+## Références et sources officielles
+- [Code de la famille algérien](https://www.joradp.dz) (articles 126 à 183).
+- [Code civil algérien](https://www.joradp.dz).
+- [Ministère de la Justice](https://www.mjustice.dz).

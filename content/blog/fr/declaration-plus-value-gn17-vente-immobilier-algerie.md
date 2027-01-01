@@ -1,5 +1,5 @@
 ---
-title: "Déclaration de la plus-value immobilière en Algérie : Formulaire G17 et rôle du notaire"
+title: "Plus-value immobilière : formulaire G17"
 description: "Guide informatif sur l'obligation du vendeur de déclarer la plus-value immobilière via le formulaire G17, les délais, et le rôle du notaire."
 dateISO: "2026-11-01"
 dateModified: "2026-11-04"
@@ -36,13 +36,16 @@ La déclaration est obligatoire même en l'absence de plus-value taxable.
 
 ## Démarches principales
 - Préparer le dossier selon la nature du bien.
-- Utiliser le [guide des formulaires officiels](/fr/formulaires/gn17) pour préparer une ébauche de déclaration G17 avant le dépôt.
 - Se présenter à la recette des impôts pour finaliser la déclaration et le paiement.
 
 ## Rôle du notaire
 Le notaire rédige l'acte de vente, informe les parties de leurs obligations fiscales et les oriente vers l'administration fiscale compétente. Il ne se substitue toutefois pas aux services fiscaux pour le calcul définitif ou la perception de l'impôt.
 
-## Conclusion et note importante
+## Liens utiles
+- Utiliser le [guide des formulaires officiels](/fr/formulaires/gn17) pour préparer une ébauche de déclaration G17 avant le dépôt.
+- Pour les formalités de vente, consultez notre [guide de l'acte de vente immobilière](/fr/blog/acte-de-vente-immobilier-oran).
+
+## Avertissement légal
 Ces informations sont purement indicatives. **Note :** Le régime fiscal peut varier selon l'origine du bien (acquisition, héritage, donation). Pour une étude précise liée à votre situation immobilière, consultez votre notaire ou adressez-vous directement à l'administration fiscale compétente.
 
 ## Références et sources officielles

@@ -1,5 +1,5 @@
 ---
-title: "Procuration générale et spéciale en Algérie : Différences et portée"
+title: "Procuration générale ou spéciale ?"
 description: "Guide sur la procuration notariée en Algérie, la distinction entre mandat général et mandat spécial, et la protection du mandant."
 dateISO: "2026-05-18"
 dateModified: "2026-11-03"
@@ -28,7 +28,7 @@ La procuration notariée est le contrat par lequel une personne (le mandant) don
 - Pour les résidents à l'étranger, consultez [Procuration consulaire pour les Algériens de l'étranger](/fr/blog/notaire-algeriens-etranger-procuration-legalisation).
 - Découvrez nos services de [procurations notariées](/fr/services/procuration).
 
-## Conclusion et note importante
+## Avertissement légal
 Ce guide est purement informatif. **Note :** Le mandat prend fin automatiquement au décès de l'une des parties ou en cas de perte de capacité. Les banques ou administrations peuvent refuser des mandats trop anciens ou imprécis ; préférez toujours des mandats actualisés et spécifiques.
 
 ## Références et sources officielles

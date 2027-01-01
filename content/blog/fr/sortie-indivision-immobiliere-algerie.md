@@ -1,5 +1,5 @@
 ---
-title: "La sortie de l'indivision immobilière en Algérie : Partage amiable"
+title: "Sortir de l'indivision : le partage"
 description: "Guide juridique sur la fin de l'indivision immobilière en Algérie, l'acte de partage amiable notarié, la soulte et le partage judiciaire."
 dateISO: "2026-11-01"
 dateModified: "2026-11-03"
@@ -23,7 +23,7 @@ L'article 722 du Code civil algérien dispose que nul ne peut être contraint à
 - Consultez notre article sur [L'acte de Fredha et la dévolution successorale](/fr/blog/fredha-succession-algerie-etapes).
 - Découvrez nos services de [partage successoral et règlement d'indivision](/fr/services/succession).
 
-## Conclusion et note importante
+## Avertissement légal
 Ce guide est purement informatif. **Note :** Les documents nécessaires pour la sortie d'indivision varient selon l'origine de la propriété (succession, achat indivis). Il est impératif de faire établir un acte de partage authentique pour assurer la sécurité juridique et l'opposabilité de la sortie d'indivision.
 
 ## Références et sources officielles

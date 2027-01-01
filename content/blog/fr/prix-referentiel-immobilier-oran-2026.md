@@ -1,5 +1,5 @@
 ---
-title: "Référentiel immobilier 2025–2026 à Oran : comprendre les fourchettes fiscales"
+title: "Référentiel immobilier 2026 à Oran"
 description: "Guide informatif sur le référentiel immobilier 2025–2026 de la DGI et les fourchettes de valeurs selon la zone et le type de bien, avec leurs limites fiscales."
 dateISO: "2026-05-18"
 dateModified: "2026-11-04"
@@ -33,7 +33,7 @@ Le notaire accomplit les formalités liées à l’acte conformément aux règle
 - Utilisez notre [calculateur de prix référentiel](/fr/calculateur-prix-referentiel).
 - Consultez la liste des [documents de vente immobilière](/fr/blog/documents-vente-immobilier-algerie).
 
-## Conclusion et note importante
+## Avertissement légal
 Ce guide est purement informatif sur les méthodes d'évaluation fiscale. **Note :** L’administration fiscale peut, lorsque les conditions légales et procédurales sont réunies, examiner la valeur déclarée et engager une procédure de rectification ou de réévaluation conformément aux textes applicables. Cette procédure fiscale doit être distinguée du droit de préemption, qui relève de règles distinctes.
 
 ## Références et sources officielles

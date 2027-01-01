@@ -1,6 +1,6 @@
 ---
-title: "Droit de préemption dans la vente immobilière en Algérie : Exercice et rôle du notaire"
-description: "Guide informatif sur le droit de préemption lors d'une vente immobilière, les bénéficiaires potentiels, et les procédures devant notaire sans négliger les droits de l’acquéreur."
+title: "Droit de préemption : exercice et délais"
+description: "Guide informatif sur le droit de préemption lors d'une vente immobilière, les bénéficiaires, les délais et les procédures devant notaire."
 dateISO: "2026-11-01"
 dateModified: "2026-11-04"
 lastLegalReview: "2026-11-04"
@@ -42,7 +42,10 @@ La préemption n'est pas admise dans certains cas : vente aux enchères publique
 ## Rôle du notaire
 Le notaire joue un rôle central dans la vérification de la qualité des parties, l'information des bénéficiaires et la rédaction des actes pour sécuriser la transaction et prévenir tout litige ultérieur.
 
-## Conclusion et note importante
+## Liens utiles
+- Consultez notre [guide de l'acte de vente immobilière](/fr/blog/acte-de-vente-immobilier-oran) et la [liste des documents requis](/fr/blog/documents-vente-immobilier-algerie).
+
+## Avertissement légal
 Ce guide est purement informatif. **Note :** Les conditions d'exercice varient selon la nature juridique du titre de propriété. Chaque transaction est unique et doit être examinée devant le notaire compétent en fonction du statut juridique spécifique du bien.
 
 ## Références et sources officielles

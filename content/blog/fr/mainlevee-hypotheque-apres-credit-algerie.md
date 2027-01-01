@@ -1,5 +1,5 @@
 ---
-title: "Mainlevée d'hypothèque après remboursement du crédit en Algérie"
+title: "Mainlevée d'hypothèque après le crédit"
 description: "Guide sur l'extinction de l'hypothèque bancaire, la délivrance de l'attestation de mainlevée et la radiation de l'inscription à la conservation foncière."
 dateISO: "2026-11-01"
 dateModified: "2026-11-03"

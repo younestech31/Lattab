@@ -1,5 +1,5 @@
 ---
-title: "Acte sous seing privé vs acte authentique en Algérie : Différences"
+title: "Acte sous seing privé ou acte authentique ?"
 description: "Comparaison juridique entre l'acte sous seing privé et l'acte authentique notarié en droit algérien, force probante et force exécutoire."
 dateISO: "2026-05-18"
 dateModified: "2026-11-03"
@@ -29,3 +29,8 @@ Le Code civil et le Code de commerce algériens distinguent nettement l'**acte s
 
 ## Avertissement légal
 Cet article est fourni à titre strictement informatif. Il ne remplace pas une consultation notariale personnalisée ou l'examen des textes légaux et réglementaires en vigueur.
+
+## Références et sources officielles
+- [Code civil algérien](https://www.joradp.dz) (articles 324 et suivants).
+- [Code de commerce algérien — Ministère du Commerce](https://www.commerce.gov.dz/reglementation/recueil/code-commerce) (article 545).
+- [Ministère de la Justice](https://www.mjustice.dz).

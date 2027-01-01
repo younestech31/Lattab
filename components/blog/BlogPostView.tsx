@@ -62,6 +62,7 @@ export default function BlogPostView({
         byline: "Par l'Office Public Notarial — Maître Lattab Mohamed",
         published: 'Publié le :',
         updated: 'Dernière mise à jour :',
+        legalReview: 'Dernière revue juridique :',
         readTime: post.readTime,
         disclaimerBorder: 'border-l-4 rounded-r-lg',
         disclaimerTitle: 'Avis de non-responsabilité (Disclaimer):',
@@ -85,6 +86,7 @@ export default function BlogPostView({
         byline: 'بقلم الديوان العمومي للتوثيق — الأستاذ لعطب محمد',
         published: 'تاريخ النشر:',
         updated: 'آخر تحديث:',
+        legalReview: 'آخر مراجعة قانونية:',
         readTime: `${post.readTime} قراءة`,
         disclaimerBorder: 'border-r-4 rounded-l-lg',
         disclaimerTitle: 'تنصل وإخلاء مسؤولية (Disclaimer):',
@@ -202,6 +204,17 @@ export default function BlogPostView({
                   <span>{copy.updated}</span>
                   <time dateTime={post.dateModified}>
                     {new Date(post.dateModified).toLocaleDateString(isFr ? 'fr-DZ' : 'ar-DZ')}
+                  </time>
+                </div>
+              </>
+            )}
+            {post.lastLegalReview && (
+              <>
+                <span className="text-white/40" aria-hidden="true">·</span>
+                <div className="flex items-center gap-1.5 text-emerald-200/75">
+                  <span>{copy.legalReview}</span>
+                  <time dateTime={post.lastLegalReview}>
+                    {new Date(post.lastLegalReview).toLocaleDateString(isFr ? 'fr-DZ' : 'ar-DZ')}
                   </time>
                 </div>
               </>

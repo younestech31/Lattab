@@ -1,5 +1,5 @@
 ---
-title: "Procédures d'immatriculation et de publicité foncière en Algérie"
+title: "Publicité foncière : les procédures"
 description: "Présentation des évolutions réglementaires de l'enregistrement et de la publicité foncière en Algérie, du numéro d'identification foncier au rôle du notaire."
 dateISO: "2026-05-18"
 dateModified: "2026-11-03"
@@ -30,8 +30,8 @@ Le notaire rédige l'acte, vérifie les titres et la capacité des parties, puis
 - Consultez la liste des [documents de vente immobilière](/fr/blog/documents-vente-immobilier-algerie).
 - Découvrez nos prestations de [vente et publicité foncière](/fr/services/vente-immobiliere).
 
-## Conclusion et note importante
-Ce guide est purement informatif. **Note :** le livret foncier électronique dispose désormais d'une base légale expresse, issue de l'article 45 bis du décret n° 76-63, introduit par le décret exécutif n° 26-15. En revanche, le niveau de déploiement technique, les modalités de dépôt et de délivrance doivent être confirmés auprès de la conservation foncière compétente. Il serait inexact de nier le texte, comme il serait excessif d'affirmer que la dématérialisation est intégralement généralisée.
+## Avertissement légal
+Ce guide est purement informatif. **Note :** le livret foncier électronique dispose désormais d'une base légale expresse, issue de l'article 45 bis du décret n° 76-63, introduit par le décret exécutif n° 26-15. En revanche, le niveau de déploiement technique, les modalités de dépôt et de délivrance doivent être confirmés auprès de la conservation foncière compétente. La dématérialisation dispose donc d'un fondement légal, mais son déploiement technique et ses modalités pratiques ne sont pas uniformes d'une conservation foncière à l'autre.
 
 ## Références et sources officielles
 - [Décret exécutif n° 26-15 — Journal officiel n° 6 de 2026 (texte français)](https://www.joradp.dz/FTP/jo-francais/2026/F2026006.pdf).
