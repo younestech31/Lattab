@@ -6,6 +6,7 @@ import { BrowsePayloadSchema } from "@/lib/nae/api-schema";
 import { getComplementaryActivities } from "@/lib/nae/suggestions";
 import { normalizeNAESearchText } from "@/lib/nae/search";
 import { resolveActivityBilingual } from "@/lib/nae/gap-resolver";
+import { checkApiRateLimit, naeRateLimiter } from "@/lib/utils/apiRateLimit";
 
 export const dynamic = "force-dynamic";
 
@@ -46,6 +47,9 @@ function getNormalizedFieldsCache(): Map<string, string[]> {
 }
 
 export async function POST(request: NextRequest) {
+  const rateLimited = checkApiRateLimit(request, naeRateLimiter);
+  if (rateLimited) return rateLimited;
+
   const body = await readJsonBody(request);
   if (!body.ok) {
     return NextResponse.json({ error: body.error }, { status: body.status });

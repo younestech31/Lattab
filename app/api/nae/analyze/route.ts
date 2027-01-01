@@ -6,10 +6,14 @@ import { NAE_SECTORS } from "@/lib/nae/sectors";
 import { getNAEStatusInfo } from "@/lib/nae/status";
 import { AnalyzePayloadSchema } from "@/lib/nae/api-schema";
 import { resolveActivityBilingual } from "@/lib/nae/gap-resolver";
+import { checkApiRateLimit, naeAnalyzeRateLimiter } from "@/lib/utils/apiRateLimit";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request: NextRequest) {
+  const rateLimited = checkApiRateLimit(request, naeAnalyzeRateLimiter);
+  if (rateLimited) return rateLimited;
+
   const body = await readJsonBody(request);
   if (!body.ok) {
     return NextResponse.json({ error: body.error }, { status: body.status });

@@ -998,14 +998,23 @@ async function main() {
   console.log('============================================================');
   if (allPassed) {
     console.log('All 8 official Algerian tax form PDF variants PASSED successfully!');
-    process.exit(0);
+    // Use exitCode (not process.exit) so this file can never kill a
+    // `node --test` runner child if it is accidentally globbed in.
+    process.exitCode = 0;
   } else {
     console.error('Some form variants failed validation.');
-    process.exit(1);
+    process.exitCode = 1;
   }
 }
 
-main().catch((err) => {
-  console.error('Test suite runner crashed:', err);
-  process.exit(1);
-});
+// Only auto-run when executed directly (`bun run test:pdf` / `tsx <file>`),
+// never when imported. The default `bun run test` glob excludes this file
+// (see package.json) because it is a standalone QA runner, not a
+// `node:test` suite.
+const isDirectRun = process.argv[1]?.endsWith('pdf_coordinates.test.ts') ?? false;
+if (isDirectRun) {
+  main().catch((err) => {
+    console.error('Test suite runner crashed:', err);
+    process.exitCode = 1;
+  });
+}

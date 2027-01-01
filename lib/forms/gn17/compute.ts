@@ -7,7 +7,12 @@ export interface GN17ComputeInput {
   acquisitionPriceUnknown?: boolean; // 40% of sale price when the original value cannot be determined
   acquisitionDate?: string; // تاريخ التملك (YYYY-MM-DD)
   saleDate?: string; // تاريخ التنازل (YYYY-MM-DD)
-  detentionYears?: number; // عدد سنوات الحيازة (يدوياً أو محسوبة)
+  /**
+   * عدد سنوات الحيازة (يدوياً أو محسوبة). `null`/`undefined` = not entered
+   * (derive from dates); an explicit `0` means "held less than a year" and
+   * must NOT be overridden by the date-derived value.
+   */
+  detentionYears?: number | null;
   isSolePrimaryResidence?: boolean; // تخفيض 50% لسكن جماعي يشكل الملكية الوحيدة / سكن رئيسي
 }
 
@@ -80,10 +85,15 @@ export function computeGN17(input: GN17ComputeInput): GN17ComputeResult {
   const rawPlusValue = netSalePrice - totalAcquisitionCost;
   const grossPlusValue = Math.max(0, rawPlusValue);
 
-  // Years of possession
-  let yearsHeld = input.detentionYears !== undefined ? Math.max(0, input.detentionYears) : 0;
-  if (!yearsHeld && input.acquisitionDate) {
+  // Years of possession: an explicit value (including 0) wins; only a
+  // missing value (`null`/`undefined`) falls back to the dates.
+  let yearsHeld: number;
+  if (input.detentionYears !== undefined && input.detentionYears !== null) {
+    yearsHeld = Math.max(0, input.detentionYears);
+  } else if (input.acquisitionDate) {
     yearsHeld = calculateDetentionYears(input.acquisitionDate, input.saleDate);
+  } else {
+    yearsHeld = 0;
   }
 
   // Taux d'abattement pour durée de détention:

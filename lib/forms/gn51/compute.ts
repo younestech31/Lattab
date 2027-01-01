@@ -1,5 +1,13 @@
 import { GN51FormData } from './schema';
 
+/**
+ * Annual gross-rent threshold (DZD) separating the "under" regime from the
+ * "exceeding" (excédentaire) regime on form G N° 51. Named constant so a
+ * future Finance Law change updates one place — verify against the current
+ * CIDTA text before each tax year.
+ */
+export const GN51_ANNUAL_THRESHOLD_DZD = 1_800_000;
+
 export interface GN51ComputeResult {
   isOverThreshold: boolean;
   loyerHabitation: number;
@@ -39,8 +47,8 @@ export function computeGN51(data: GN51FormData): GN51ComputeResult {
   const totalTaxUnder = taxHabitation + taxCommercial + taxNonBati + taxAgricole;
   const annualGrossLoyer = isOver ? loyerExcedentaire : totalGrossUnder;
   const thresholdMismatch = isOver
-    ? loyerExcedentaire <= 1_800_000
-    : totalGrossUnder > 1_800_000;
+    ? loyerExcedentaire <= GN51_ANNUAL_THRESHOLD_DZD
+    : totalGrossUnder > GN51_ANNUAL_THRESHOLD_DZD;
 
   const totalGrossLoyer = annualGrossLoyer;
   const totalTaxDue = isOver ? taxExcedentaire : totalTaxUnder;

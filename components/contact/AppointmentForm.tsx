@@ -12,6 +12,7 @@ import { validateAppointment, AppointmentState } from '@/app/actions/appointment
 import { useLang } from '@/lib/i18n';
 import { translations } from '@/lib/i18n/translations';
 import { buildInquiryWaUrl } from '@/lib/contact/channels';
+import { formatPhoneNumberInput } from '@/lib/contact/phone';
 
 export default function AppointmentForm({ services }: { services: readonly string[] }) {
   const { lang } = useLang();
@@ -53,9 +54,7 @@ export default function AppointmentForm({ services }: { services: readonly strin
     }
   }, [state.success, isInquirySubmitted, inquiryData, lang]);
 
-  const formatPhoneNumber = (value: string) => {
-    return value.replace(/[^\d\s\+\-\(\)]/g, '');
-  };
+  const formatPhoneNumber = formatPhoneNumberInput;
 
   const getRequiredDocsForService = (serviceName: string) => {
     const hints = translations[lang].contact.form.required_docs_hints as unknown as Record<string, string[]>;
@@ -164,7 +163,7 @@ export default function AppointmentForm({ services }: { services: readonly strin
             name="phone"
             type="tel"
             required
-            pattern="^\+?[0-9\s\-\(\)]{8,}$"
+            pattern="^\+?[0-9\u0660-\u0669\u06F0-\u06F9\s\-\(\)]{8,}$"
             title={t_form.phone_error}
             value={inquiryData.phone}
             onChange={(e) => setInquiryData({ ...inquiryData, phone: formatPhoneNumber(e.target.value) })}

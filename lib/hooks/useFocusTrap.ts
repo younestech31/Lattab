@@ -11,19 +11,26 @@ export function useFocusTrap(isOpen: boolean, containerRef: RefObject<HTMLElemen
 
     const nav = containerRef.current;
     const focusableSelectors = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
-    const focusableElements = Array.from(nav.querySelectorAll<HTMLElement>(focusableSelectors));
-    const firstEl = focusableElements[0];
-    const lastEl = focusableElements[focusableElements.length - 1];
 
-    // Focus first element when menu opens
-    firstEl?.focus();
+    // Re-query on every Tab press: the menu content can change while open
+    // (language switch, dynamic links), so a list captured once on open
+    // would trap focus on detached nodes.
+    const getFocusable = () =>
+      Array.from(nav.querySelectorAll<HTMLElement>(focusableSelectors)).filter(
+        (el) => el.offsetParent !== null || el === document.activeElement,
+      );
+
+    getFocusable()[0]?.focus();
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key !== 'Tab') return;
+      const focusableElements = getFocusable();
       if (focusableElements.length === 0) {
         e.preventDefault();
         return;
       }
+      const firstEl = focusableElements[0];
+      const lastEl = focusableElements[focusableElements.length - 1];
 
       if (e.shiftKey) {
         if (document.activeElement === firstEl) {

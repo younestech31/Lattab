@@ -44,7 +44,9 @@ export const gn17FormSchema = z.object({
   valeurOrigine: z.coerce.number().min(0).default(0),
   fraisAcquisition: z.coerce.number().min(0).default(0),
   acquisitionPriceUnknown: z.boolean().default(false), // 40% of sale price per Art. 78 CIDTA / LF 2026
-  anneeDetention: z.coerce.number().min(0).max(100).default(0),
+  // `null` = not entered (derive from dates in computeGN17); an explicit
+  // 0 means "held less than a year" and must not be overridden.
+  anneeDetention: z.number().int().min(0).max(100).nullable().default(null),
 
   // IV. Liquidation de l'impôt (الضريبة)
   isSolePrimaryResidence: z.boolean().default(false), // تخفيض 50%
@@ -89,7 +91,7 @@ export const initialGN17Values: GN17FormData = {
   valeurOrigine: 0,
   fraisAcquisition: 0,
   acquisitionPriceUnknown: false,
-  anneeDetention: 0,
+  anneeDetention: null,
   isSolePrimaryResidence: false,
   faitA: '',
   dateDeclaration: '',

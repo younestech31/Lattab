@@ -174,8 +174,8 @@ export default function GN17Step3Financials({ data, updateData, calc, isAr }: Pr
               type="number"
               min="0"
               max="99"
-              value={data.anneeDetention}
-              onChange={(e) => updateData({ anneeDetention: Number(e.target.value) || 0 })}
+              value={data.anneeDetention ?? ''}
+              onChange={(e) => updateData({ anneeDetention: e.target.value === '' ? null : Number(e.target.value) })}
               className="w-full px-3.5 py-2.5 text-sm font-semibold border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500"
             />
             <p className="text-[11px] text-gray-500 mt-1">
