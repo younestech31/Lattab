@@ -101,7 +101,7 @@ export function NAEExplorerPage({
         description={copy.description}
         breadcrumbs={[{ name: copy.home, href: ar ? "/" : "/fr" }, { name: copy.current }]}
       />
-      <main className="flex-grow py-8 md:py-10">
+      <div className="flex-grow py-8 md:py-10">
         <div className="container mx-auto max-w-6xl px-4">
           {/* Amber Informational Notice citing CNRC/Sidjilcom and revision date */}
           <div className="mb-6 rounded-2xl border border-amber-200 bg-amber-50/80 p-4 sm:p-5 text-amber-950 shadow-2xs">
@@ -141,7 +141,7 @@ export function NAEExplorerPage({
             </a>
           </footer>
         </div>
-      </main>
+      </div>
     </div>
   );
 }
@@ -297,7 +297,7 @@ export function NAEActivityDetailPage({ lang, activity }: { lang: NAEPageLanguag
         description={activity.code}
         breadcrumbs={[{ name: t.home, href: ar ? "/" : "/fr" }, { name: t.explorer, href: action }, { name: activity.code }]}
       />
-      <main className="flex-grow py-8 md:py-10">
+      <div className="flex-grow py-8 md:py-10">
         <div className="container mx-auto max-w-5xl space-y-5 px-4">
           <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-xs sm:p-7">
             <div className="flex flex-wrap items-start justify-between gap-4">
@@ -518,7 +518,7 @@ export function NAEActivityDetailPage({ lang, activity }: { lang: NAEPageLanguag
             </a>
           </footer>
         </div>
-      </main>
+      </div>
     </div>
   );
 }
