@@ -30,33 +30,59 @@ if (urls.length === 0) {
 }
 
 async function check(url) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
-  try {
-    let res = await fetch(url, {
-      method: 'HEAD',
-      redirect: 'follow',
-      signal: controller.signal,
-      headers: { 'user-agent': 'LattabLinkChecker/1.0 (+https://lattab.vercel.app)' },
-    });
-    // Some government servers reject HEAD; retry with a ranged GET.
-    if (res.status === 405 || res.status === 403) {
-      res = await fetch(url, {
-        method: 'GET',
+  const request = async (method, extraHeaders = {}) => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+    try {
+      return await fetch(url, {
+        method,
         redirect: 'follow',
         signal: controller.signal,
         headers: {
           'user-agent': 'LattabLinkChecker/1.0 (+https://lattab.vercel.app)',
-          range: 'bytes=0-1023',
+          ...extraHeaders,
         },
       });
+    } finally {
+      clearTimeout(timer);
     }
-    return { url, ok: res.status < 400, status: res.status };
-  } catch (err) {
-    return { url, ok: false, status: 0, error: err?.name === 'AbortError' ? 'timeout' : String(err?.message ?? err) };
-  } finally {
-    clearTimeout(timer);
+  };
+
+  const describeError = (err) => {
+    const cause = err?.cause;
+    if (cause?.code) return `${err?.message ?? 'fetch failed'} [${cause.code}]`;
+    if (cause?.message) return `${err?.message ?? 'fetch failed'} [${cause.message}]`;
+    return String(err?.message ?? err);
+  };
+
+  let res;
+  try {
+    res = await request('HEAD');
+  } catch (headError) {
+    // Some government hosts or edge proxies reset HEAD requests. Retry with a
+    // ranged GET before treating a transport error as an unavailable link.
+    try {
+      res = await request('GET', { range: 'bytes=0-1023' });
+    } catch (getError) {
+      return {
+        url,
+        ok: false,
+        status: 0,
+        error: `HEAD: ${describeError(headError)}; GET: ${describeError(getError)}`,
+      };
+    }
   }
+
+  // Some government servers reject HEAD; retry with a ranged GET.
+  if (res.status === 405 || res.status === 403) {
+    try {
+      res = await request('GET', { range: 'bytes=0-1023' });
+    } catch (err) {
+      return { url, ok: false, status: 0, error: describeError(err) };
+    }
+  }
+
+  return { url, ok: res.status < 400, status: res.status };
 }
 
 const results = await Promise.all(urls.map(check));
