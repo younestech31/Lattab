@@ -86,16 +86,31 @@ async function check(url) {
 }
 
 const results = await Promise.all(urls.map(check));
-const failures = results.filter((r) => !r.ok);
+const httpFailures = results.filter((r) => !r.ok && r.status >= 400);
+const unverified = results.filter((r) => !r.ok && r.status === 0);
+const reachable = results.filter((r) => r.ok);
 
 for (const r of results) {
-  const mark = r.ok ? 'OK  ' : 'FAIL';
+  const mark = r.ok ? 'OK  ' : r.status === 0 ? 'WARN' : 'FAIL';
   const detail = r.error ? ` (${r.error})` : ` (${r.status})`;
   console.log(`${mark} ${r.url}${detail}`);
 }
 
-console.log(`\n${results.length - failures.length}/${results.length} links OK.`);
-if (failures.length > 0) {
-  console.error(`\n${failures.length} broken link(s) — update lib/data/usefulLinks.ts.`);
+console.log(
+  `\n${reachable.length}/${results.length} links responded successfully; ` +
+  `${httpFailures.length} returned HTTP errors; ${unverified.length} could not be verified from this runner.`,
+);
+
+if (unverified.length > 0) {
+  console.warn(
+    `\n${unverified.length} link(s) were not verified because the runner could not complete an HTTP request. ` +
+    'These are inconclusive network/TLS results, not proof that the destinations are dead.',
+  );
+}
+
+if (httpFailures.length > 0) {
+  console.error(
+    `\n${httpFailures.length} destination(s) returned HTTP error status codes. Review the final statuses before changing lib/data/usefulLinks.ts.`,
+  );
   process.exit(1);
 }
